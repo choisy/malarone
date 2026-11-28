@@ -1648,6 +1648,29 @@ In this section we consider there is no TBA and TRA but only EIP and that what w
 interpreted as TBA and TRA above was simply an artifact due to the fact that oocysts
 that are too small are not detected.
 
+### Just removing TBA and TRA
+
+```{r}
+no_effect <- function(t, tau) rep(0, length(t))
+```
+
+```{r eval = FALSE, purl = FALSE}
+mtreat1_noTBA_noTRA <- mass_treatment(alpha = no_effect, beta = no_effect)
+```
+
+```{r include = FALSE}
+if (file_exists("mtreat1_noTBA_noTRA.rds")) {
+  mtreat1_noTBA_noTRA <- readRDScache("mtreat1_noTBA_noTRA.rds")
+} else {
+  mtreat1_noTBA_noTRA <- mass_treatment(alpha = no_effect, beta = no_effect)
+  saveRDScache(mtreat1_noTBA_noTRA, "mtreat1_noTBA_noTRA.rds")
+}
+```
+
+```{r}
+plot_mass_treatment(mtreat1_noTBA_noTRA)
+```
+
 
 
 ### Oocysts size distribution
