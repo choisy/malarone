@@ -1017,7 +1017,13 @@ A function that converts the oocyst size at 7 dpi into a rate of oocyst maturity
 ```{r}
 mos <- mean_oosize$oosize_M
 mod_size2rate <- lm(rate_val ~ mos)
-compute_rate <- function(mean_oo_size) predict(mod_size2rate, list(mos = mean_oo_size))
+#compute_rate <- function(mean_oo_size) predict(mod_size2rate, list(mos = mean_oo_size))
+
+make_compute_rate <- function(model) {
+  function(mean_oo_size) predict(model, list(mos = mean_oo_size)) 
+}
+
+compute_rate <- make_compute_rate(mod_size2rate)
 ```
 
 Let's look at the relationship between the mean oocyst size at 7 dpi and the oocyst
@@ -2021,6 +2027,33 @@ if (file_exists("mtreat1b.rds")) {
 
 ```{r}
 plot_mass_treatment(mtreat1b)
+```
+
+```{r eval = FALSE, purl = FALSE}
+system.time(
+treati1b <- treatment_infected(alpha = function(t, tau) rep(0, length(t)),
+                               beta = function(t, tau) rep(0, length(t)),
+                               delta = delta3)
+)
+```
+
+```{r eval=FALSE}
+treati1b <- treatment_infected(delta = delta3)
+```
+
+```{r include = FALSE, eval=FALSE}
+if (file_exists("treati1b.rds")) {
+  treati1b <- readRDScache("treati1b.rds")
+} else {
+  treati1b <- treatment_infected(alpha = function(t, tau) rep(0, length(t)),
+                                 beta = function(t, tau) rep(0, length(t)),
+                                 delta = delta3)
+  saveRDScache(treati1b, "treati1b.rds")
+}
+```
+
+```{r eval=FALSE}
+plot_treatment_infected(treati1b)
 ```
 
 
