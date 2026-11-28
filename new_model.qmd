@@ -1992,7 +1992,6 @@ fit_patient_x_timepoint_fixed |>
   filter(size_reduction > .99)
 ```
 
-
 ```{r}
 delta_fit4dpi2 <- with(delta_data2, calibrate4dpi(t, value))
 ```
@@ -2032,18 +2031,14 @@ plot(xs, with(fit_patient_x_timepoint_fixed, detection(xs, d50, b)),
 Takes 42" on the M2:
 
 ```{r eval = FALSE, purl = FALSE}
-mtreat1b <- mass_treatment(alpha = function(t, tau) rep(0, length(t)),
-                           beta = function(t, tau) rep(0, length(t)),
-                           delta = delta3)
+mtreat1b <- mass_treatment(alpha = no_effect, beta = no_effect, delta = delta3)
 ```
 
 ```{r include = FALSE}
 if (file_exists("mtreat1b.rds")) {
   mtreat1b <- readRDScache("mtreat1b.rds")
 } else {
-  mtreat1b <- mass_treatment(alpha = function(t, tau) rep(0, length(t)),
-                             beta = function(t, tau) rep(0, length(t)),
-                             delta = delta3)
+  mtreat1b <- mass_treatment(alpha = no_effect, beta = no_effect, delta = delta3)
   saveRDScache(mtreat1b, "mtreat1b.rds")
 }
 ```
