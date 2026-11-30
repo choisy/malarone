@@ -1052,6 +1052,42 @@ size2rate_reduction <- function(reduction_in_size, ref = m_oo_size_val) {
 #size2rate_reduction(0)
 ```
 
+A function that looks for the smallest root:
+
+```{r}
+smallest_root <- function(f, lower, upper, n = 256) {
+  x <- seq(lower, upper, le = n)
+  y <- map_dbl(x, f)
+  i <- which(y == 0)
+  j <- min(which(head(y, -1) * tail(y, -1) < 0))
+  root <- uniroot(f, x[c(j, j + 1)])$root
+  if (length(i)) return(min(x[i], root))
+  root
+}
+```
+
+A test:
+
+```{r}
+#f_test <- function(x) (x - 500) * (x - 2000) * (x - 3500)
+#xs <- seq(0, 4000, le = 512)
+#plot(xs, f_test(xs), type = "l", lwd = 2, col = 4)
+#abline(h = 0)
+#abline(v = smallest_root(f_test, 0, 4000))
+```
+
+```{r}
+largest_root <- function(f, lower, upper, n = 256) {
+  x <- seq(lower, upper, le = n)
+  y <- map_dbl(x, f)
+  i <- which(y == 0)
+  j <- max(which(head(y, -1) * tail(y, -1) < 0))
+  root <- uniroot(f, x[c(j, j + 1)])$root
+  if (length(i)) return(max(x[i], root))
+  root
+}
+```
+
 Putting everything together to generate the reduction function:
 
 ```{r}
@@ -1079,7 +1115,7 @@ reduction1 <- function(alpha, beta, delta, n, mu, a, p, m, infinity) {
   }
   
   EIPf <- function(n, a, p, m) {
-    optimise(function(x) abs(x * kappaf(x, a, p, m) - n), c(0, 24 * 100))$min
+    largest_root(function(x) x * kappaf(x, a, p, m) - n, 0, 24 * 1000)
   }
   
   theta(mu, a, p, m, infinity) * exp((n - EIPf(n, a, p, m)) * mu)  
@@ -2028,10 +2064,12 @@ plot(xs, with(fit_patient_x_timepoint_fixed, detection(xs, d50, b)),
      xlab = "oocyst size", ylab = "probability of detection")
 ```
 
-Takes 42" on the M2:
+Takes 53" on the M2:
 
 ```{r eval = FALSE, purl = FALSE}
+system.time(
 mtreat1b <- mass_treatment(alpha = no_effect, beta = no_effect, delta = delta3)
+)
 ```
 
 ```{r include = FALSE}
@@ -2046,6 +2084,218 @@ if (file_exists("mtreat1b.rds")) {
 ```{r}
 plot_mass_treatment(mtreat1b)
 ```
+
+## HERE
+
+```{r eval = FALSE}
+mtreat1 <- mass_treatment()
+plot_mass_treatment(mtreat1)
+```
+
+```{r eval = FALSE, purl = FALSE}
+n = 10
+mu = 1 / 14
+a = 1 / 3
+T_min = 3
+T_max = 8
+infinity = 250
+p <- 1
+
+n <- n * 24
+mu <- mu / 24
+a <- a / 24
+infinity <- infinity * 24
+
+alpha <- alpha2
+beta <- beta2
+delta <- delta2
+```
+
+```{r}
+pall <- function(x) print(x, n = Inf)
+```
+
+
+```{r eval = FALSE, purl = FALSE}
+alpha = beta = no_effect
+delta = delta3
+
+out1 <- tibble(freq = (T_min * 7):(T_max * 7) * 24) |> 
+  mutate(reduction = future_map_dbl(freq, ~ reduction1(alpha, beta, delta, n, mu, a,
+                                                       p = 1, m = .x, infinity)))
+
+with(out1, plot(freq, reduction, type = "o", xlim = rev(range(freq)), ylim = 0:1))
+
+out2 <- tibble(freq = (T_min * 7):(T_max * 7) * 24) |> 
+  mutate(root = future_map_dbl(freq, ~ smallest_root(function(x) x * kappaf(x, a, p, .x) - n, 0, 24 * 1000)))
+
+with(out2, plot(freq, root, type = "o", xlim = rev(range(freq))))
+
+out3 <- tibble(freq = (T_min * 7):(T_max * 7) * 24) |> 
+  mutate(root = future_map_dbl(freq, ~ largest_root(function(x) x * kappaf(x, a, p, .x) - n, 0, 24 * 1000)))
+
+with(out3, plot(freq, root, type = "o", xlim = rev(range(freq))))
+
+pall(out3)
+
+#  984  5076.
+# 1008   708.
+
+m <- 1200; tibble(x = seq(0, 24 * 1000, le = 256)) |> 
+  mutate(y = future_map_dbl(x, ~ .x * kappaf(.x, a, p, m) - n)) |> 
+  with(plot(x, y, type = "l", lwd = 2, col = 4)); abline(h = 0)
+abline(v = c(708, 5076))
+
+m_vals <- seq(0, 24 * 1000, le = 256)
+ 
+marc <- tibble(freq = (T_min * 7):(T_max * 7) * 24) |> 
+  mutate(y = future_map(freq, \(x) map_dbl(m_vals, ~ .x * kappaf(.x, a, p, x) - n))) |> 
+  mutate(across(y, \(x) map(x, \(y) tibble(xx = m_vals, yy = y))))
+
+marc |> 
+  unnest(y) |> 
+  with(plot(xx, yy, type = "n", xlim = c(0, 1500), ylim = c(-250, 100))); abline(h = 0); with(marc, walk(y, ~with(.x, lines(xx, yy))))
+
+marc |> 
+  unnest(y) |> 
+  with(plot(xx, yy, type = "n")); abline(h = 0); with(marc, walk(y, ~with(.x, lines(xx, yy))))
+
+marc |> 
+  unnest(y) |> 
+  filter(freq == 1056) |> 
+  with(lines(xx, yy, col = 2))
+```
+
+```{r eval = FALSE, purl = FALSE}
+# 1056  3524.
+# 1080   570.
+
+alpha = beta = no_effect
+delta = delta3
+
+uniroot(function(x) x * kappaf(x, a, p, 1080) - n, c(0, 24 * 1000))$root
+
+marc2 <- tibble(x = seq(0, 24 * 1000, le = 512)) |> 
+  mutate(y = future_map_dbl(x, ~ .x * kappaf(.x, a, p, 1056) - n))
+
+with(marc2, plot(x, y, type = "l"))
+abline(h = 0)
+
+out2 <- tibble(freq = (T_min * 7):(T_max * 7) * 24) |> 
+  mutate(root = future_map_dbl(freq, ~ smallest_root(function(x) x * kappaf(x, a, p, .x) - n, c(0, 24 * 1000))$root))
+
+print(out1, n = Inf)
+
+with(out1, lines(freq, reduction, type = "o", col = 4))
+```
+
+```{r eval = FALSE}
+out1$reduction[[36]]
+```
+
+```{r eval = FALSE}
+print(out1, n = Inf)
+```
+
+```{r eval = FALSE}
+reduction1(alpha, beta, delta, n, mu, a, p = 1, m = 1128, infinity)
+reduction1(alpha, beta, delta, n, mu, a, p = 1, m = 1152, infinity)
+```
+
+```{r eval = FALSE}
+m <- 1128
+
+#function(alpha, beta, delta, n, mu, a, p, m, infinity) {
+  l <- function(tau, m) {
+    map_dbl(tau,
+            ~ integrate2(function(x) (1 - alpha(x, .x)) * (1 - beta(x, .x)), 0, m) / m)
+  }
+  
+  qf <- function(tau, m) {
+    map_dbl(tau,
+            ~ integrate2(function(x) size2rate_reduction(1 - delta(x, .x)), 0, m) / m)
+  }
+  
+  lambda <- function(tau, a, p, m) {
+    map_dbl(tau, ~ exp(-a * p * integrate2(function(x) 1 - l(x, m), 0, .x)))
+  }
+  
+  kappaf <- function(tau, a, p, m) {
+    map_dbl(tau, ~ exp(-a * p * integrate2(function(x) 1 - qf(x, m), 0, .x)))
+  }
+  
+  theta <- function(mu, a, p, m, infinity) {
+    integrate2(function(x) dexp(x, mu) * zeta(lambda(x, a, p, m)), 0, infinity)
+  }
+  
+  EIPf <- function(n, a, p, m) {
+    optimise(function(x) abs(x * kappaf(x, a, p, m) - n), c(0, 24 * 100))$min
+  }
+
+  EIPf <- function(n, a, p, m) {
+    eps <- .1
+    nb <- 30
+    tau_max <- 24 * 100
+    candidate <- tibble(x = seq(0, tau_max, le = nb)) |> 
+      mutate(y = map_dbl(x, ~ abs(.x * kappaf(.x, a, p, m) - n))) |> 
+      filter(y == min(y)) |> 
+      pull(x)
+    optimise(function(x) abs(x * kappaf(x, a, p, m) - n),
+             c((1 - eps), (1 + eps)) * candidate)$min
+  }
+  
+  EIPf <- function(n, a, p, m) {
+    uniroot(function(x) x * kappaf(x, a, p, m) - n, c(0, 24 * 100))$root
+  }
+    
+  theta(mu, a, p, m, infinity) * exp((n - EIPf(n, a, p, m)) * mu)  
+#}
+```
+
+```{r eval = FALSE}
+tibble(x = seq(0, 24 * 100, le = 10)) |> 
+  mutate(y = map_dbl(x, ~ .x * kappaf(.x, a, p, m) - n))
+
+uniroot(function(x) x * kappaf(x, a, p, m) - n, c(0, 24 * 100))$root
+```
+
+
+```{r eval = FALSE}
+m <- 1128
+#m <- 1152
+
+optimise(function(x) abs(x * kappaf(x, a, p, m) - n), c(0, 24 * 100))$min
+
+xs <- seq(0, 24 * 100, le = 512)
+ys <- map_dbl(xs, ~ abs(.x * kappaf(.x, a, p, m) - n))
+plot(xs, ys, type = "l", lwd = 2, col = 4)
+abline(h = n)
+```
+
+```{r eval = FALSE}
+tibble(x = seq(0, 24 * 100, le = 30)) |> 
+  mutate(y = map_dbl(x, ~ abs(.x * kappaf(.x, a, p, m) - n))) |> 
+  filter(y == min(y)) |> 
+  pull(x)
+```
+
+```{r eval = FALSE, purl = FALSE}
+mass_treatment <- function(n = 10, mu = 1 / 14, a = 1 / 3, T_min = 3, T_max = 8,
+                           p_vals = 0:10 / 10, infinity = 250,
+                           alpha = alpha2, beta = beta2, delta = delta2) {
+  n <- n * 24
+  mu <- mu / 24
+  a <- a / 24
+  infinity <- infinity * 24
+  
+  expand_grid(p_vals, m_vals = (T_min * 7):(T_max * 7) * 24) |> 
+    mutate(reduction =
+             future_map2_dbl(p_vals, m_vals,
+                             ~ reduction1(alpha, beta, delta, n, mu, a, p = .x, m = .y,
+                                          infinity)))
+}
+```
+
 
 ```{r eval = FALSE, purl = FALSE}
 system.time(
@@ -2375,7 +2625,7 @@ with(filter(mtreat_dpi, dpi == 3), lines(m_vals, reduction))
 
 ## The end
 
-```{r}
+```{r purl = FALSE}
 future::plan(future::sequential)
 ```
 
