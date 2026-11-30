@@ -118,13 +118,17 @@ library(furrr)
 library(tidyr)
 library(purrr)
 library(dplyr)
-future::plan(future::multisession, workers = n_workers)
 ```
 
 ```{r eval = FALSE}
 library(statmod)
 library(ggplot2)
 ```
+
+```{r}
+future::plan(future::multisession, workers = n_workers)
+```
+
 
 ## Functions
 
