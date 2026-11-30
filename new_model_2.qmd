@@ -1135,7 +1135,7 @@ reduction1 <- function(alpha, beta, delta, n, mu, a, p, m = Inf, infinity = Inf)
 ### Explorations
 
 ```{r}
-alpha2
+#alpha2
 ```
 
 
@@ -1196,10 +1196,12 @@ plot_mass_treatment <- function(data) {
 }
 ```
 
-Takes 4'30" on the M2 (and XXX on the i7):
+Takes 6'07" on the M2 (and XXX on the i7):
 
 ```{r eval = FALSE, purl = FALSE}
+system.time(
 mtreat1 <- mass_treatment()
+)
 ```
 
 ```{r include = FALSE}
