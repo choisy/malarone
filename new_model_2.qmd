@@ -295,7 +295,7 @@ right after infection to 1 when all the mosquitoes are infectious. Under the sam
 assumption as above that mosquitoes get infected by bites on untreated humans only then
 
 $$
-z(\tau) = 1 / \left( 1 + \exp\left(n \nu(0) - \int_0^\tau\nu(s)ds\right) \right)
+z(\tau) = 1 \bigg/ \left( 1 + \exp\left(n \nu(0) - \int_0^\tau\nu(s)ds\right) \right)
 $$
 
 where the growth rate $\nu$ depends on $\tau$ accounting for the fact it gets reduced
@@ -1096,7 +1096,8 @@ largest_root <- function(f, lower, upper, n = 256) {
 Putting everything together to generate the reduction function:
 
 ```{r}
-reduction1 <- function(alpha, beta, delta, n, mu, a, p, m, infinity) {
+reduction1 <- function(alpha, beta, delta, n, mu, a, p, m = Inf, infinity = Inf) {
+    
   l <- function(tau, m) {
     map_dbl(tau,
             ~ integrate2(function(x) (1 - alpha(x, .x)) * (1 - beta(x, .x)), 0, m) / m)
@@ -1131,13 +1132,20 @@ reduction1 <- function(alpha, beta, delta, n, mu, a, p, m, infinity) {
 
 ## Explorations
 
+### Explorations
+
+```{r}
+alpha2
+```
+
+
 ### Mass treatment
 
 A function that computes the $R_0$ reduction values in the context of mass treatment:
 
 ```{r}
 mass_treatment <- function(n = 10, mu = 1 / 14, a = 1 / 3, T_min = 3, T_max = 8,
-                           p_vals = 0:10 / 10, infinity = 250,
+                           p_vals = 0:10 / 10, infinity = Inf,
                            alpha = alpha2, beta = beta2, delta = delta2) {
   n <- n * 24
   mu <- mu / 24
@@ -1369,7 +1377,7 @@ plot_dynamics(out30)
 A function that looks for the equilibrium value of $R_0$ using the `nleqslv` package:
 
 ```{r}
-finalR0nl <- function(R0i, n, mu, a, prop, m, cv, r, infinity = 250,
+finalR0nl <- function(R0i, n, mu, a, prop, m, cv, r, infinity = Inf,
                       alpha = alpha2, beta = beta2, delta = delta2) {
   nleqslv::nleqslv(c(R0i, incidence(R0i, cv, a, mu, r, m)),
                    function(vars) {
