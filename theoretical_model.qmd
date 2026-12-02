@@ -498,7 +498,8 @@ boot_calibration_4dpi <- function(data, N = 1e4, eps = 1.1) {
     future_map(~ with(.x, safely(calibrate4dpi)(t, value))) |> 
     keep(~ is.null(.x$error)) |> 
     map("result") |> 
-    sample(N)
+    sample(N) |> 
+    set_names(~ paste0("S", seq_along(.)))
 }
 ```
 
@@ -514,10 +515,9 @@ make_effect <- function(A, k, d, r) {
 A function that generates trajectories from a list of models:
 
 ```{r}
-trajectories <- function(model, xs = 0:700) {
-  model |> 
-    set_names() |> 
-    map_dfc(~ with(as.list(.x), f4dpi(xs, A, k, d)))
+trajectories <- function(model, t = 0:700) {
+  tibble(t = t) |> 
+    bind_cols(map_dfc(model, ~ with(as.list(.x), f4dpi(t, A, k, d))))
 }
 ```
 
@@ -533,7 +533,7 @@ plot3d <- function(f, t = seq(0, 350, le = 100), tau = seq(0, 350, le = 10),
     pull(value) |>
     matrix(length(tau)) |> 
     persp(tau, t, z = _, theta = theta, border = border, zlim = zlim,
-          xlab = "\u03C4 hours post infection",
+          xlab = "time \u03C4 post infection (hours)",
           ylab = axis_label_t,
           zlab = zlab, ...)
   
@@ -562,14 +562,16 @@ plot_data_model <- function(data, simulations, ylabel, col_data = 4, col_model =
   with(data, plot(t, value, type = "n", ylim = c(min(data$value), 1),
                   xlab = axis_label_t, ylab = ylabel))
   abline(h = 0)
+  t <- simulations$t
   
   simulations |> 
+    select(-t) |> 
     t() |> 
     as.data.frame() |> 
     map_dfr(quantile, c(.025, .5, .975)) |> 
     with({
-      polygon2(t_val2, `2.5%`, `97.5%`, col = adjustcolor(col_model, .1))
-      lines(t_val2, `50%`, lwd = lwd_val, col = col_model)
+      polygon2(t, `2.5%`, `97.5%`, col = adjustcolor(col_model, .1))
+      lines(t, `50%`, lwd = lwd_val, col = col_model)
     })
   
   with(data, points(jitter(t), value, col = col_data, lwd = lwd_val, pch = 3))
@@ -577,6 +579,94 @@ plot_data_model <- function(data, simulations, ylabel, col_data = 4, col_model =
 ```
 
 ### $\alpha(t, \tau)$
+
+Loading the experimental data:
+
+```{r}
+alpha_data <- reading_exp_data("figure2a.rds")
+```
+
+Fitting the model to the data at 4 dpi:
+
+```{r}
+alpha_fit4dpi <- with(alpha_data, calibrate4dpi(t, value))
+```
+
+Fitting the model to the boostrap samples of the data (it takes 12" on the M2 and 83"
+on the i7):
+
+```{r eval = FALSE, purl = FALSE}
+alpha_model_4dpi <- boot_calibration_4dpi(alpha_data)
+```
+
+```{r include = FALSE}
+if (file_exists("alpha_model.rds")) {
+  alpha_model_4dpi <- readRDScache("alpha_model.rds")
+} else {
+  alpha_model_4dpi <- boot_calibration_4dpi(alpha_data)
+  saveRDScache(alpha_model_4dpi, "alpha_model.rds")
+}
+```
+
+Computing the trajectories of the bootstrapped fits:
+
+```{r}
+alpha_trajectories <- trajectories(alpha_model_4dpi)
+```
+
+Plotting the data with the model and its confidence interval:
+
+```{r}
+#| label: fig-alpha4dpi
+#| fig-cap: "**Transmission blocking activity** $\\alpha$ as a function of time $t$ post treatment and at time $\\tau = 4$ days post infection. Each blue cross (jittered along the $x$-axis for visibility) is the average effect for 1 patient at 1 time point, the red ribbon represent the 95% confidence interval, the red line the median of the 1,000 boostrap samples, and the black line the model fit on the unbootsrapped data."
+#| 
+plot_data_model(alpha_data, alpha_trajectories,
+                bquote("reduction" ~ alpha ~ "of mosquitoes with oocysts"))
+
+alpha_data |> 
+  pull(t) |> 
+  range() |> 
+  set_names("from", "to") |> 
+  as.list() |> 
+  with(seq(from, to, le = 512)) |> 
+  (\(x) lines(x, with(as.list(alpha_fit4dpi), f4dpi(x, A, k, d))))()
+```
+
+Let's now look at the dynamics of the drug effect as a function of time $\tau$ post
+infection for which we do not have any data. Let's consider 2 examples version of
+$\alpha(t, \tau)$ with $r = d$:
+
+```{r}
+alpha1 <- with(as.list(alpha_fit4dpi), make_effect(A, k, d, d))
+```
+
+and with $r = d / 3$:
+
+```{r}
+alpha2 <- with(as.list(alpha_fit4dpi), make_effect(A, k, d, d / 3))
+```
+
+And let's vizualize the differences:
+
+```{r fig.width = 4, fig.height = 4}
+#| label: fig-dpi
+#| layout-ncol: 2
+#| fig-cap: "Transmission blocking activity $\\alpha$ as a function of both the time $t$ post treatment and the time $\\tau$ post infection in 3D (a and b) and 2D (c and d) for $r = d$ (a and c) and $r = d/3$ (b and d). The red line shows the value of $\\tau = 4$ dpi for which we have experimental data."
+#| fig-subcap:
+#|   - ''
+#|   - ''
+#|   - ''
+#|   - ''
+
+plot3d(alpha1)
+plot3d(alpha2)
+opar <- par(plt = c(.135, .995, .15, .95))
+plot2d(alpha1)
+plot2d(alpha2)
+par(opar)
+```
+
+
 
 ### $\beta(t, \tau)$
 
