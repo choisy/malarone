@@ -1,0 +1,462 @@
+---
+title: "Mosquito-mediated epidemiological effects of treatment"
+number-sections: true
+format:
+  html:
+    toc: true
+    toc-depth: 4
+editor: source
+editor_options: 
+  chunk_output_type: console
+bibliography: references.bib
+csl: the-american-naturalist.csl
+---
+
+```{r include = FALSE, eval = FALSE}
+# The code that adds the .nojekyll file to the GitHub repository:
+file <- ".nojekyll"
+file.create(file)
+gert::git_add(file)
+gert::git_commit("Adding the .nojekyll file")
+gert::git_push()
+rm(file)
+```
+
+```{r include = FALSE, eval = FALSE}
+# To run all the code except the cached chunks:
+run_all <- function() {
+  knitr::purl("new_model.qmd", "tmp.R", documentation = FALSE)
+  source("tmp.R")
+  file.remove("tmp.R")  
+}
+
+rerun_all <- function() {
+  rm(list  = grep("run_all", ls(envir = .GlobalEnv), value = TRUE, invert = TRUE),
+     envir = .GlobalEnv)
+  run_all()
+}
+```
+
+
+## Parameters
+
+The seee:
+
+```{r}
+set.seed(123)
+```
+
+The path to the data:
+
+```{r}
+user <- Sys.getenv("USER")
+
+if (user %in% c("MarcChoisy", "marc")) {  
+  path2data <- paste0(Sys.getenv("HOME"), "/Library/CloudStorage/",
+                      "OneDrive-OxfordUniversityClinicalResearchUnit/",
+                      "GitHub/choisy/malarone/")
+}
+```
+
+```{r include  = FALSE}
+path2cache <- paste0(path2data, "cache/")
+if (! dir.exists(path2cache)) dir.create(path2cache)
+
+make_path <- function(x) paste0(path2cache, x)
+file_exists <- function(x) file.exists(make_path(x))
+readRDScache <- function(x) readr::read_rds(make_path(x))
+saveRDScache <- function(object, file) readr::write_rds(object, make_path(file))
+remove_cache <- function(x) {
+  file.remove(grep(x, dir(path2cache, full.names = TRUE), value = TRUE))
+}
+```
+
+```{r include = FALSE, purl = FALSE}
+par2 <- function(...) par(..., mgp = c(1.75, .5, 0), bty = "n")
+
+knitr::knit_hooks$set(
+  margin1 = function(before, options, envir) {
+    if (before) par2(plt = c(.105, .97, .15, .95)) else NULL
+  },
+  margin2 = function(before, options, envir) {
+    if (before) par2(plt = c(.05, .92, .15, .95)) else NULL
+  })
+
+eps <- .8
+knitr::opts_chunk$set(margin1    = TRUE,
+                      fig.retina = 2,
+                      fig.align  = "center",
+                      fig.height = eps * 5, # default is 5
+                      fig.width = eps * 7) # default is 7
+```
+
+Line width:
+
+```{r}
+lwd_val <- 2
+```
+
+Colors:
+
+```{r}
+YlOrRd11 <- hcl.colors(11, "YlOrRd", rev = TRUE)
+```
+
+Number of parallel instances:
+
+```{r}
+n_workers <- 12
+```
+
+
+## Packages
+
+```{r message = FALSE}
+library(statmod)
+library(stringr)
+library(furrr)
+library(tidyr)
+library(purrr)
+library(dplyr)
+```
+
+```{r eval = FALSE}
+library(statmod)
+library(ggplot2)
+```
+
+```{r}
+future::plan(future::multisession, workers = n_workers)
+```
+
+
+## Functions
+
+Tuning data file readers:
+
+```{r}
+tune_reader <- function(f) function(file, ...) f(paste0(path2data, file), ...)
+read_excel2 <- tune_reader(readxl::read_excel)
+read_table2 <- tune_reader(readr::read_table)
+read_rds2 <- tune_reader(readr::read_rds)
+```
+
+Tuning `polygon()`:
+
+```{r}
+polygon2 <- function(x, y1, y2, ...) {
+  polygon(c(x, rev(x)), c(y1, rev(y2)), border = NA, ...)
+}
+```
+
+A function to read the experimental data:
+
+```{r}
+reading_exp_data <- function(file) {
+  hours <- c(0, 5, 48, 72)
+  days <- c(5, 7, 14, 28)
+  hash <- c(setNames(hours, paste0("H", hours)),
+            setNames(24 * days, paste0("D", days)))
+  
+  file |> 
+    read_rds2() |> 
+    filter(treatment == "AL+AP") |> 
+    mutate(t = hash[stringr::str_remove(time_points, "0")],
+           value = Inhibition / 100) |> 
+    select(t, value)
+}
+```
+
+Stratified bootstrapping:
+
+```{r}
+stratified_bootstrap <- function(df, N) {
+  future_map(1:ceiling(N), ~ df |> 
+                               group_by(t) |> 
+                               group_split() |> 
+                               map(slice_sample, prop = 1, replace = TRUE) |> 
+                               bind_rows(), .options = furrr_options(seed = TRUE))
+}
+```
+
+```{r}
+plot2 <- function(...) plot(..., xlab = "days post infection",
+                                 ylab = "proportion of infectious mosquitoes")
+```
+
+```{r}
+plot3 <- function(...) plot2(..., type = "l", lwd = lwd_val)
+```
+
+```{r}
+predict_glm <- function(object, newdata, ci = .95) {
+  q_val <- qt(1 - (1 - ci) / 2, object$df.residual)
+  f <- object$family$linkinv
+  newdata <- as_tibble(newdata)
+  newdata |> 
+    bind_cols(head(predict(object, newdata, se.fit = TRUE), -1)) |> 
+    mutate(lwr = f(fit - q_val * se.fit),
+           upr = f(fit + q_val * se.fit),
+           fit = f(fit)) |> 
+    select(-se.fit)
+}
+```
+
+```{r}
+arrows2 <- function(...) arrows(..., length = .1, angle = 90, code = 3, lwd = lwd_val)
+```
+
+```{r}
+predict2 <- function(...) predict(..., type = "response")
+```
+
+```{r}
+integrate2 <- function(...) integrate(...)$value
+```
+
+
+## Theoretical model
+
+### Drug effects
+
+Call
+
+* $t$ the **time post treatment** in treated humans and
+* $\tau$ the **time post infection** in infected mosquitoes.
+
+Call
+
+* $\alpha(t, \tau)$ the **transmission blocking activity** (TBA) defined as the
+percentage reduction of the number of mosquitoes infected consecutively to 1 blood meal 
+at times $t$ and $\tau$,
+* $\beta(t, \tau)$ the **transmission reducing activity** (TRA) defined as the
+percentage reduction of the parasite load in infected mosquitoes consecutively to 1
+blood meal at times $t$ and $\tau$, and
+* $\gamma(t, \tau)$ the **oocyst size reduction** defined as the percentage reduction 
+of the oocyst size at 7 dpi consecutively to 1 blood meal at times $t$ and $\tau$.
+
+Let's use the following 4-parameter functional relationship for $\alpha(t, \tau)$,
+$\beta(t, \tau)$ and $\gamma(t, \tau)$:
+
+$$
+f(t,\tau) = A \cdot (1 - e^{-kt})\cdot e^{-(dt + r\tau)}
+$$
+
+whereby,
+
+* as function of $t$, the drug effects are characterized by an initial
+saturating increase (captured by $k$) followed by an exponential decrease (captured by
+$d$) reflecting the **pharmacokinetics** in the treatment humans and the
+**pharmocodynamics** in the infected mosquitoes taking a blood meal of treated humans
+and,
+
+* as function of $\tau$, the effect is characterized by an exponential decrease
+(captured by $r$) simply reflecting the **growth of the parasite** (and thus the
+decrease of the relative concentration of the drug in each blood meal).
+
+Parameter $A$ is the maximum value of the drug effect.
+
+### Parasite load
+
+#### Single blood meal on treated human
+
+The mean reduction factor of the parasite load due to TBA and TRA and across the population of infected mosquitoes at times $t$ and $\tau$ reads
+
+$$
+(1 - \alpha(t, \tau))(1 - \beta(t, \tau)).
+$$
+
+Call $h(t)$ the density of probability of the
+**distribution of times post treatment** in the population of treated humans.
+The mean reduction factor $l(\tau, m)$ of the parasite load across the population of
+infected mosquitoes at $\tau$ time units post infection due to
+**1 blood meal on a person treated sometimes during the past m time units** then reads
+
+$$
+l(\tau, m) = 1 - \frac{\int_0^{m}[1 - (1 - \alpha(t, \tau))(1 - \beta(t, \tau))]h(t)dt}{\int_0^{m}h(t)dt}.
+$$
+
+
+#### Multiple blood meals, $p\%$ human treated
+
+Call
+
+* $a$ the **mosquito biting rate**,
+* $p(m)$ the **proportion of the human population that has received treatment** over
+the past $m$ time units and
+* $\lambda(\tau,m)$ the **mean cumulative reduction factor of the parasite load due to all the bites that have occurred until time $\tau$**.
+The fact that each bite on a treated human reduces the parasite load of
+$100(1 - l(\tau,m)) \%$ is conveyed by the following differential equation
+
+$$
+\frac{d\lambda}{d\tau} = -(1 - l(\tau, m)) a p(m) \lambda(\tau, m).
+$$
+
+If we now assume that mosquitoes get infected by bites on untreated humans only then
+
+$$
+\lambda(0, m) = 1,
+$$
+
+which leads to the following expression of the mean cumulative reduction factor of the
+parasite load at time $\tau$
+
+$$
+\lambda(\tau, m) = \exp\left[-ap(m)\int_0^\tau(1 - l(u,m))du\right].
+$$
+
+#### Infectiousness reduction
+
+Call
+
+* $\zeta(\lambda)$ the function that converts a **reduction factor of parasite load**
+$\lambda$ into a **reduction factor of mosquito infectiousness** and
+
+* $\mu$ the **mosquito death rate** assumed to be independent of the mosquito's age.
+
+The mean reduction factor of mosquito infectiousness in the total mosquito population
+due to TBA and TRA can then be expressed as
+
+$$
+\theta = \int_0^{+\infty}\mu e^{-\mu\tau}\zeta(\lambda(\tau,m))d\tau.
+$$ {#eq-theta}
+
+### Incubation period
+
+Call $z(\tau)$ the **proportion of infectious mosquitoes** at time $\tau$ post
+infection and assume it increases logistically from some arbitrary value close to 0
+right after infection to 1 when all the mosquitoes are infectious. Under the same
+assumption as above that mosquitoes get infected by bites on untreated humans only then
+
+$$
+z(\tau) = 1 \bigg/ \left( 1 + \exp\left(n \nu(0) - \int_0^\tau\nu(s)ds\right) \right)
+$$
+
+where
+
+* the growth rate $\nu$ depends on $\tau$ accounting for the fact it cumulatively
+gets reduced by any blood meal taken on treated patients and
+* $n$ is the EIP in absence of treatment. By definition, the EIP $T$ is the mean time
+post infection at which the parasite reaches maturity for transmission, thus implicitly
+defined as
+
+$$
+z(T) = \frac{1}{2}.
+$$
+We can verify that, in absence of treatment (i.e. $\nu(\tau) = \nu(0)$, $\forall\tau$),
+$z(n) = 1/2$.
+
+
+#### Single blood meal on treated human
+
+The mean reduction factor $q(\tau,m)$ of the oocyst size at 7 dpi across the
+population of infected mosquitoes at $\tau$ time units post infection due to
+**1 blood meal on a person treated sometimes during the past $m$ time units** reads
+
+$$
+q(\tau,m) = 1 - \frac{\int_0^{m} \gamma(t, \tau) h(t) dt}{\int_0^{m}h(t) dt}
+$$
+
+
+#### Multiple bites, $p\%$ human treated
+
+In a similar way as done above for the parasite load, we can express the fact that each
+bite on treated human reduces the maturation rate $\nu$ by $100(1 - \xi(q(\tau,m)))\%$
+by the following differential equation
+
+$$
+\frac{d\nu}{d\tau} = - (1 - \xi(q(\tau,m)))ap(m)\nu(\tau,m)
+$$
+where $\xi(q)$ is a function that converts a reduction factor $q$ of oocyst size at 7
+dpi into a reduction factor of the parasite maturation rate. This leads to the
+following expression of the mean cumulative reduction factor of the maturation rate:
+
+$$
+\kappa(\tau,m) = \exp\left[-ap(m) \int_0^\tau (1-\xi(q(s,m)))\,ds\right]
+$$
+
+Now that we have this, we can implicitly express the average EIP $T$ in presence of the
+treatment in the human population as the value $T$ satisfying 
+
+$$
+\int_0^T \kappa(s,m)ds = n
+$$
+
+### $R_0$ reduction effect
+
+Putting the value $T$ of EIP in the presence of drug together with reduction of
+infectiousness (@eq-theta), the reduction of $R_0$ reads
+
+$$
+e^{-(T - n)\mu} \int_0^{+\infty}\mu e^{-\mu\tau}\zeta(\lambda(\tau,m))d\tau.
+$$
+
+### Conversion functions
+
+#### Infectiousness
+
+Controlled experimental data (e.g. Aleshnick et al. 2020) suggest a exponential
+saturating function of the probability $g$ of transmission as a function of the
+parasite load $L$: 
+
+$$
+g(L) = (1 - e^{-sL})B
+$$
+
+We use this relationship to define the function $\zeta$ that converts a reduction
+factor $\lambda$ of parasite load into a reduction factor of infectiousness:
+
+$$
+\zeta(\lambda) = \sum_{L = 1}^{+\infty}\frac{g(\lambda L)}{g(L)}\omega(L)
+$$
+
+where $\omega(L)$ is the probability distribution of the parasite loads observed in the
+field (e.g. Bompard et al. 2020).
+
+#### Maturation rate
+
+Controlled experimental data (e.g. Shaw et al. 2020) suggest
+
+## Data
+
+```{r}
+zeta <- function() {
+  
+}
+```
+
+```{r}
+xi <- function() {
+  
+}
+```
+
+```{r}
+reduction1 <- function(alpha, beta, delta, n, mu, a, p, m = Inf, EIPmax = 24 * 1000) {
+  denominator <- ifelse(is.infinite(m), 1, m)
+    
+  l <- function(tau) {
+    map_dbl(tau,
+            ~ 1 - integrate2(function(x) (1 - (1 - alpha(x, .x)) * (1 - beta(x, .x))),
+                             0, m) / denominator)
+  }
+  
+  lambda <- function(tau) {
+    map_dbl(tau, ~ exp(-a * p * integrate2(function(x) 1 - l(x), 0, .x)))
+  }
+    
+  q <- function(tau) {
+    map_dbl(tau, ~ 1 - integrate2(function(x) gamma(x, .x), 0, m) / denominator)
+  }
+  
+  kappa <- function(tau) {
+    map_dbl(tau, ~ exp(-a * p * integrate2(function(x) 1 - xi(q(x)), 0, .x)))
+  }
+
+  theta <- integrate2(function(x) dexp(x, mu) * zeta(lambda(x)), 0, Inf)
+  EIP <- uniroot(function(x) integrate2(kappa, 0, x) - n, c(0, EIPmax))$root
+  theta * exp((n - EIP) * mu)  
+}
+```
+
+
