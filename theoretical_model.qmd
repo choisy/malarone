@@ -108,6 +108,19 @@ Number of parallel instances:
 n_workers <- 12
 ```
 
+Time post infection at which the data are collected (in hours):
+
+```{r}
+dpi_ref_hours <- 4 * 24
+```
+
+Axis labels:
+
+```{r}
+axis_label_t <- "time t post treatment (hours)"
+axis_label_TBA <- bquote("TBA" ~ alpha)
+```
+
 
 ## Packages
 
@@ -212,6 +225,10 @@ predict2 <- function(...) predict(..., type = "response")
 
 ```{r}
 integrate2 <- function(...) integrate(...)$value
+```
+
+```{r}
+lines2 <- function(...) lines(..., lwd = lwd_val)
 ```
 
 
@@ -472,6 +489,98 @@ calibrate4dpi <- function(x, y) {
 }
 ```
 
+A function that does bootstrapped calibration at 4 dpi:
+
+```{r}
+boot_calibration_4dpi <- function(data, N = 1e4, eps = 1.1) {
+  data |> 
+    stratified_bootstrap(eps * N) |> 
+    future_map(~ with(.x, safely(calibrate4dpi)(t, value))) |> 
+    keep(~ is.null(.x$error)) |> 
+    map("result") |> 
+    sample(N)
+}
+```
+
+A function that parameterizes the $f$ function:
+
+```{r}
+make_effect <- function(A, k, d, r) {
+  A <- A * exp(r * dpi_ref_hours)
+  function(t, tau) pmin(1, A * (1 - exp(-k * t)) * exp(-d * t - r * tau))
+}
+```
+
+A function that generates trajectories from a list of models:
+
+```{r}
+trajectories <- function(model, xs = 0:700) {
+  model |> 
+    set_names() |> 
+    map_dfc(~ with(as.list(.x), f4dpi(xs, A, k, d)))
+}
+```
+
+A function that plots the drug effect as a function of $t$ and $\tau$ in 3D:
+
+```{r}
+plot3d <- function(f, t = seq(0, 350, le = 100), tau = seq(0, 350, le = 10),
+                   tau_val_data = dpi_ref_hours,
+                   zlab = axis_label_TBA, theta = 45, border = 4, zlim = 0:1, ...) {
+  opar <- par(plt = c(.05, .95, .05, .95))
+  pmat <- expand_grid(t, tau) |> 
+    mutate(value = f(t, tau)) |> 
+    pull(value) |>
+    matrix(length(tau)) |> 
+    persp(tau, t, z = _, theta = theta, border = border, zlim = zlim,
+          xlab = "\u03C4 hours post infection",
+          ylab = axis_label_t,
+          zlab = zlab, ...)
+  
+  trans3d(rep(tau_val_data, length(t)), t, f(t, tau_val_data), pmat) |> 
+    with(lines(x, y, col = 2, lwd = 3))
+  par(opar)
+}
+```
+
+A function that plots the drug effect as a function of $t$ and $\tau$ in 2D:
+
+```{r}
+plot2d <- function(f, t = 0:700, tau = seq(0, 700, 24), tau_val_data = dpi_ref_hours) {
+  plot(t, f(t, tau = 0), type = "n", ylim = 0:1,
+       xlab = axis_label_t, ylab = axis_label_TBA)
+  walk(tau, ~ lines(t, f(t, tau = .x), col = 4))
+  lines2(t, f(t, tau = tau_val_data), col = 2)
+}
+```
+
+A function that plots the data together with the model predictions and its confidence
+interval:
+
+```{r}
+plot_data_model <- function(data, simulations, ylabel, col_data = 4, col_model = 2) {
+  with(data, plot(t, value, type = "n", ylim = c(min(data$value), 1),
+                  xlab = axis_label_t, ylab = ylabel))
+  abline(h = 0)
+  
+  simulations |> 
+    t() |> 
+    as.data.frame() |> 
+    map_dfr(quantile, c(.025, .5, .975)) |> 
+    with({
+      polygon2(t_val2, `2.5%`, `97.5%`, col = adjustcolor(col_model, .1))
+      lines(t_val2, `50%`, lwd = lwd_val, col = col_model)
+    })
+  
+  with(data, points(jitter(t), value, col = col_data, lwd = lwd_val, pch = 3))
+}
+```
+
+### $\alpha(t, \tau)$
+
+### $\beta(t, \tau)$
+
+### $\gamma(t, \tau)$
 
 ### Conversion functions
 
