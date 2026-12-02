@@ -239,7 +239,7 @@ Let's use the following 4-parameter functional relationship for $\alpha(t, \tau)
 $\beta(t, \tau)$ and $\gamma(t, \tau)$:
 
 $$
-f(t,\tau) = A \cdot (1 - e^{-kt})\cdot e^{-(dt + r\tau)}
+f(t,\tau) = \min\left(1,\, A \cdot (1 - e^{-kt})\cdot e^{-(dt + r\tau)}\right)
 $$
 
 whereby,
@@ -254,7 +254,8 @@ and,
 (captured by $r$) simply reflecting the **growth of the parasite** (and thus the
 decrease of the relative concentration of the drug in each blood meal).
 
-Parameter $A$ is the maximum value of the drug effect.
+Because our experimental data are available for $\tau = 4$ dpi only, we define $A$ as
+the maximum value of the drug effect at $\tau = 4$ dpi.
 
 ### Parasite load
 
@@ -418,6 +419,61 @@ field (e.g. Bompard et al. 2020).
 Controlled experimental data (e.g. Shaw et al. 2020) suggest
 
 ## Data
+
+### Drug effects
+
+A version of the $f$ functional relationship at 4 dpi:
+
+```{r}
+f4dpi <- function(t, A, k, d) A * (1 - exp(-k * t)) * exp(-d * t)
+```
+
+A function that looks for initial values at 4 dpi:
+
+```{r}
+initial_values <- function(x, y) {
+  df1 <- tibble(x, y) |> 
+    arrange(x)
+
+  df2 <- df1 |> 
+    group_by(x) |> 
+    summarise(y = mean(y))
+  
+  A <- df2 |> 
+    pull(y) |> 
+    max()
+  
+  xs <- df2 |> 
+    filter(y == A) |> 
+    pull(x)
+
+  k <- df1 |> 
+    filter(x < first(xs)) |> 
+    lm(y ~ -1 + x, data = _) |> 
+    coef() |> 
+    last()
+  
+  d <- df1 |>
+    filter(x > last(xs), y > 0) |> 
+    mutate(across(y, log)) |> 
+    lm(y ~ x, data = _) |> 
+    coef() |> 
+    last()
+  
+  c(A = A, k = k / A, d = -d)
+}
+```
+
+A function that calibrates the model at 4 dpi with least sum of squares:
+
+```{r}
+calibrate4dpi <- function(x, y) {
+  optim(initial_values(x, y), function(p) sum((y - f4dpi(x, p[1], p[2], p[3]))^2))$par
+}
+```
+
+
+### Conversion functions
 
 ```{r}
 zeta <- function() {
