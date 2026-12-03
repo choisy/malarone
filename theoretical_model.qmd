@@ -558,7 +558,7 @@ A function that plots the data together with the model predictions and its confi
 interval:
 
 ```{r}
-plot_data_model <- function(data, simulations, ylabel, col_data = 4, col_model = 2) {
+plot_data_model <- function(data, model, simulations, ylabel, col_data = 4, col_model = 2) {
   with(data, plot(t, value, type = "n", ylim = c(min(data$value), 1),
                   xlab = axis_label_t, ylab = ylabel))
   abline(h = 0)
@@ -575,6 +575,14 @@ plot_data_model <- function(data, simulations, ylabel, col_data = 4, col_model =
     })
   
   with(data, points(jitter(t), value, col = col_data, lwd = lwd_val, pch = 3))
+  
+  data |> 
+    pull(t) |> 
+    range() |> 
+    set_names("from", "to") |> 
+    as.list() |> 
+    with(seq(from, to, le = 512)) |> 
+    (\(x) lines(x, model(x, dpi_ref_hours)))()
 }
 ```
 
@@ -614,44 +622,36 @@ Computing the trajectories of the bootstrapped fits:
 alpha_trajectories <- trajectories(alpha_model_4dpi)
 ```
 
+Let's define one model for $\alpha(t, \tau)$, assuming here $r = d$:
+
+```{r}
+alpha1 <- with(as.list(alpha_fit4dpi), make_effect(A, k, d, d))
+```
+
 Plotting the data with the model and its confidence interval:
 
 ```{r}
 #| label: fig-alpha4dpi
 #| fig-cap: "**Transmission blocking activity** $\\alpha$ as a function of time $t$ post treatment and at time $\\tau = 4$ days post infection. Each blue cross (jittered along the $x$-axis for visibility) is the average effect for 1 patient at 1 time point, the red ribbon represent the 95% confidence interval, the red line the median of the 1,000 boostrap samples, and the black line the model fit on the unbootsrapped data."
 #| 
-plot_data_model(alpha_data, alpha_trajectories,
+plot_data_model(alpha_data, alpha1, alpha_trajectories,
                 bquote("reduction" ~ alpha ~ "of mosquitoes with oocysts"))
-
-alpha_data |> 
-  pull(t) |> 
-  range() |> 
-  set_names("from", "to") |> 
-  as.list() |> 
-  with(seq(from, to, le = 512)) |> 
-  (\(x) lines(x, with(as.list(alpha_fit4dpi), f4dpi(x, A, k, d))))()
 ```
 
 Let's now look at the dynamics of the drug effect as a function of time $\tau$ post
-infection for which we do not have any data. Let's consider 2 examples version of
-$\alpha(t, \tau)$ with $r = d$:
-
-```{r}
-alpha1 <- with(as.list(alpha_fit4dpi), make_effect(A, k, d, d))
-```
-
-and with $r = d / 3$:
+infection for which we do not have any data and let's consider a second version of the
+$\alpha(t, \tau)$ model in which this time $r = d / 3$:
 
 ```{r}
 alpha2 <- with(as.list(alpha_fit4dpi), make_effect(A, k, d, d / 3))
 ```
 
-And let's vizualize the differences:
+Let's now vizualize the differences:
 
 ```{r fig.width = 4, fig.height = 4}
 #| label: fig-dpi
 #| layout-ncol: 2
-#| fig-cap: "Transmission blocking activity $\\alpha$ as a function of both the time $t$ post treatment and the time $\\tau$ post infection in 3D (a and b) and 2D (c and d) for $r = d$ (a and c) and $r = d/3$ (b and d). The red line shows the value of $\\tau = 4$ dpi for which we have experimental data."
+#| fig-cap: "**Transmission blocking activity** $\\alpha$ as a function of both the time $t$ post treatment and the time $\\tau$ post infection in 3D (a and b) and 2D (c and d) for $r = d$ (a and c) and $r = d/3$ (b and d). The red line shows the value of $\\tau = 4$ dpi for which we have experimental data."
 #| fig-subcap:
 #|   - ''
 #|   - ''
@@ -670,15 +670,157 @@ par(opar)
 
 ### $\beta(t, \tau)$
 
+Loading the data and calibrating the model for $\beta(t, \tau)$ in a similar way as
+done above for $\alpha(t, \tau)$:
+
+```{r eval = FALSE, purl = FALSE}
+beta_data <- reading_exp_data("figure2c.rds")
+beta_fit4dpi <- with(beta_data, calibrate4dpi(t, value))
+beta2 <- with(as.list(beta_fit4dpi), make_effect(A, k, d, d / 3))
+beta_model_4dpi <- boot_calibration_4dpi(beta_data)
+beta_trajectories <- trajectories(beta_model_4dpi)
+```
+
+```{r include = FALSE}
+beta_data <- reading_exp_data("figure2c.rds")
+beta_fit4dpi <- with(beta_data, calibrate4dpi(t, value))
+beta2 <- with(as.list(beta_fit4dpi), make_effect(A, k, d, d / 3))
+if (file_exists("beta_model.rds")) {
+  beta_model_4dpi <- readRDScache("beta_model.rds")
+} else {
+  beta_model_4dpi <- boot_calibration_4dpi(beta_data)
+  saveRDScache(beta_model_4dpi, "beta_model.rds")
+}
+beta_trajectories <- trajectories(beta_model_4dpi)
+```
+
+Plotting the data with the model and its confidence interval:
+
+```{r}
+#| label: fig-beta4dpi
+#| fig-cap: "**Transmission reducing activity** $\\beta$ as a function of time $t$ post treatment and at time $\\tau = 4$ days post infection. Each blue cross (jittered along the $x$-axis for visibility) is the average effect for 1 patient at 1 time point, the red ribbon represent the 95% confidence interval, the red line the median of the 1,000 boostrap samples, and the black line the model fit on the unbootsrapped data."
+#| 
+plot_data_model(beta_data, beta2, beta_trajectories,
+                bquote("reduction" ~ beta ~ "of the number of oocysts"))
+```
+
+
 ### $\gamma(t, \tau)$
+
+Loading the data and calibrating the model for $\gamma(t, \tau)$ in a similar way as
+done above for $\alpha(t, \tau)$ and $\beta(t, \tau)$:
+
+```{r eval = FALSE, purl = FALSE}
+gamma_data <- reading_exp_data("percentage_inhibition_size2.rds")
+gamma_fit4dpi <- with(gamma_data, calibrate4dpi(t, value))
+gamma2 <- with(as.list(gamma_fit4dpi), make_effect(A, k, d, d / 3))
+gamma_model_4dpi <- boot_calibration_4dpi(gamma_data)
+gamma_trajectories <- trajectories(gamma_model_4dpi)
+```
+
+```{r include = FALSE}
+gamma_data <- reading_exp_data("percentage_inhibition_size2.rds")
+gamma_fit4dpi <- with(gamma_data, calibrate4dpi(t, value))
+gamma2 <- with(as.list(gamma_fit4dpi), make_effect(A, k, d, d / 3))
+if (file_exists("gamma_model.rds")) {
+  gamma_model_4dpi <- readRDScache("gamma_model.rds")
+} else {
+  gamma_model_4dpi <- boot_calibration_4dpi(gamma_data)
+  saveRDScache(gamma_model_4dpi, "gamma_model.rds")
+}
+gamma_trajectories <- trajectories(gamma_model_4dpi)
+```
+
+Plotting the data with the model and its confidence interval:
+
+```{r}
+#| label: fig-gamma4dpi
+#| fig-cap: "**Oocyst size reduction $\\gamma$ at 7 dpi** as a function of time $t$ post treatment and at time $\\tau = 4$ days post infection. Each blue cross (jittered along the $x$-axis for visibility) is the average effect for 1 patient at 1 time point, the red ribbon represent the 95% confidence interval, the red line the median of the 1,000 boostrap samples, and the black line the model fit on the unbootsrapped data."
+#| 
+plot_data_model(gamma_data, gamma2, gamma_trajectories,
+                bquote("reduction" ~ gamma ~ "of the oocyst size at 7 dpi"))
+```
+
+
 
 ### Conversion functions
 
+#### Infectiousness
+
+##### As a function of oocyst load
+
+Figure 2B from @aleshnick_experimental_2020 suggests a non-linear relationship
+between the sporozoite load and the transmission efficiency of *P. yoelii* from
+*An. stephensi* mosquito to mice with 10,000 salivary gland sporozoites being
+significantly more likely to initiate a malaria infection. Furthermore, Figure 1 from
+@miura_strong_2019 documents a strong linear relationship between the numbers of
+*P. falciparum* oocysts at 8 dpi and sporozoites at 16 dpi in *An. stephensi*
+mosquitoes with about 1,000 sporozoites per oocyst (966, 95\% CI: 893–1038)).
+
+Let's load the data from Figure 2B of @aleshnick_experimental_2020 on the relationship
+between sporozoite load and the proportion of successful infections, converting it
+into a relationship with oocyst load using @miura_strong_2019's 1000 factor.
+
 ```{r}
-zeta <- function() {
-  
-}
+aleshnick2020 <- "ppat.1008181.s006.xlsx" |> 
+  read_excel2() |> 
+  mutate(load = `Salivary Gland Load` / 1000) |> 
+  rename(infection = `Malaria Infection`) |> 
+  select(load, infection)
 ```
+
+A 2-parameter exponential saturating function of the probability of transmission $g$ as
+a function of the oocyst load $L$:
+
+$$
+g(L) = B\cdot (1 - e^{-sL})
+$$
+
+Its corresponding R code:
+
+```{r}
+g <- function(L, B, s) B * (1 - exp(-s * L))
+```
+
+Let's calibrate it on @aleshnick_experimental_2020's data:
+
+```{r}
+th <- 25 # the number of oocysts below which the relationship is linear
+
+B <- aleshnick2020 |> 
+  filter(load > th) |> 
+  pull(infection) |> 
+  mean()
+
+s <- aleshnick2020 |> 
+  filter(load < th) |> 
+  arrange(load) |> 
+  map(~ zoo::rollmean(.x, 10)) |> 
+  as_tibble() |> 
+  lm(infection ~ -1 + load, data = _) |> 
+  coef()
+
+mLL <- function(x) {
+  -sum(with(aleshnick2020, dbinom(infection, 1, g(load, exp(x[1]), exp(x[2])), TRUE)))
+}
+
+params <- exp(optim(c(B = log(B), s = log(s)), mLL)$par)
+g_calibrated <- function(x) g(x, params[1], params[2])
+```
+
+Let's look at the relationship between oocyst load and infectiousness:
+
+```{r}
+max_load <- 250
+load_vals <- 1:max_load
+
+plot(load_vals, g_calibrated(load_vals), type = "h", lwd = lwd_val, col = 4,
+     xlim = c(0, max_load), ylim = c(0, .5),
+     xlab = "oocyst load L", ylab = "probability of transmission")
+```
+
+
+#### Maturation rate
 
 ```{r}
 xi <- function() {
