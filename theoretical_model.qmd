@@ -116,11 +116,12 @@ Time post infection at which the data are collected (in hours):
 dpi_ref_hours <- 4 * 24
 ```
 
-Axis labels:
+Axes labels:
 
 ```{r}
-axis_label_t <- "time t post treatment (hours)"
+axis_label_t <- bquote("time" ~ italic(t) ~ "post treatment (hours)")
 axis_label_TBA <- bquote("TBA" ~ alpha)
+axis_label_oocyst_load <- bquote("oocyst load" ~ italic(L))
 ```
 
 
@@ -593,20 +594,20 @@ plot_data_model <- function(data, model, simulations, ylabel, col_data = 4, col_
 Loading the experimental data:
 
 ```{r}
-alpha_data <- reading_exp_data("figure2a.rds")
+(alpha_data <- reading_exp_data("figure2a.rds"))
 ```
 
 Fitting the model to the data at 4 dpi:
 
 ```{r}
-alpha_fit4dpi <- with(alpha_data, calibrate4dpi(t, value))
+(alpha_fit4dpi <- with(alpha_data, calibrate4dpi(t, value)))
 ```
 
 Fitting the model to the boostrap samples of the data (it takes 12" on the M2 and 83"
 on the i7):
 
 ```{r eval = FALSE, purl = FALSE}
-alpha_model_4dpi <- boot_calibration_4dpi(alpha_data)
+(alpha_model_4dpi <- boot_calibration_4dpi(alpha_data))
 ```
 
 ```{r include = FALSE}
@@ -616,18 +617,19 @@ if (file_exists("alpha_model.rds")) {
   alpha_model_4dpi <- boot_calibration_4dpi(alpha_data)
   saveRDScache(alpha_model_4dpi, "alpha_model.rds")
 }
+alpha_model_4dpi
 ```
 
 Computing the trajectories of the bootstrapped fits:
 
 ```{r}
-alpha_trajectories <- trajectories(alpha_model_4dpi)
+(alpha_trajectories <- trajectories(alpha_model_4dpi))
 ```
 
 Let's define one model for $\alpha(t, \tau)$, assuming here $r = d$:
 
 ```{r}
-alpha1 <- with(as.list(alpha_fit4dpi), make_effect(A, k, d, d))
+(alpha1 <- with(as.list(alpha_fit4dpi), make_effect(A, k, d, d)))
 ```
 
 Plotting the data with the model and its confidence interval:
@@ -749,8 +751,6 @@ plot_data_model(gamma_data, gamma2, gamma_trajectories,
 
 #### Infectiousness
 
-##### As a function of oocyst load
-
 Figure 2B from @aleshnick_experimental_2020 suggests a non-linear relationship
 between the sporozoite load and the transmission efficiency of *P. yoelii* from
 *An. stephensi* mosquito to mice with 10,000 salivary gland sporozoites being
@@ -764,11 +764,11 @@ between sporozoite load and the proportion of successful infections, converting 
 into a relationship with oocyst load using @miura_strong_2019's 1000 factor.
 
 ```{r}
-aleshnick2020 <- "ppat.1008181.s006.xlsx" |> 
+(aleshnick2020 <- "ppat.1008181.s006.xlsx" |> 
   read_excel2() |> 
   mutate(load = `Salivary Gland Load` / 1000) |> 
   rename(infection = `Malaria Infection`) |> 
-  select(load, infection)
+  select(load, infection))
 ```
 
 A 2-parameter exponential saturating function of the probability of transmission $g$ as
@@ -806,8 +806,11 @@ mLL <- function(x) {
   -sum(with(aleshnick2020, dbinom(infection, 1, g(load, exp(x[1]), exp(x[2])), TRUE)))
 }
 
-params <- exp(optim(c(B = log(B), s = log(s)), mLL)$par)
-g_calibrated <- function(x) g(x, params[1], params[2])
+parameterize_g <- function(params) function(x) g(x, params[1], params[2])
+g_calibrated <- optim(c(B = log(B), s = log(s)), mLL) |> 
+  pluck("par") |> 
+  exp() |> 
+  parameterize_g()
 ```
 
 Let's look at the relationship between oocyst load and infectiousness:
@@ -820,7 +823,93 @@ load_vals <- 1:max_load
 
 plot(load_vals, g_calibrated(load_vals), type = "h", lwd = lwd_val, col = 4,
      xlim = c(0, max_load), ylim = c(0, .5),
-     xlab = "oocyst load L", ylab = "probability of transmission g")
+     xlab = axis_label_oocyst_load,
+     ylab = bquote("probability of transmission" ~ italic(g)))
+```
+
+We want to use this relationship to convert a reduction factor of the number of oocysts
+into a reduction factor of the infectiousness. Given that the relationship of
+@fig-infectiousness_oocyst_load is not linear, we'll aim at computing an average such
+conversion that would be expected for distributions of oocyst numbers typically
+observed in the field. For that let's use the data of @bompard_high_2020:
+
+```{r message = FALSE}
+(bompard2020 <- "doi_10_5061_dryad_9p8cz8wfh__v20210123/act2datasetRpcr.txt" |>
+  read_table2())
+```
+
+And here is a typical distribution and cumulative distribution of oocyst load in the
+field:
+
+```{r}
+#| label: fig-oocyst_load_distribution
+#| layout-ncol: 2
+#| fig-cap: "Typical distribution (a) and cumulative distribution (b) of oocyst load in the field. Data from @bompard_high_2020."
+#| fig-subcap:
+#|   - ''
+#|   - ''
+
+bompard2020 |> 
+  filter(0 < Total, Total < 50) |> 
+  with(hist(Total, 0:50, xlab = axis_label_oocyst_load, ylab = "frequency",
+            main = NA, col = 4))
+
+bompard2020 |> 
+  group_by(Total) |> 
+  tally() |> 
+  mutate(cum_n = cumsum(n) / sum(n)) |> 
+  with(plot(Total, cum_n, type = "h", col = 4, xlim = c(0, 100), ylim = c(.85, 1),
+            xlab = axis_label_oocyst_load, ylab = "cumulative proportion of samples"))
+```
+
+Let's non-parametrically model the cumulative distribution in order to compute weights:
+
+```{r}
+(weights <- bompard2020 |> 
+  filter(Total > 0) |> 
+  group_by(Total) |> 
+  tally() |> 
+  mutate(cum_n = cumsum(n) / sum(n)) |> 
+  with(approx(Total, cum_n, 1:max(Total))) |> 
+  setNames(c("load", "weight")) |> 
+  as_tibble() |>
+  mutate(across(weight, ~ c(.x[1], diff(.x)))))
+```
+
+Let's now use these weights $\omega$ together with @eq-gL to converts a reduction
+factor $\lambda$ in oocyst load into a reduction factor in infectiousness $\zeta$:
+
+$$
+\zeta(\lambda) = \sum_{L = 1}^{+\infty}\frac{g(\lambda L)}{g(L)}\omega(L)
+$$
+
+It's corresponding R code:
+
+```{r}
+make_zeta <- function(w, g) {
+  function(lambda) map_dbl(lambda, ~ with(w, sum(weight * g(.x * load) / g(load))))
+}
+ 
+zeta <- make_zeta(weights, g_calibrated) 
+```
+
+Let's vizualize the relationship between the two reduction factors:
+
+```{r fig.height = eps * 5, fig.width = eps * 5, margin1 = FALSE, margin2 = TRUE}
+#| label: fig-zeta
+#| fig-cap: Reduction factor $\zeta$ of infectiousness as a function of the reducing factor $\lambda$ of the oocyst load $L$.
+
+lambda_vals <- seq(0, 1, le = 512)
+zeta_vals <- zeta(lambda_vals)
+
+opar <- par(pty = "s", xpd = TRUE, plt = c(.15, .95, .15, .95))
+plot(lambda_vals, zeta_vals, type = "l", lwd = lwd_val, col = 4,
+     xaxs = "i", yaxs = "i",
+     xlab = bquote("reduction factor" ~ lambda ~ "of oocyst load"),
+     ylab = bquote("reduction factor" ~ zeta ~ "of infectiousness"))
+segments(0, 0, 1, 1)
+box(bty = "o")
+par(opar)
 ```
 
 
@@ -831,6 +920,9 @@ xi <- function() {
   
 }
 ```
+
+### $R_0$ reduction factor
+
 
 ```{r}
 reduction1 <- function(alpha, beta, delta, n, mu, a, p, m = Inf, EIPmax = 24 * 1000) {
