@@ -27,7 +27,7 @@ rm(file)
 ```{r include = FALSE, eval = FALSE}
 # To run all the code except the cached chunks:
 run_all <- function() {
-  knitr::purl("new_model.qmd", "tmp.R", documentation = FALSE)
+  knitr::purl("theoretical_model.qmd", "tmp.R", documentation = FALSE)
   source("tmp.R")
   file.remove("tmp.R")  
 }
@@ -78,7 +78,7 @@ par2 <- function(...) par(..., mgp = c(1.75, .5, 0), bty = "n")
 
 knitr::knit_hooks$set(
   margin1 = function(before, options, envir) {
-    if (before) par2(plt = c(.105, .97, .15, .95)) else NULL
+    if (before) par2(plt = c(.11, .97, .15, .95)) else NULL
   },
   margin2 = function(before, options, envir) {
     if (before) par2(plt = c(.05, .92, .15, .95)) else NULL
@@ -102,6 +102,7 @@ Colors:
 
 ```{r}
 YlOrRd11 <- hcl.colors(11, "YlOrRd", rev = TRUE)
+cols_shaw <- 1:4
 ```
 
 Number of parallel instances:
@@ -122,6 +123,7 @@ Axes labels:
 axis_label_t <- bquote("time" ~ italic(t) ~ "post treatment (hours)")
 axis_label_TBA <- bquote("TBA" ~ alpha)
 axis_label_oocyst_load <- bquote("oocyst load" ~ italic(L))
+axis_label_oocyst_size <- expression(mean ~ oocyst ~ size ~ at ~ 7 ~ dpi ~ (µm^2))
 ```
 
 
@@ -913,25 +915,217 @@ par(opar)
 ```
 
 
+
 #### Maturation rate
 
+Figure 1C of @shaw_multiple_2020 shows data of *P. falciparum* oocysts sizesat 7 dpi in
+*An. gambiae* for 4 populations of *P. falciparum* x numbers of blood meals. Loading
+the corresponding data:
+
 ```{r}
-xi <- function() {
-  
+(oosize7dpi <- "journal.ppat.1009131.s013.xlsx" |>
+  read_excel2("Fig1BC") |> 
+  select(Group, `Blood Feeds`, `Mean oocyst size`) |>
+  rename(group = Group, meal = `Blood Feeds`, size = `Mean oocyst size`) |> 
+  mutate(across(meal, as.factor)) |> 
+  na.exclude())
+```
+
+Let's look at the data:
+
+```{r}
+#| label: fig-oocyst_sizes7dpi
+#| fig-cap: "Oocyst sizes at 7 dpi in the *P. falciparum* / *An. gambiae* system, for 4
+#| different groups. Data from Figure 1C of @shaw_multiple_2020."
+
+oosize7dpi |>
+  mutate(labels = paste(group, meal),
+         at1 = as.numeric(as.factor(labels)),
+         at2 = jitter(at1),
+         col = cols_shaw[at1]) |> 
+  (\(x){
+    x |> 
+      with({
+        plot(at2, size, col = col, xaxt = "n", ylim = c(0, max(size)),
+             xlab = NA, ylab = axis_label_oocyst_size)
+        points(at2, size, col = adjustcolor(col, .2), pch = 19)
+      })
+    x |> 
+      select(at1, labels) |> 
+      unique() |> 
+      with(axis(1, at1, labels, tick = FALSE, line = -1, lty = 0))
+  })()
+```
+
+Still for the *P. falciparum* / *An. gambiae* system, Figure 3C of @shaw_multiple_2020
+shows the proportion of mosquitoes that are infectious as a function of time post
+infection, separately for the same 4 groups considered above. Let's load the data:
+
+```{r}
+second_meal <- 3    # the time at which the second meal is given (needed for the model)
+
+(EIP <- "journal.ppat.1009131.s013.xlsx" |>
+  read_excel2("Fig3 & FigS2") |> 
+  rename(group = Group, meal = `Blood Feeds`, dpi = `Days pIBM`) |> 
+  mutate(infected = `Infected?` == "Yes",
+         time = dpi - second_meal,
+         across(meal, as.factor)) |> 
+  select(group, meal, dpi, infected, time) |> 
+  na.exclude())
+```
+
+The models:
+
+```{r}
+models <- EIP |>
+  summarise(mod = list(glm(infected ~ time + time:meal, binomial)), .by = group)
+```
+
+Computing the models predictions together with the data summaries for each combination:
+
+```{r}
+dpis <- seq(0, 15, le = 512)
+
+pred_prop <- EIP |> 
+  nest(data = c(dpi, infected, time)) |> 
+  left_join(models, "group") |> 
+  mutate(predictions =
+           map2(mod, meal,
+                ~ tibble(dpi = dpis + second_meal,
+                         prd = predict2(.x, tibble(time = dpis, meal = .y)))),
+         proportions =
+           map(data,
+               ~ .x |>
+                 summarise(prop = list(prop.test(sum(infected), length(infected))),
+                           .by = dpi) |> 
+                 mutate(p  = map_dbl(prop, "estimate"),
+                        ci = map(prop, ~ setNames(.x$conf.int, c("lwr", "upr")))) |>
+                 unnest_wider(ci)))
+```
+
+The functions with axes labels for the proportion of infectious mosquitoes:
+
+```{r}
+plot_pim <- function(...) {
+  plot(..., xlab = "days post infection", ylab = "proportion of infectious mosquitoes")
 }
 ```
+
+A function that plots the model predictions together with the data summaries for 1
+combination:
+
+```{r}
+plot1combination <- function(predictions, proportions, col) {
+  with(predictions, plot_pim(dpi, prd, type = "l", lwd = lwd_val, col = col))
+  with(proportions, {
+    arrows2(dpi, lwr, dpi, upr, col = col)
+    points(dpi, p, pch = 19, col = col)
+  })  
+}
+```
+
+Plotting all the model predictions and data summaries for all combinations:
+
+```{r fig.height = eps * 5 / 1.4, fig.width = eps * 7 / 1.4}
+#| label: fig-proportion_infectious_mosquitoes
+#| layout-ncol: 2
+#| fig-cap: "Proportion of infectious mosquitoes as a function of time post infection
+#| in the *P. falciparum* / *An. gambiae* system, for 4 different groups, showing both the model predictions (lines) and the data summaries (proportion with 95% CI at 4 time points). Data from Figure 3C of @shaw_multiple_2020."
+#| fig-subcap:
+#|   - 'dsGFP 1'
+#|   - 'dsGFP 2'
+#|   - 'dsLp 1'
+#|   - 'dsLp 2'
+
+opar <- par(plt = c(.15, .95, .21, .89))
+with(pred_prop, pwalk(list(predictions, proportions, cols_shaw),
+                      ~ plot1combination(..1, ..2, ..3)))
+par(opar)
+```
+
+Plotting all the model predictions for all combinations on 1 single plot:
+
+```{r}
+#| label: fig-proportion_infectious_mosquitoes_all
+#| fig-cap: "Proportion of infectious mosquitoes as a function of time post infection
+#| in the *P. falciparum* / *An. gambiae* system, for 4 different groups, showing the model predictions. Data from Figure 3C of @shaw_multiple_2020."
+
+with(pred_prop, {
+  predictions |> 
+    bind_rows() |> 
+    with(plot_pim(dpi, prd, type = "n"))
+  predictions |> 
+    walk2(cols_shaw, ~ with(.x, lines(dpi, prd, col = .y, lwd = lwd_val)))
+})
+
+labels <- EIP |> 
+  select(group, meal) |> 
+  unique() |> 
+  with(paste(group, meal))
+
+legend("topleft", legend = labels, col = cols_shaw, lty = 1, lwd = lwd_val, bty = "n")
+```
+
+The EIP on such curves is essentially the inflexion point. This means that the rate of
+maturation is simply the exponential rate of the logistic growth curve. Now, we want to
+retrieve these rates of maturation are relate them to the oocyst sizes at 7 dpi. The
+rates:
+
+```{r}
+rates <- models |> 
+  mutate(rates = map(mod, ~ tibble(meal = unique(EIP$meal),
+                                   rate = cumsum(coef(.x)[-1])))) |> 
+  unnest(rates)
+```
+
+The oocysts sizes at 7 dpi:
+
+```{r}
+oocyst_sizes_7dpi <- summarise(oosize7dpi, size = mean(size), .by = c(group, meal))
+```
+
+Merging the rates and sizes:
+
+```{r}
+rates_sizes <- left_join(rates, oocyst_sizes_7dpi, c("group", "meal"))
+```
+
+The modelled relationship between rate and size:
+
+```{r}
+mod_size2rate <- lm(rate ~ size, rates_sizes)
+make_size2rate <- function(m) function(s) predict(m, list(size = s))
+size2rate <- make_size2rate(mod_size2rate)
+```
+
+Let's look at the relationship between rate and size at 7 dpi:
+
+```{r}
+with(rates_sizes, plot(size, rate, col = cols_shaw, pch = 19, cex = 1.5,
+     xlim = c(0, 1100), ylim = c(0, 1.1),     
+     xlab = "marc", ylab = "oocyst maturity rate"))
+
+abline(mod_size2rate, col = "grey", lwd = lwd_val)
+```
+
+The final step consists in converting a reduction factor $q$ of oocyst sizes at 7 dpi
+into a reduction factor $\xi$ of the parasite maturation rate:
+
+```{r}
+xi <- function(q, ref_size) size2rate(q * ref_size) / size2rate(ref_size)
+```
+
+
 
 ### $R_0$ reduction factor
 
 
 ```{r}
 reduction1 <- function(alpha, beta, delta, n, mu, a, p, m = Inf, EIPmax = 24 * 1000) {
-  denominator <- ifelse(is.infinite(m), 1, m)
-    
   l <- function(tau) {
     map_dbl(tau,
             ~ 1 - integrate2(function(x) (1 - (1 - alpha(x, .x)) * (1 - beta(x, .x))),
-                             0, m) / denominator)
+                             0, m) / m)
   }
   
   lambda <- function(tau) {
@@ -939,7 +1133,7 @@ reduction1 <- function(alpha, beta, delta, n, mu, a, p, m = Inf, EIPmax = 24 * 1
   }
     
   q <- function(tau) {
-    map_dbl(tau, ~ 1 - integrate2(function(x) gamma(x, .x), 0, m) / denominator)
+    map_dbl(tau, ~ 1 - integrate2(function(x) gamma(x, .x), 0, m) / m)
   }
   
   kappa <- function(tau) {
@@ -951,5 +1145,7 @@ reduction1 <- function(alpha, beta, delta, n, mu, a, p, m = Inf, EIPmax = 24 * 1
   theta * exp((n - EIP) * mu)  
 }
 ```
+
+
 
 

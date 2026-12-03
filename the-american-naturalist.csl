@@ -49,7 +49,7 @@
   
   <macro name="secondary-contributors">
     <choose>
-      <if type="chapter paper-conference" match="none">
+      <if type="chapter paper-conference article-journal" match="none">
         <names variable="translator" delimiter=", " prefix=" (" suffix=")">
           <name and="symbol" initialize-with=". " delimiter=", "/>
           <label form="short" prefix=", "/>
