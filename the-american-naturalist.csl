@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="never" default-locale="en-US">
+
   <info>
     <title>The American Naturalist</title>
     <id>http://www.zotero.org/styles/the-american-naturalist</id>
@@ -18,11 +19,13 @@
     <updated>2012-11-08T12:00:00+00:00</updated>
     <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
   </info>
+  
   <locale xml:lang="en">
     <terms>
       <term name="translator" form="short">trans.</term>
     </terms>
   </locale>
+  
   <macro name="container-contributors">
     <choose>
       <if type="chapter paper-conference" match="any">
@@ -43,6 +46,7 @@
       </if>
     </choose>
   </macro>
+  
   <macro name="secondary-contributors">
     <choose>
       <if type="chapter paper-conference" match="none">
@@ -56,9 +60,11 @@
       </if>
     </choose>
   </macro>
+  
   <macro name="author">
     <names variable="author">
-      <name name-as-sort-order="first" and="text" sort-separator=", " initialize-with=". " delimiter=", " delimiter-precedes-last="always"/>
+      <name name-as-sort-order="all" sort-separator=" " initialize-with="." delimiter=", " delimiter-precedes-last="never" and="symbol" delimiter-precedes-et-al="never"/>
+      <et-al font-style="italic"/>
       <label form="short" prefix=", "/>
       <substitute>
         <names variable="editor"/>
@@ -75,9 +81,11 @@
       </substitute>
     </names>
   </macro>
+  
   <macro name="author-short">
     <names variable="author">
       <name form="short" and="text" delimiter=", " initialize-with=". "/>
+      <et-al font-style="italic"/>
       <substitute>
         <names variable="editor"/>
         <names variable="translator"/>
@@ -96,6 +104,7 @@
       </substitute>
     </names>
   </macro>
+  
   <macro name="title">
     <choose>
       <if type="report thesis" match="any">
@@ -113,6 +122,7 @@
       </else>
     </choose>
   </macro>
+  
   <macro name="publisher">
     <choose>
       <if type="report thesis" match="any">
@@ -140,6 +150,7 @@
       </else>
     </choose>
   </macro>
+  
   <macro name="event">
     <choose>
       <if variable="event">
@@ -159,6 +170,7 @@
       </if>
     </choose>
   </macro>
+  
   <macro name="issued">
     <choose>
       <if type="bill legal_case legislation" match="none">
@@ -181,6 +193,7 @@
       </if>
     </choose>
   </macro>
+  
   <macro name="issued-year">
     <choose>
       <if variable="issued">
@@ -195,6 +208,7 @@
       </else>
     </choose>
   </macro>
+  
   <macro name="edition">
     <choose>
       <if is-numeric="edition">
@@ -208,11 +222,12 @@
       </else>
     </choose>
   </macro>
+  
   <macro name="locators">
     <choose>
       <if type="article-journal article-magazine" match="any">
         <group prefix=" " delimiter=":">
-          <text variable="volume"/>
+          <text variable="volume" font-weight="bold"/>
           <text variable="page"/>
         </group>
       </if>
@@ -252,22 +267,24 @@
       </else-if>
     </choose>
   </macro>
+  
   <macro name="citation-locator">
     <group>
       <label variable="locator" form="short"/>
       <text variable="locator" prefix=" "/>
     </group>
   </macro>
+  
   <macro name="container">
     <choose>
       <if type="bill legal_case legislation" match="none">
-        <text variable="container-title"/>
+        <text variable="container-title" font-style="italic"/>
       </if>
       <else>
         <group delimiter=" " prefix=", ">
           <choose>
             <if variable="container-title">
-              <text variable="volume"/>
+              <text variable="volume" font-weight="bold"/>
               <text variable="container-title"/>
               <group delimiter=" ">
                 <!--change to label variable="section" as that becomes available -->
@@ -296,6 +313,11 @@
       </else>
     </choose>
   </macro>
+  
+  <macro name="doi">
+    <text variable="DOI"/>
+  </macro>
+  
   <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true" collapse="year">
     <sort>
       <key macro="issued-year"/>
@@ -311,6 +333,7 @@
       </group>
     </layout>
   </citation>
+  
   <bibliography et-al-min="8" et-al-use-first="7" entry-spacing="0" subsequent-author-substitute="&#8212;&#8212;&#8212;">
     <sort>
       <key macro="author"/>
@@ -320,7 +343,7 @@
       <group suffix=".">
         <group delimiter=". ">
           <text macro="author"/>
-          <text macro="issued"/>
+          <text macro="issued" font-weight="bold"/>
         </group>
         <group delimiter=". ">
           <text macro="title" prefix=" "/>
@@ -329,7 +352,7 @@
             <text macro="secondary-contributors"/>
             <group delimiter=", ">
               <text macro="container"/>
-              <text variable="collection-title"/>
+              <text variable="collection-title" font-style="italic"/>
             </group>
           </group>
         </group>
@@ -337,6 +360,7 @@
         <group delimiter=", " prefix=". ">
           <text macro="event"/>
           <text macro="publisher"/>
+          <text macro="doi" prefix=" "/>
         </group>
       </group>
     </layout>

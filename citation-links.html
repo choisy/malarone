@@ -1,0 +1,17 @@
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".citation").forEach(citation => {
+    const link = citation.querySelector("a[href^='#ref-']");
+    if (!link) return;
+
+    const wrapper = document.createElement("a");
+    wrapper.href = link.getAttribute("href");
+    wrapper.innerHTML = citation.innerHTML;
+    wrapper.querySelectorAll("a").forEach(a => {
+      a.replaceWith(...a.childNodes);
+    });
+
+    citation.replaceChildren(wrapper);
+  });
+});
+</script>
