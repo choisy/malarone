@@ -5,6 +5,8 @@ format:
   html:
     toc: true
     toc-depth: 4
+    include-after-body: citation-links.html
+    css: styles.css
 editor: source
 editor_options: 
   chunk_output_type: console
@@ -774,7 +776,7 @@ a function of the oocyst load $L$:
 
 $$
 g(L) = B\cdot (1 - e^{-sL})
-$$
+$$ {#eq-gL}
 
 Its corresponding R code:
 
@@ -811,12 +813,14 @@ g_calibrated <- function(x) g(x, params[1], params[2])
 Let's look at the relationship between oocyst load and infectiousness:
 
 ```{r}
+#| label: fig-infectiousness_oocyst_load
+#| fig-cap: "Relationship between oocyst load $L$ and probability of transmission $g$ as inferred from data from  @aleshnick_experimental_2020 and @miura_strong_2019 to calibrate @eq-gL."
 max_load <- 250
 load_vals <- 1:max_load
 
 plot(load_vals, g_calibrated(load_vals), type = "h", lwd = lwd_val, col = 4,
      xlim = c(0, max_load), ylim = c(0, .5),
-     xlab = "oocyst load L", ylab = "probability of transmission")
+     xlab = "oocyst load L", ylab = "probability of transmission g")
 ```
 
 
