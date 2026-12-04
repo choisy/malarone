@@ -277,7 +277,7 @@ $\beta(t, \tau)$ and $\gamma(t, \tau)$:
 
 $$
 f(t,\tau) = \min\left(1,\, A \cdot (1 - e^{-kt})\cdot e^{-(dt + r\tau)}\right)
-$$
+$$ {#eq-f}
 
 whereby,
 
@@ -439,14 +439,14 @@ parasite load $L$:
 
 $$
 g(L) = (1 - e^{-sL})B
-$$
+$$ {#eq-gL}
 
 We use this relationship to define the function $\zeta$ that converts a reduction
 factor $\lambda$ of parasite load into a reduction factor of infectiousness:
 
 $$
 \zeta(\lambda) = \sum_{L = 1}^{+\infty}\frac{g(\lambda L)}{g(L)}\omega(L)
-$$
+$$ {#eq-zeta}
 
 where $\omega(L)$ is the probability distribution of the parasite loads observed in the
 field (e.g. Bompard et al. 2020).
@@ -468,13 +468,19 @@ $$
 
 ### Treatment of infected
 
-If a proportion $p_i$ of the new cases is treated then we need to wo
+The treatment of infected is more challenging because it requires the computation of
+the incidence that depends on the value of $R_0$ and finding the equilibrium value of
+$R_0$ (its reduction of in return depending on incidence). It is further complicated by
+what incidence exactly we want to take into consideration, two extremes being the
+incidence of any infections or the incidence of first infections only. The distinction
+
 
 ## Data
 
 ### Drug effects
 
-A version of the $f$ functional relationship at 4 dpi:
+A version of the $f$ functional relationship of @eq-f at $\tau = 4$ dpi that is the
+only time point post infection for which we have data:
 
 ```{r}
 f4dpi <- function(t, A, k, d) A * (1 - exp(-k * t)) * exp(-d * t)
@@ -803,14 +809,8 @@ into a relationship with oocyst load using @miura_strong_2019's 1000 factor.
   select(load, infection))
 ```
 
-A 2-parameter exponential saturating function of the probability of transmission $g$ as
-a function of the oocyst load $L$:
-
-$$
-g(L) = B\cdot (1 - e^{-sL})
-$$ {#eq-gL}
-
-Its corresponding R code:
+The R code of the 2-parameter exponential saturating function of the probability of
+transmission $g$ as a function of the oocyst load $L$ (@eq-gL):
 
 ```{r}
 g <- function(L, B, s) B * (1 - exp(-s * L))
@@ -910,13 +910,8 @@ Let's non-parametrically model the cumulative distribution in order to compute w
 ```
 
 Let's now use these weights $\omega$ together with @eq-gL to converts a reduction
-factor $\lambda$ in oocyst load into a reduction factor in infectiousness $\zeta$:
-
-$$
-\zeta(\lambda) = \sum_{L = 1}^{+\infty}\frac{g(\lambda L)}{g(L)}\omega(L)
-$$
-
-It's corresponding R code:
+factor $\lambda$ in oocyst load into a reduction factor in infectiousness $\zeta$
+(@eq-zeta):
 
 ```{r}
 make_zeta <- function(w, f) {
