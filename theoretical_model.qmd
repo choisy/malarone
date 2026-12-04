@@ -1265,12 +1265,12 @@ fct <- function(t, tau) {
   integrate2(kappa, 0, tau) - n
 }
 
-system.time(
 kappa_vals <- tibble(tau = 24 * seq(0, 30)) |> 
   mutate(kappa = future_map_dbl(tau, ~ fct(28 * 24, .x)))
-)
 
 with(kappa_vals, plot(tau, kappa, type = "l")); abline(h = 0); abline(v = n)
+
+rm(alpha, beta, fct, t, tau, l_vals, a, p, lambda_vals, mu, theta_vals, q_vals, n, kappa_vals)
 ```
 
 ```{r}
