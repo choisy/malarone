@@ -864,7 +864,7 @@ We want to use this relationship to convert a reduction factor of the number of 
 into a reduction factor of the infectiousness. Given that the relationship of
 @fig-infectiousness_oocyst_load is not linear, we'll aim at computing an average such
 conversion that would be expected for distributions of oocyst numbers typically
-observed in the field. For that let's use the data of @bompard_high_2020:
+observed in the field. For that let's use the data of Figure 2 of @bompard_high_2020:
 
 ```{r message = FALSE}
 (bompard2020 <- "doi_10_5061_dryad_9p8cz8wfh__v20210123/act2datasetRpcr.txt" |>
@@ -1094,7 +1094,11 @@ labels <- EIP |>
   unique() |> 
   with(paste(group, meal))
 
-legend("topleft", legend = labels, col = cols_shaw, lty = 1, lwd = lwd_val, bty = "n")
+legend_shaw <- function(...) {
+  legend("topleft", legend = labels, col = cols_shaw, bty = "n", ...)
+}
+
+legend_shaw(lty = 1, lwd = lwd_val)
 ```
 
 The EIP on such curves is essentially the inflexion point. This means that the rate of
@@ -1132,11 +1136,15 @@ size2rate <- make_size2rate(mod_size2rate)
 Let's look at the relationship between rate and size at 7 dpi:
 
 ```{r}
+#| label: fig-rate_x_size7dpi
+#| fig-cap: "The oocyst maturation rate as a function of the oocyst size at 7 dpi, as inferred from data from @shaw_multiple_2020. The grey line shaws the linear model in what follows used to do the conversion of an observed reduction in oocyst size at 7 dpi into a reduction in oocyst maturation rate."
+
 with(rates_sizes, plot(size, rate, col = cols_shaw, pch = 19, cex = 1.5,
      xlim = c(0, 1100), ylim = c(0, 1.1),     
-     xlab = "marc", ylab = "oocyst maturity rate"))
+     xlab = axis_label_oocyst_size, ylab = "oocyst maturity rate"))
 
 abline(mod_size2rate, col = "grey", lwd = lwd_val)
+legend_shaw(pch = 19)
 ```
 
 A function that creates the $\xi$ using a a given reference size:
@@ -1147,10 +1155,10 @@ make_xi <- function(ref_size) function(q) size2rate(q * ref_size) / size2rate(re
 
 Let's now load the raw data on oocysts sizes:
 
-```{r}
+```{r message = FALSE}
 placebo <- c(7:9, 13, 17, 19, 20)
 
-oocyst_size <- "oocyst_size2.txt" |>
+(oocyst_size <- "oocyst_size2.txt" |>
   read_table2() |> 
   mutate(across(Area, ~ .x * 1e6)) |> 
   rename(patient_id = patient,
@@ -1159,7 +1167,7 @@ oocyst_size <- "oocyst_size2.txt" |>
          area = Area) |> 
   mutate(treatment = case_when(patient_id %in% placebo ~ "AL+Placebo",
                                .default = "AL+AP")) |> 
-  select(treatment, patient_id, mosquito_id, time_point, area, Total_oocysts)
+  select(treatment, patient_id, mosquito_id, time_point, area, Total_oocysts))
 ```
 
 And use the mean oocyst size in the control to create the $\xi$ function:
@@ -1273,7 +1281,10 @@ with(kappa_vals, plot(tau, kappa, type = "l")); abline(h = 0); abline(v = n)
 rm(alpha, beta, fct, t, tau, l_vals, a, p, lambda_vals, mu, theta_vals, q_vals, n, kappa_vals)
 ```
 
-**Warning:** the time unit for the parameters of this function below is hours.
+::: {.callout-warning title="Time unit"}
+The time unit for the parameters of the function `reduction1()` below is **hours**.
+:::
+
 
 ```{r}
 reduction1 <- function(alpha, beta, gamma, n, mu, a, p, m = Inf, EIPmax = 24 * 1000) {
@@ -1309,8 +1320,11 @@ reduction1(alpha2, beta2, gamma2, n = 10 * 24, mu = 1 / 14 / 24, a = 1 / 3 / 24,
 
 ## Mass treatment
 
-**Warning:** in the following function, `T_min` and `T_max` are expressed in weeks
+::: {.callout-warning title="Time unit"}
+In the function `mass_treatment()` below, `T_min` and `T_max` are expressed in weeks
 whereas all the other rates and durations use the day as time unit.
+:::
+
 
 ```{r}
 mass_treatment <- function(p = 0:10 / 10, T_min = 3, T_max = 8,
@@ -1380,6 +1394,9 @@ if (file_exists("mtreat1.rds")) {
 ```
 
 ```{r}
+#| label: fig-mass_treatment1
+#| fig-cap: "**Mass treatment scenario:** $R_0$ reduction factor as a function of (i) the proportion of of the total population receiving treatment (color code of the lines) and (ii) the frequency at which treated people take their treatment ($x$-axis)."
+
 plot_mass_treatment(mtreat1)
 ```
 
