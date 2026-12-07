@@ -433,7 +433,7 @@ $$
 
 #### Infectiousness
 
-Controlled experimental data (e.g. Aleshnick et al. 2020) suggest a exponential
+Controlled experimental data (e.g. @aleshnick_experimental_2020) suggest a exponential
 saturating function of the probability $g$ of transmission as a function of the
 parasite load $L$: 
 
@@ -449,11 +449,11 @@ $$
 $$ {#eq-zeta}
 
 where $\omega(L)$ is the probability distribution of the parasite loads observed in the
-field (e.g. Bompard et al. 2020).
+field (e.g. @bompard_high_2020).
 
 #### Maturation rate
 
-Controlled experimental data (e.g. Shaw et al. 2020) suggest
+Controlled experimental data (e.g. @shaw_multiple_2020) suggest...
 
 
 ### Mass treatment
@@ -468,12 +468,44 @@ $$
 
 ### Treatment of infected
 
-The treatment of infected is more challenging because it requires the computation of
-the incidence that depends on the value of $R_0$ and finding the equilibrium value of
-$R_0$ (its reduction of in return depending on incidence). It is further complicated by
-what incidence exactly we want to take into consideration, two extremes being the
-incidence of any infections or the incidence of first infections only. The distinction
+In the Ross-MacDonald model the equilibrium force of infection reads
 
+$$
+\bar{\lambda} = r\frac{R_0-1}{1 + ac/\mu}
+$$ {#eq-foi}
+
+and the equilibrium per capita incidence of infections reads
+
+$$
+\bar{I} = r\frac{R_0-1}{R_0 + ac/\mu}
+$$ {#eq-incidence}
+
+where $c$ is the efficiency of transmission from human to mosquito and $r$ is the human
+recovery rate [@smith_statics_2004]. In areas of high malaria transmission, individuals
+repeatedly exposed to malaria parasites progressively acquire clinical immunity,
+reducing the probability $p_c$ that an infection results in clinical disease. We can
+phenomenologically model this probability $p_c$ as a function of the force of infection
+$\bar{\lambda}$ as so
+
+$$
+p_c = \frac{p_m}{1 + \alpha \bar{\lambda}}
+$$ {#eq-proba_clinical_case}
+where $p_m$ is the maximum value of $p_c$. Combining @eq-foi, @eq-incidence and
+@eq-proba_clinical_case, we can express the incidence of clinical cases as so:
+
+$$
+\bar{I}_c = p_mr\frac{(R_0 - 1)}
+                 {(R_0 + ac/\mu) \left(1 + \alpha r \frac{R_0 - 1}{1 + ac/\mu}\right)}.
+$$ {#eq-clinical_incidence}
+
+Note that, from the above equation, we can relate $\alpha$ to the value ${R_0}_m$ of
+$R_0$ at which the incidence of clinical cases is maximal:
+
+$$
+\alpha = \frac{(1 + ac/\mu)^2}{r\cdot({R_0}_m - 1)^2}
+$$
+
+If $p_i$ is the proportion of clinical cases that are treated, then 
 
 ## Data
 
@@ -1394,4 +1426,41 @@ if (file_exists("mtreat1.rds")) {
 
 plot_mass_treatment(mtreat1)
 ```
+
+
+
+## Treatment of infected
+
+R code of @eq-incidence:
+
+```{r}
+incidence <- function(R0 = 50, a = 1 / 3, c = .3, mu = 1 / 14,
+                      r = 1 / 200, muh = 1 / 60 / 365) {
+  (r + muh) * (R0 - 1) * (R0 + a * c / mu)
+}
+```
+
+R code of @eq-incidence1:
+
+```{r}
+incidence1 <- function(R0 = 50, a = 1 / 3, c = .3, mu = 1 / 14,
+                       r = 1 / 200, muh = 1 / 60 / 365) {
+  tmp <- (r + muh) * (R0 - 1)
+  muh * tmp / (muh * (1 + a * c / mu) + tmp)
+}
+```
+
+Let's visualize these incidences:
+
+```{r}
+incidences <- tibble(R0 = 1:100) |> 
+  mutate(inc = map_dbl(R0, incidence),
+         inc1 = map_dbl(R0, incidence1))
+
+with(incidences, {
+  plot(R0, inc, type = "l")
+  plot(R0, inc1, type = "l")
+})
+```
+
 
