@@ -298,7 +298,8 @@ the maximum value of the drug effect at $\tau = 4$ dpi.
 
 #### Single blood meal on treated human
 
-The mean reduction factor of the parasite load due to TBA and TRA and across the population of infected mosquitoes at times $t$ and $\tau$ reads
+The mean reduction factor of the parasite load due to TBA and TRA and across the
+population of infected mosquitoes at times $t$ and $\tau$ reads
 
 $$
 (1 - \alpha(t, \tau))(1 - \beta(t, \tau)).
@@ -306,13 +307,13 @@ $$
 
 Call $h(t)$ the density of probability of the
 **distribution of times post treatment** in the population of treated humans.
-The mean reduction factor $l(\tau, m)$ of the parasite load across the population of
+The mean reduction factor $l(\tau, m, h)$ of the parasite load across the population of
 infected mosquitoes at $\tau$ time units post infection due to
 **1 blood meal on a person treated sometimes during the past m time units** then reads
 
 $$
-l(\tau, m) = 1 - \frac{\int_0^{m}[1 - (1 - \alpha(t, \tau))(1 - \beta(t, \tau))]h(t)dt}{\int_0^{m}h(t)dt}.
-$$
+l(\tau, m, h) = 1 - \frac{\displaystyle\int_0^{m}[1 - (1 - \alpha(t, \tau))(1 - \beta(t, \tau))]h(t)dt}{\displaystyle\int_0^{m}h(t)dt}.
+$$ {#eq-l}
 
 
 #### Multiple blood meals, $p\%$ human treated
@@ -322,26 +323,26 @@ Call
 * $a$ the **mosquito biting rate**,
 * $p(m)$ the **proportion of the human population that has received treatment** over
 the past $m$ time units and
-* $\lambda(\tau,m)$ the **mean cumulative reduction factor of the parasite load due to all the bites that have occurred until time $\tau$**.
+* $\lambda(\tau,m,h)$ the **mean cumulative reduction factor of the parasite load due to all the bites that have occurred until time $\tau$**.
 The fact that each bite on a treated human reduces the parasite load of
-$100(1 - l(\tau,m)) \%$ is conveyed by the following differential equation
+$100(1 - l(\tau,m,h)) \%$ is conveyed by the following differential equation
 
 $$
-\frac{d\lambda}{d\tau} = -(1 - l(\tau, m)) a p(m) \lambda(\tau, m).
+\frac{d\lambda}{d\tau} = -(1 - l(\tau, m, h)) a p(m) \lambda(\tau, m, h).
 $$
 
 If we now assume that mosquitoes get infected by bites on untreated humans only then
 
 $$
-\lambda(0, m) = 1,
+\lambda(0, m, h) = 1,
 $$
 
 which leads to the following expression of the mean cumulative reduction factor of the
 parasite load at time $\tau$
 
 $$
-\lambda(\tau, m) = \exp\left[-ap(m)\int_0^\tau(1 - l(u,m))du\right].
-$$
+\lambda(\tau, m, h) = \exp\left[-ap(m)\int_0^\tau(1 - l(u,m,h))du\right].
+$$ {#eq-lambda}
 
 #### Infectiousness reduction
 
@@ -356,77 +357,135 @@ The mean reduction factor of mosquito infectiousness in the total mosquito popul
 due to TBA and TRA can then be expressed as
 
 $$
-\theta = \int_0^{+\infty}\mu e^{-\mu\tau}\zeta(\lambda(\tau,m))d\tau.
+\theta = \int_0^{+\infty}\mu e^{-\mu\tau}\zeta(\lambda(\tau,m, h))d\tau.
 $$ {#eq-theta}
 
 ### Incubation period
 
 Call $z(\tau)$ the **proportion of infectious mosquitoes** at time $\tau$ post
-infection and assume it increases logistically from some arbitrary value close to 0
-right after infection to 1 when all the mosquitoes are infectious. Under the same
-assumption as above that mosquitoes get infected by bites on untreated humans only then
+infection and assume it increases logistically at the rate $\nu(\tau)$ from some value
+close to 0 right after infection to 1 when all the mosquitoes are infectious. The fact
+that the growth rate $\nu$ depends on $\tau$ accounts for the fact it cumulatively
+gets reduced by any blood meal taken on treated patients. Furthermore,
+
+* assuming, as in the previous section, that mosquitoes get infected by bites on
+untreated humans only and
+* defining here the EIP as the time $T$ post infection where $z(T) = 1 / 2$,
+
+then
 
 $$
 z(\tau) = 1 \bigg/ \left( 1 + \exp\left(n \nu(0) - \int_0^\tau\nu(s)ds\right) \right)
 $$
 
-where
-
-* the growth rate $\nu$ depends on $\tau$ accounting for the fact it cumulatively
-gets reduced by any blood meal taken on treated patients and
-* $n$ is the EIP in absence of treatment. By definition, the EIP $T$ is the mean time
-post infection at which the parasite reaches maturity for transmission, thus implicitly
-defined as
-
-$$
-z(T) = \frac{1}{2}.
-$$
-We can verify that, in absence of treatment (i.e. $\nu(\tau) = \nu(0)$, $\forall\tau$),
-$z(n) = 1/2$.
+where $n$ is the EIP in absence of treatment. We can indeed verify that, in absence of
+treatment (i.e. $\nu(\tau) = \nu(0)$, $\forall\tau$), $z(n) = 1/2$.
 
 
 #### Single blood meal on treated human
 
-The mean reduction factor $q(\tau,m)$ of the oocyst size at 7 dpi across the
+The mean reduction factor $q(\tau,m,h)$ of the oocyst size at 7 dpi across the
 population of infected mosquitoes at $\tau$ time units post infection due to
 **1 blood meal on a person treated sometimes during the past $m$ time units** reads
 
 $$
-q(\tau,m) = 1 - \frac{\int_0^{m} \gamma(t, \tau) h(t) dt}{\int_0^{m}h(t) dt}
-$$
+q(\tau,m,h) = 1 - \frac{\int_0^{m} \gamma(t, \tau) h(t) dt}{\int_0^{m}h(t) dt}
+$$  {#eq-q}
 
 
 #### Multiple bites, $p\%$ human treated
 
 In a similar way as done above for the parasite load, we can express the fact that each
-bite on treated human reduces the maturation rate $\nu$ by $100(1 - \xi(q(\tau,m)))\%$
+bite on treated human reduces the maturation rate $\nu$ by $100(1 - \xi(q(\tau,m,h)))\%$
 by the following differential equation
 
 $$
-\frac{d\nu}{d\tau} = - (1 - \xi(q(\tau,m)))ap(m)\nu(\tau,m)
+\frac{d\nu}{d\tau} = - (1 - \xi(q(\tau,m,h)))ap(m)\nu(\tau)
 $$
 where $\xi(q)$ is a function that converts a reduction factor $q$ of oocyst size at 7
-dpi into a reduction factor of the parasite maturation rate. This leads to the
-following expression of the mean cumulative reduction factor of the maturation rate:
+dpi into a reduction factor of the parasite maturation rate.
+Call $\kappa(\tau, m, h) = \nu(\tau) / \nu(0)$ the mean cumulative reduction factor of
+the maturation rate. Its expression can then be derived by integrating the above
+equation:
 
 $$
-\kappa(\tau,m) = \exp\left[-ap(m) \int_0^\tau (1-\xi(q(s,m)))\,ds\right]
-$$
+\kappa(\tau,m,h) = \exp\left[-ap(m) \int_0^\tau (1-\xi(q(s,m,h)))\,ds\right]
+$$  {#eq-kappa}
 
 Now that we have this, we can implicitly express the average EIP $T$ in presence of the
 treatment in the human population as the value $T$ satisfying 
 
 $$
-\int_0^T \kappa(s,m)ds = n
+\int_0^T \kappa(s,m,h)ds = n
 $$
+
+### Incubation period 2
+
+Call $n$ the **extrinsic incubation period** (EIP) in the absence of treatment and
+$\kappa(\tau,m,h)$ the mean cumulative reduction factor of the parasite maturation
+rate due to all blood meals taken until time $\tau$ post infection. Assuming that
+treatment affects the rate of parasite maturation but not the amount of development
+required for the parasite to reach maturity, the EIP $T$ in the presence of treatment
+is implicitly defined by
+
+$$
+\int_0^T\kappa(s,m,h)\,ds = n.
+$$
+
+By definition, in the absence of treatment, $\kappa(\tau,m,h)=1$ for all $\tau$, and
+we can verify that, in such case, $T = n$.
+
+#### Single blood meal on treated human
+
+The mean reduction factor $q(\tau,m,h)$ of the oocyst size at 7 dpi across the
+population of infected mosquitoes at time $\tau$ post infection due to
+**1 blood meal on a human treated sometime during the past $m$ time units** reads
+
+$$
+q(\tau,m,h) = 1 - \frac{\displaystyle\int_0^m\gamma(t,\tau)h(t)\,dt}
+                       {\displaystyle\int_0^m h(t)\,dt}.
+$$
+
+#### Multiple blood meals, \(p\)% humans treated
+
+Call $\xi(q)$ the function that converts a reduction factor $q$ of the oocyst size
+at 7 dpi into a reduction factor of the parasite maturation rate. In a similar way as
+done above for the parasite load, we can express the fact that each blood meal on a
+treated human reduces the current maturation rate by $100(1-\xi(q(\tau,m,h)))$% by
+the following differential equation:
+
+$$
+\frac{\partial\kappa}{\partial\tau}
+=-(1-\xi(q(\tau,m,h)))ap(m)\kappa(\tau,m,h).
+$$
+
+If we assume that mosquitoes get infected by bites on untreated humans only, then
+
+$$
+\kappa(0,m,h) = 1,
+$$
+
+which leads to the following expression of the mean cumulative reduction factor of the
+parasite maturation rate at time $\tau$:
+
+$$
+\kappa(\tau,m,h) = \exp\left[-ap(m)\int_0^\tau (1-\xi(q(s,m,h)))\,ds \right].
+$$
+
 
 ### $R_0$ reduction effect
 
-Putting the value $T$ of EIP in the presence of drug together with reduction of
-infectiousness (@eq-theta), the reduction $\rho$ of $R_0$ reads
+Putting the extension of EIP and the reduction ofinfectiousness (@eq-theta)  in the
+presence of drug, the reduction $\rho$ of $R_0$ reads
 
 $$
-\rho(m, p(m), a, \mu, n, \alpha, \beta, \gamma) = e^{-(T - n)\mu} \int_0^{+\infty}\mu e^{-\mu\tau}\zeta(\lambda(\tau,m))d\tau.
+\rho(m, p(m), h, a, \mu, n, \alpha, \beta, \gamma) = e^{-(T - n)\mu} \int_0^{+\infty}\mu e^{-\mu\tau}\zeta(\lambda(\tau,m,h))d\tau.
+$$
+
+with $T$ implicitly defined as the solution of
+
+$$
+\int_0^T \exp\left[-ap(m)\int_0^\tau (1-\xi(q(s,m,h)))\,ds \right]\,d\tau = n.
 $$
 
 ### Conversion functions
@@ -460,14 +519,78 @@ Controlled experimental data (e.g. @shaw_multiple_2020) suggest...
 
 If a proportion $p_t$ of the total population is treated and if the treatment consist
 in taking drug at time intervals $m_t$ in the absence of any form of synchrony across
-the population of treated people then the reduction factor of $R_0$ simply reads
+the population of treated people then
 
 $$
-\rho(m_t, p_t, a, \mu, n, \alpha, \beta, \gamma)
+h(t) \sim \operatorname{Unif}(0, m_t) = \frac{1}{m_t}
+$$
+
+and the reduction factor of $R_0$ simply reads
+
+$$
+\rho(m_t, p_t, 1 / m_t, a, \mu, n, \alpha, \beta, \gamma)
+$$
+
+With a uniform distribution of times post treatment, @eq-l becomes
+
+$$
+l(\tau, m_t, \operatorname{Unif}(0, m_t)) = 1 - \frac{1}{m_t} \int_0^{m_t}[1 - (1 - \alpha(t, \tau))(1 - \beta(t, \tau))]dt.
+$$
+
+@eq-lambda becomes
+
+$$
+\lambda(\tau, m_t, \operatorname{Unif}(0, m_t)) = \exp\left[-\frac{ap_t}{m_t}\int_0^\tau\int_0^{m_t}[1 - (1 - \alpha(t, u))(1 - \beta(t, u))]dtdu\right].
+$$ 
+
+@eq-q becomes
+
+$$
+q(\tau,m_t,\operatorname{Unif}(0, m_t)) = 1 - \frac{1}{m_t}\int_0^{m_t} \gamma(t, \tau) dt
+$$
+@eq-kappa becomes
+
+$$
+\kappa(\tau,m_t,\operatorname{Unif}(0, m_t)) = \exp\left[-ap_t \int_0^\tau (1-\xi(1 - \frac{1}{m_t}\int_0^{m_t} \gamma(t, s) dt))\,ds\right]
 $$
 
 ### Treatment of infected
 
+If a proportion $p_i$ of new clinical cases is treated and if $I_c$ is the equilibrium
+per capita rate of clinical cases then $p_i\bar{I}_c$ is the equilibrium per
+capita incidence rate of treatment. It follows from this that
+
+$$
+h(t) \sim \operatorname{Exp}(p_i\bar{I}_c) = p_i\bar{I}_c e^{-p_i\bar{I}_ct}
+$$
+
+and the reduction factor of $R_0$ simply reads
+
+$$
+\rho(+\infty, 1, p_i\bar{I}_c e^{-p_i\bar{I}_ct}, a, \mu, n, \alpha, \beta, \gamma)
+$$
+
+With an exponential distribution of times post treatment, @eq-l becomes
+
+$$
+l(\tau, +\infty, \operatorname{Exp}(p_i\bar{I}_c)) = 1 - p_i\bar{I}_c\int_0^{+\infty}[1 - (1 - \alpha(t, \tau))(1 - \beta(t, \tau))] e^{-p_i\bar{I}_ct}dt.
+$$
+@eq-lambda becomes
+
+$$
+\lambda(\tau, +\infty, \operatorname{Exp}(p_i\bar{I}_c)) = \exp\left[-ap_i\bar{I}_c\int_0^\tau\int_0^{+\infty}[1 - (1 - \alpha(t, u))(1 - \beta(t, u))] e^{-p_i\bar{I}_ct}dtdu\right].
+$$
+
+@eq-q becomes
+
+$$
+q(\tau, +\infty, \operatorname{Exp}(p_i\bar{I}_c)) = 1 - p_i\bar{I}_c\int_0^{+\infty} \gamma(t, \tau)e^{-p_i\bar{I}_ct} dt
+$$
+@eq-kappa becomes
+
+$$
+\kappa(\tau,+\infty, \operatorname{Exp}(p_i\bar{I}_c)) = \exp\left[-a \int_0^\tau (1-\xi(1 - p_i\bar{I}_c\int_0^{+\infty} \gamma(t, s)e^{-p_i\bar{I}_ct} dt))\,ds\right]
+$$
 In the Ross-MacDonald model the equilibrium force of infection reads
 
 $$
@@ -505,7 +628,6 @@ $$
 \alpha = \frac{(1 + ac/\mu)^2}{r\cdot({R_0}_m - 1)^2}
 $$
 
-If $p_i$ is the proportion of clinical cases that are treated, then 
 
 ## Data
 
@@ -1209,7 +1331,7 @@ xi <- oocyst_size |>
 
 
 
-### $R_0$ reduction factor
+## Mass treatment
 
 ```{r tests, include = FALSE, eval = FALSE}
 alpha <- alpha2
@@ -1309,12 +1431,11 @@ rm(alpha, beta, fct, t, tau, l_vals, a, p, lambda_vals, mu, theta_vals, q_vals, 
 ```
 
 ::: {.callout-warning title="Time unit"}
-The time unit for the parameters of the function `reduction1()` below is **hours**.
+The time unit for the parameters of the function `reduction_mt()` below is **hours**.
 :::
 
-
 ```{r}
-reduction1 <- function(alpha, beta, gamma, n, mu, a, p, m = Inf, EIPmax = 24 * 1000) {
+reduction_mt <- function(alpha, beta, gamma, n, mu, a, p, m = Inf, EIPmax = 24 * 1000) {
   l <- function(tau) {
     map_dbl(tau,
             ~ 1 - integrate2(function(x) (1 - (1 - alpha(x, .x)) * (1 - beta(x, .x))),
@@ -1339,13 +1460,10 @@ reduction1 <- function(alpha, beta, gamma, n, mu, a, p, m = Inf, EIPmax = 24 * 1
 }
 ```
 
-```{r tests2, include=FALSE, eval=FALSE}
-reduction1(alpha2, beta2, gamma2, n = 10 * 24, mu = 1 / 14 / 24, a = 1 / 3 / 24, p = 1, m = 50 * 24)
-reduction1(alpha2, beta2, gamma2, n = 10 * 24, mu = 1 / 14 / 24, a = 1 / 3 / 24, p = 1, m = 100 * 24)
+```{r tests2, include=FALSE, eval = FALSE}
+reduction_mt(alpha2, beta2, gamma2, n = 10 * 24, mu = 1 / 14 / 24, a = 1 / 3 / 24, p = 1, m = 50 * 24)
+reduction_mt(alpha2, beta2, gamma2, n = 10 * 24, mu = 1 / 14 / 24, a = 1 / 3 / 24, p = 1, m = 100 * 24)
 ```
-
-
-## Mass treatment
 
 ::: {.callout-warning title="Time unit"}
 In the function `mass_treatment()` below, `T_min` and `T_max` are expressed in weeks
@@ -1364,8 +1482,8 @@ mass_treatment <- function(p = 0:10 / 10, T_min = 3, T_max = 8,
   expand_grid(p, m = (T_min * 7):(T_max * 7) * 24) |> 
     mutate(reduction =
              future_map2_dbl(p, m,
-                             ~ reduction1(alpha, beta, gamma, n, mu, a, p = .x, m = .y,
-                                          EIPmax)))
+                             ~ reduction_mt(alpha, beta, gamma, n, mu, a, p = .x, m = .y,
+                                            EIPmax)))
 }
 ```
 
