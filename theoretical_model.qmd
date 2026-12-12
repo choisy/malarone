@@ -1584,6 +1584,63 @@ reduction_ti(alpha2, beta2, gamma2, n = 10 * 24, mu = 1 / 14 / 24, a = 1 / 3 / 2
 reduction_ti(alpha2, beta2, gamma2, n = 10 * 24, mu = 1 / 14 / 24, a = 1 / 3 / 24, pi = 1, Ic = 1.7e-3)
 ```
 
+```{r}
+R0m2alpha <- function(R0m = 15, r = 1 / 200, a = 1 / 3, c = .3, mu = 1 / 14) {
+  (1 + a * c / mu)^2 / (r * (R0m - 1)^2)
+}
+```
+
+```{r}
+R0m2alpha()
+```
+
+```{r}
+incidence <- function(R0 = 50, R0m = 15, pm = .5,
+                      r = 1 / 200, a = 1 / 3, c = .3, mu = 1 / 14) {
+  pm * r * (R0 - 1) /
+    ((R0 + a * c / mu) * (1 + R0m2alpha(R0m, r, a, c, mu) * r * (R0 - 1) /
+                            (1 + a * c / mu)))
+}
+```
+
+```{r}
+incidence()
+```
+
+```{r}
+incidence_values <- expand_grid(R0  = 1:100,
+            R0m = c(15, 30, 50),
+            pm  = c(.2, .5, .7)) |> 
+  mutate(incidence = incidence(R0, R0m, pm,
+                               r = 1 / 200, a = 1 / 3, c = .3, mu = 1 / 14))
+
+with(incidence_values,
+     plot(R0, incidence, type = "n", ylim = c(0, .005),
+          xlab = bquote(R[0]), ylab = "per capita case incidence rate (/day)"))
+
+incidence_values <- incidence_values |> 
+  nest(data = c(R0, incidence)) |> 
+  mutate(col = as.numeric(as.factor(R0m)) + 1,
+         lty = rev(as.numeric(as.factor(pm))))
+
+incidence_values |> 
+  select(-c(R0m, pm)) |> 
+  pwalk(~ with(..1, lines(R0, incidence, col = ..2, lty = ..3, lwd = lwd_val)))
+
+incidence_values |> 
+  select(R0m, col) |> 
+  unique() |> 
+  arrange(desc(R0m)) |> 
+  with(legend("topleft", legend = R0m, col = col, pch = 15,
+              title = expression(R[0[m]]), bty = "n"))
+
+incidence_values |> 
+  select(pm, lty) |> 
+  unique() |> 
+  arrange(desc(pm)) |> 
+  with(legend("topleft", legend = pm, lty = lty, lwd = lwd_val,
+              title = expression(p[m]), bty = "n", inset = c(0.125, 0)))
+```
 
 
 
