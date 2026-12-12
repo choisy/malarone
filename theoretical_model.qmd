@@ -1435,7 +1435,7 @@ The time unit for the parameters of the function `reduction_mt()` below is **hou
 :::
 
 ```{r}
-reduction_mt <- function(alpha, beta, gamma, n, mu, a, p, m = Inf, EIPmax = 24 * 1000) {
+reduction_mt <- function(alpha, beta, gamma, n, mu, a, p, m = Inf, EIPmx = 24 * 1000) {
   l <- function(tau) {
     map_dbl(tau,
             ~ 1 - integrate2(function(x) (1 - (1 - alpha(x, .x)) * (1 - beta(x, .x))),
@@ -1455,7 +1455,7 @@ reduction_mt <- function(alpha, beta, gamma, n, mu, a, p, m = Inf, EIPmax = 24 *
   }
 
   theta <- integrate2(function(x) mu * exp(-mu * x) * zeta(lambda(x)), 0, Inf)
-  EIP <- uniroot(function(x) integrate2(kappa, 0, x) - n, c(0, EIPmax))$root
+  EIP <- uniroot(function(x) integrate2(kappa, 0, x) - n, c(0, EIPmx))$root
   theta * exp((n - EIP) * mu)  
 }
 ```
