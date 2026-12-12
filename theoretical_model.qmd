@@ -1550,36 +1550,40 @@ plot_mass_treatment(mtreat1)
 
 ## Treatment of infected
 
-R code of @eq-incidence:
-
 ```{r}
-incidence <- function(R0 = 50, a = 1 / 3, c = .3, mu = 1 / 14,
-                      r = 1 / 200, muh = 1 / 60 / 365) {
-  (r + muh) * (R0 - 1) * (R0 + a * c / mu)
+reduction_ti <- function(alpha, beta, gamma, n, mu, a, pi, Ic, EIPmx = 24 * 1000) {
+  b <- pi * Ic
+  
+  l <- function(tau) {
+    map_dbl(tau,
+            ~ 1 - b * integrate2(
+              function(x) (1 - (1 - alpha(x, .x)) * (1 - beta(x, .x))) * exp(-b * x),
+              0, Inf))
+  }
+  
+  lambda <- function(tau) {
+    map_dbl(tau, ~ exp(-a * integrate2(function(x) 1 - l(x), 0, .x)))
+  }
+    
+  q <- function(tau) {
+    map_dbl(tau, ~ 1 - b * integrate2(function(x) gamma(x, .x) * exp(-b * x), 0, Inf))
+  }
+  
+  kappa <- function(tau) {
+    map_dbl(tau, ~ exp(-a * integrate2(function(x) 1 - xi(q(x)), 0, .x)))
+  }
+
+  theta <- integrate2(function(x) mu * exp(-mu * x) * zeta(lambda(x)), 0, Inf)
+  EIP <- uniroot(function(x) integrate2(kappa, 0, x) - n, c(0, EIPmx))$root
+  theta * exp((n - EIP) * mu)  
 }
 ```
 
-R code of @eq-incidence1:
-
-```{r}
-incidence1 <- function(R0 = 50, a = 1 / 3, c = .3, mu = 1 / 14,
-                       r = 1 / 200, muh = 1 / 60 / 365) {
-  tmp <- (r + muh) * (R0 - 1)
-  muh * tmp / (muh * (1 + a * c / mu) + tmp)
-}
+```{r tests3, include=FALSE, eval = FALSE}
+reduction_ti(alpha2, beta2, gamma2, n = 10 * 24, mu = 1 / 14 / 24, a = 1 / 3 / 24, pi = 1, Ic = .35 / 365 / 24)
+reduction_ti(alpha2, beta2, gamma2, n = 10 * 24, mu = 1 / 14 / 24, a = 1 / 3 / 24, pi = 1, Ic = 1.7e-3)
 ```
 
-Let's visualize these incidences:
 
-```{r}
-incidences <- tibble(R0 = 1:100) |> 
-  mutate(inc = map_dbl(R0, incidence),
-         inc1 = map_dbl(R0, incidence1))
-
-with(incidences, {
-  plot(R0, inc, type = "l")
-  plot(R0, inc1, type = "l")
-})
-```
 
 
