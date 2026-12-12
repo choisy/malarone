@@ -1454,11 +1454,12 @@ reduction_mt <- function(alpha, beta, gamma, n, mu, a, p, m = Inf, EIPmax = 24 *
     map_dbl(tau, ~ exp(-a * p * integrate2(function(x) 1 - xi(q(x)), 0, .x)))
   }
 
-  theta <- integrate2(function(x) dexp(x, mu) * zeta(lambda(x)), 0, Inf)
+  theta <- integrate2(function(x) mu * exp(-mu * x) * zeta(lambda(x)), 0, Inf)
   EIP <- uniroot(function(x) integrate2(kappa, 0, x) - n, c(0, EIPmax))$root
   theta * exp((n - EIP) * mu)  
 }
 ```
+
 
 ```{r tests2, include=FALSE, eval = FALSE}
 reduction_mt(alpha2, beta2, gamma2, n = 10 * 24, mu = 1 / 14 / 24, a = 1 / 3 / 24, p = 1, m = 50 * 24)
