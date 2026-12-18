@@ -626,7 +626,7 @@ $R_0$ at which the incidence of clinical cases is maximal:
 
 $$
 \alpha = \frac{(1 + ac/\mu)^2}{r\cdot({R_0}_m - 1)^2}
-$$
+$$ {#eq-alpha}
 
 
 ## Data
@@ -1430,7 +1430,7 @@ with(kappa_vals, plot(tau, kappa, type = "l")); abline(h = 0); abline(v = n)
 rm(alpha, beta, fct, t, tau, l_vals, a, p, lambda_vals, mu, theta_vals, q_vals, n, kappa_vals)
 ```
 
-::: {.callout-warning title="Time unit"}
+::: {.callout-warning title="Time units"}
 The time unit for the parameters of the function `reduction_mt()` below is **hours**.
 :::
 
@@ -1466,7 +1466,7 @@ reduction_mt(alpha2, beta2, gamma2, n = 10 * 24, mu = 1 / 14 / 24, a = 1 / 3 / 2
 reduction_mt(alpha2, beta2, gamma2, n = 10 * 24, mu = 1 / 14 / 24, a = 1 / 3 / 24, p = 1, m = 100 * 24)
 ```
 
-::: {.callout-warning title="Time unit"}
+::: {.callout-warning title="Time units"}
 In the function `mass_treatment()` below, `T_min` and `T_max` are expressed in weeks
 whereas all the other rates and durations use the day as time unit.
 :::
@@ -1550,6 +1550,11 @@ plot_mass_treatment(mtreat1)
 
 ## Treatment of infected
 
+::: {.callout-warning title="Time units"}
+The time unit for the parameters of the function `reduction_ti()` below is **hours**.
+:::
+
+
 ```{r}
 reduction_ti <- function(alpha, beta, gamma, n, mu, a, pi, Ic, EIPmx = 24 * 1000) {
   b <- pi * Ic
@@ -1579,10 +1584,16 @@ reduction_ti <- function(alpha, beta, gamma, n, mu, a, pi, Ic, EIPmx = 24 * 1000
 }
 ```
 
+where `pi` is the proportion $p_i$ of cases that are treated and `Ic` is the
+equilibrium incidence $I_c$ of cases:
+
 ```{r tests3, include=FALSE, eval = FALSE}
 reduction_ti(alpha2, beta2, gamma2, n = 10 * 24, mu = 1 / 14 / 24, a = 1 / 3 / 24, pi = 1, Ic = .35 / 365 / 24)
 reduction_ti(alpha2, beta2, gamma2, n = 10 * 24, mu = 1 / 14 / 24, a = 1 / 3 / 24, pi = 1, Ic = 1.7e-3)
 ```
+
+The function below uses @eq-alpha to convert the value of $R_0$ at which the incidence
+of cases $I_c$ is maximal into the value of $\alpha$ in @eq-clinical_incidence:
 
 ```{r}
 R0m2alpha <- function(R0m = 15, r = 1 / 200, a = 1 / 3, c = .3, mu = 1 / 14) {
@@ -1590,9 +1601,17 @@ R0m2alpha <- function(R0m = 15, r = 1 / 200, a = 1 / 3, c = .3, mu = 1 / 14) {
 }
 ```
 
+::: {.callout-warning title="Time units"}
+The time units for `r`, `a` and `mu` should be the same.
+:::
+
+Let's try it:
+
 ```{r}
 R0m2alpha()
 ```
+
+The R code of @eq-clinical_incidence combined with @eq-alpha:
 
 ```{r}
 incidence <- function(R0 = 50, R0m = 15, pm = .5,
@@ -1603,9 +1622,18 @@ incidence <- function(R0 = 50, R0m = 15, pm = .5,
 }
 ```
 
+::: {.callout-warning title="Time units"}
+The time units for `r`, `a` and `mu` should be the same and they determine the time unit of the output.
+:::
+
+Let's try it (equilibrium per capita daily case incidence):
+
 ```{r}
 incidence()
 ```
+
+Let's illustrate the per capita daily case incidence rate as a function of $R_0$,
+${R_0}$, and $p_m$:
 
 ```{r}
 #| label: fig-per_capita_case_incidence
@@ -1619,7 +1647,7 @@ incidence_values <- expand_grid(R0  = 1:100,
 
 with(incidence_values,
      plot(R0, incidence, type = "n", ylim = c(0, .005),
-          xlab = bquote(R[0]), ylab = "per capita case incidence rate (/day)"))
+          xlab = bquote(R[0]), ylab = "per capita daily case incidence rate"))
 
 incidence_values <- incidence_values |> 
   nest(data = c(R0, incidence)) |> 
@@ -1643,6 +1671,61 @@ incidence_values |>
   arrange(desc(pm)) |> 
   with(legend("topleft", legend = pm, lty = lty, lwd = lwd_val,
               title = expression(p[m]), bty = "n", inset = c(0.125, 0)))
+```
+
+A function that finds the equilibrium between case incidence and R0 reduction:
+
+::: {.callout-warning title="Time units"}
+The time units for `r`, `a`, `mu` and `n` should be days.
+:::
+
+```{r}
+find_equilibrium <- function(R0 = 50, R0m = 15, pm = .5,
+                             r = 1 / 200, a = 1 / 3, c = .3,
+                             mu = 1 / 14,
+                             alpha, beta, gamma, n, pi,
+                             EIPmx = 24 * 1000, ...) {
+  
+  r <- r / 24
+  a <- a / 24
+  mu <- mu / 24
+  n <- n * 24
+
+  f <- function(rho) {
+    Ic <- incidence(rho * R0, R0m, pm, r, a, c, mu)
+    rho - reduction_ti(alpha, beta, gamma, n, mu, a, pi, Ic, EIPmx)
+  }
+
+  uniroot(f, 0:1, ...)$root
+}
+```
+
+Takes 19" on the M2:
+
+```{r eval=FALSE}
+find_equilibrium(
+  R0 = 50,
+  alpha = alpha2,
+  beta = beta2,
+  gamma = gamma2,
+  n = 10,
+  pi = 1)
+
+find_equilibrium(
+  R0 = 50, pm = .9,
+  alpha = alpha2,
+  beta = beta2,
+  gamma = gamma2,
+  n = 10,
+  pi = 1)
+
+find_equilibrium(
+  R0 = 50, pm = 1,
+  alpha = alpha2,
+  beta = beta2,
+  gamma = gamma2,
+  n = 10,
+  pi = 1)
 ```
 
 
