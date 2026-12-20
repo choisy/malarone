@@ -123,7 +123,11 @@ Axes labels:
 axis_label_t <- bquote("time" ~ italic(t) ~ "post treatment (hours)")
 axis_label_TBA <- bquote("TBA" ~ alpha)
 axis_label_oocyst_load <- bquote("oocyst load" ~ italic(L))
-axis_label_oocyst_size <- expression(mean ~ oocyst ~ size ~ at ~ 7 ~ dpi ~ (µm^2))
+axis_label_oocyst_size <- expression("oocsyt size at" ~ italic(t) ~ "= 7 dpi" ~ (µm^2))
+axis_label_mean_oocyst_size <- bquote("mean" ~ .(axis_label_oocyst_size[[1]]))
+axis_label_oocyst_size_7dpi_0dpt <- expression("oocyst size at" ~ italic(t) ~
+                                                 "= 7 dpi and" ~ italic(tau) ~
+                                                 "= 0 dpt" ~ (µm^2))
 ```
 
 
@@ -1127,7 +1131,7 @@ oosize7dpi |>
     x |> 
       with({
         plot(at2, size, col = col, xaxt = "n", ylim = c(0, max(size)),
-             xlab = NA, ylab = axis_label_oocyst_size)
+             xlab = NA, ylab = axis_label_mean_oocyst_size)
         points(at2, size, col = adjustcolor(col, .2), pch = 19)
       })
     x |> 
@@ -1290,7 +1294,7 @@ Let's look at the relationship between rate and size at 7 dpi:
 
 with(rates_sizes, plot(size, rate, col = cols_shaw, pch = 19, cex = 1.5,
      xlim = c(0, 1100), ylim = c(0, 1.1),     
-     xlab = axis_label_oocyst_size, ylab = "oocyst maturity rate"))
+     xlab = axis_label_mean_oocyst_size, ylab = "oocyst maturity rate"))
 
 abline(mod_size2rate, col = "grey", lwd = lwd_val)
 legend_shaw(pch = 19)
@@ -1834,6 +1838,348 @@ plot_treatment_infected(treati1_noTBA_noTRA, xlim = c(0, 100), ylim = c(.9, 1))
 ```
 
 
+
 ## EIP effect only
 
+### Oocysts size distribution
 
+Vector of colors:
+
+```{r}
+tmp1 <- unique(oocyst_size$time_point)
+tmp2 <- c(tmp1[str_starts(tmp1, "H")], tmp1[str_starts(tmp1, "D")])
+
+color_dpa <- c("black", "grey", rev(tail(YlOrRd11, length(tmp2)))) |> 
+  setNames(c(setdiff(tmp1, tmp2), tmp2))
+```
+
+Adding the vector of colors to `oocyst_size`:
+
+```{r}
+oocyst_size <- oocyst_size |> 
+  mutate(color = color_dpa[time_point])
+```
+
+The distribution of the oocyst sizes at 7 dpi:
+
+```{r}
+densities <- oocyst_size |> 
+  mutate(across(area, log10)) |> 
+  select(time_point, area, color) |> 
+  nest(data = area) |> 
+  mutate(density = map(data, ~ density(.x$area)))
+
+densities_plot <- densities |>
+  mutate(across(density, ~ map(.x, ~ {.x$x <- 10^.x$x; .x})))
+
+x_max <- densities_plot |> 
+  pull(density) |> 
+  map("x") |> 
+  unlist() |> 
+  max()
+
+x_min <- densities_plot |> 
+  pull(density) |> 
+  map("x") |> 
+  unlist() |> 
+  min()
+
+y_max <- densities_plot |> 
+  pull(density) |> 
+  map("y") |> 
+  unlist() |> 
+  max()
+
+plot(NA, xlim = c(x_min, x_max), ylim = c(0, y_max), log = "x",
+     xlab = axis_label_oocyst_size, ylab = "density")
+with(densities_plot, walk2(density, color, ~ lines(.x, col = .y, lwd = lwd_val)))
+
+legend("topleft", legend = names(color_dpa), col = color_dpa, lty = 1, lwd = lwd_val,
+       bty = "n")
+```
+
+An other vizualization of the distribution of the oocyst sizes at 7 dpi:
+
+```{r}
+xs <- seq(1, log10(5000), le = 512)
+
+time_points <- names(color_dpa) 
+
+densities |> 
+  arrange(match(time_point, time_points)) |> 
+  mutate(den_val = map(density, ~ with(.x, tibble(approx(x, y, xs)$y)))) |> 
+  pull(den_val) |> 
+  bind_cols(.name_repair = "unique_quiet") |> 
+  as.matrix() |> 
+  t() |> 
+  image(1:10, xs, z = _, xaxt = "n", yaxt = "n",
+        xlab = NA, ylab = axis_label_oocyst_size)
+
+labels <- 10^(1:3) |> 
+  (\(x) sort(c(x, 5 * x)))()
+
+axis(1, 1:10, time_points)
+axis(2, log10(labels), labels)
+box(bty = "o")
+```
+
+The log-normal fit on the `H00` time point:
+
+```{r}
+H00 <- oocyst_size |> 
+  filter(time_point == "H00") |> 
+  pull(area)
+
+dst <- density(H00, from = 0)
+
+xs <- seq(0, max(H00), le = 512)
+fitdstr <- as.list(fitdistrplus::fitdist(H00, "lnorm")$estimate)
+ys <- with(fitdstr, dlnorm(xs, meanlog, sdlog))
+
+plot(dst, lwd = lwd_val, col = 4, main = NA, ylim = c(0, max(dst$y, ys)),
+     xlab = axis_label_oocyst_size_7dpi_0dpt, ylab = "density")
+lines(xs, ys, lwd = lwd_val, col = 2)
+
+legend("topright", legend = c("kernel density", "log-normal fit"), lty = 1,
+       lwd = lwd_val, col = c(4, 2), bty = "n")
+```
+
+The quality of the log-normal fit as compared to the kernel density estimate:
+
+```{r fig.height = eps * 5, fig.width = eps * 5, margin1 = FALSE, margin2 = TRUE}
+#| label: fig-log_normal_fit_quality
+#| fig-cap: blablabla.
+
+ys2 <- with(fitdstr, dlnorm(dst$x, meanlog, sdlog))
+opar <- par(pty = "s", xpd = TRUE, plt = c(.15, .95, .15, .95))
+xylim <- c(0, max(dst$y, ys2))
+plot(dst$y, ys2, xlab = "kernel density", ylab = "log-normal fit", col = 4,
+     xaxs = "i", yaxs = "i", xlim = xylim, ylim = xylim, axes = FALSE)
+xylim |> 
+  rep(each = 2) |> 
+  as.list() |> 
+  do.call(segments, args = _)
+
+for (i in 1:2) {
+  at <- axTicks(i)
+  axis(i, at = at, labels = ifelse(at == 0, "0", format(at)))
+}
+
+box(bty = "o")
+par(opar)
+```
+
+The between-mosquito variability of the distribution of oocyst size at 7 dpi and time
+point `H00`:
+
+```{r}
+densities <- oocyst_size |> 
+  filter(time_point == "H00") |> 
+  select(patient_id, mosquito_id, area) |> 
+  nest(data = area) |> 
+  filter(map_int(data, nrow) > 1) |> 
+  mutate(density = map(data, ~ density(.x$area, from = 0))) |> 
+  pull(density)
+
+plot(NA, xlim = c(0, max(unlist(map(densities, "x")))), ylim = c(0, .01),
+     xlab = axis_label_oocyst_size_7dpi_0dpt, ylab = "density")
+
+walk(densities, ~ lines(.x, col = adjustcolor(1, .2)))
+
+oocyst_size |> 
+  filter(time_point == "H00") |> 
+  pull(area) |> 
+  density() |> 
+  lines(col = 2, lwd = lwd_val)
+
+abline(v = 50, lwd = lwd_val, col = 4)
+```
+
+The relationship between the mean and standard deviation of the oocyst sizes at $t = 7$
+dpi and $\tau = 0$ dpt:
+
+```{r}
+oo_size_mu_sd <- oocyst_size |> 
+  filter(time_point == "H00") |> 
+  select(patient_id, mosquito_id, area) |> 
+  summarise(mu   = mean(area),
+            sd   = sd(area),
+            n    = n(), .by = c(patient_id, mosquito_id))
+
+with(oo_size_mu_sd, plot(mu, sd, xlim = c(0, max(mu)), cex = sqrt(n), col = 4,
+     xlab = expression("mean oocyst size" ~ (µm^2)),
+     ylab = expression("standard deviation of oocyst size" ~ (µm^2))))
+mod <- lm(sd ~ -1 + mu, oo_size_mu_sd, weights = n)
+abline(mod)
+```
+
+```{r}
+(gamma_shape <- 1 / coef(mod)^2)
+```
+
+```{r}
+(log_sd <- sqrt(log(1 + coef(mod)^2)))
+```
+
+The same across all the time points:
+
+```{r}
+oo_size_mu_sd <- oocyst_size |> 
+  select(time_point, patient_id, mosquito_id, area) |> 
+  summarise(mu = mean(area),
+            sd   = sd(area),
+            n    = n(), .by = c(time_point, patient_id, mosquito_id))
+
+with(oo_size_mu_sd, plot(mu, sd, xlim = c(0, max(mu)), cex = sqrt(n),
+                         col = adjustcolor(4, .15),
+                         xlab = "mean oocyst size",
+                         ylab = "standard deviation of oocyst size"))
+mod <- lm(sd ~ -1 + mu, oo_size_mu_sd, weights = n)
+abline(mod)
+```
+
+```{r}
+(gamma_shape <- 1 / coef(mod)^2)
+```
+
+```{r}
+(log_sd <- sqrt(log(1 + coef(mod)^2)))
+```
+
+### Fitting a EIP-only model
+
+```{r}
+oocyst_size2 <- oocyst_size |> 
+  filter_out(time_point %in% c("Unfed", "Control")) |> 
+  filter(treatment == "AL+AP") |> 
+  select(patient_id, mosquito_id, time_point, area) |> 
+  na.exclude()
+```
+
+```{r}
+oocyst_count <- "ASAAP4b_oocyst2.txt" |>
+  read_table2() |> 
+  rename(time_point = time_points,
+         count      = total_oocysts) |> 
+  mutate(across(time_point, ~ case_when(.x == "H0" ~ "H00",
+                                        .x == "H5" ~ "H05",
+                                        .x == "D5" ~ "D05",
+                                        .x == "D7" ~ "D07", .default = .x)),
+         treatment = case_when(patient_id %in% placebo ~ "AL+Placebo",
+                               .default = "AL+AP")) |> 
+  select(treatment, patient_id, time_point, day_of_dissection, count)
+```
+
+```{r}
+oocyst_count2 <- oocyst_count |> 
+  filter_out(time_point %in% c("Unfed", "Control")) |> 
+  filter(day_of_dissection == "7dpi", treatment == "AL+AP") |> 
+  select(patient_id, time_point, count) |> 
+  na.exclude()
+```
+
+Fitting a model with patient and timepoint as fixed effects:
+
+```{r}
+fit_patient_x_timepoint_fixed <- readRDScache("fit_patient_x_timepoint_fixed.rds")
+```
+
+A hash table:
+
+```{r}
+hours <- c(0, 5, 48, 72)
+days <- c(5, 7, 14, 28)
+hash <- c(setNames(hours, sprintf("H%02d", hours)),
+          setNames(24 * days, sprintf("D%02d", days)))
+```
+
+The new $\gamma$ data:
+
+```{r}
+gamma_data2 <- fit_patient_x_timepoint_fixed |> 
+  magrittr::use_series(patient_effects) |> 
+  mutate(t = hash[as.character(time_point)]) |> 
+  select(t, size_reduction) |> 
+  filter(t > 0) |> 
+  rename(value = size_reduction) |> 
+  arrange(t)
+```
+
+Takes 12" on the M2:
+
+```{r eval = FALSE, purl = FALSE}
+gamma_fit4dpi2 <- with(gamma_data2, calibrate4dpi(t, value))
+gamma3 <- with(as.list(gamma_fit4dpi2), make_effect(A, k, d, d / 3))
+gamma_model_4dpi2 <- boot_calibration_4dpi(gamma_data2)
+gamma_trajectories2 <- trajectories(gamma_model_4dpi2)
+```
+
+```{r include = FALSE}
+gamma_fit4dpi2 <- with(gamma_data2, calibrate4dpi(t, value))
+gamma3 <- with(as.list(gamma_fit4dpi2), make_effect(A, k, d, d / 3))
+if (file_exists("gamma_model2.rds")) {
+  gamma_model_4dpi2 <- readRDScache("gamma_model2.rds")
+} else {
+  gamma_model_4dpi2 <- boot_calibration_4dpi(gamma_data2)
+  saveRDScache(gamma_model_4dpi2, "gamma_model2.rds")
+}
+gamma_trajectories2 <- trajectories(gamma_model_4dpi2)
+```
+
+```{r}
+plot_data_model(gamma_data2, gamma3, gamma_trajectories2,
+                bquote("reduction" ~ gamma ~ "of the oocyst size at 7 dpi"))
+```
+
+Detection curve:
+
+```{r}
+detection <- function(x, d50, b) 1 / (1 + exp(-b * (log(x) - log(d50))))
+```
+
+```{r}
+xs <- seq(0, 1000, le = 512)
+plot(xs, with(fit_patient_x_timepoint_fixed, detection(xs, d50, b)),
+     type = "l", ylim = 0:1, lwd = lwd_val, col = 4,
+     xlab = "oocyst size", ylab = "probability of detection")
+```
+
+### New figures
+
+Takes 23" on the M2:
+
+```{r eval = FALSE, purl = FALSE}
+mtreat1_EIP_only <- mass_treatment(alpha = no_effect, beta = no_effect, gamma = gamma3)
+```
+
+```{r include = FALSE}
+if (file_exists("mtreat1_EIP_only.rds")) {
+  mtreat1_EIP_only <- readRDScache("mtreat1_EIP_only.rds")
+} else {
+  system.time(mtreat1_EIP_only <- mass_treatment(alpha = no_effect, beta = no_effect, gamma = gamma3))
+  saveRDScache(mtreat1_EIP_only, "mtreat1_EIP_only.rds")
+}
+```
+
+```{r}
+plot_mass_treatment(mtreat1_EIP_only)
+```
+
+Takes 7'30" on the M2:
+
+```{r eval = FALSE, purl = FALSE}
+treati1_EIP_only <- treatment_infected(alpha = no_effect, beta = no_effect, gamma = gamma3)
+```
+
+```{r include = FALSE}
+if (file_exists("treati1_EIP_only.rds")) {
+  treati1_EIP_only <- readRDScache("treati1_EIP_only.rds")
+} else {
+  system.time(treati1_EIP_only <- treatment_infected(alpha = no_effect, beta = no_effect, gamma = gamma3))
+  saveRDScache(treati1_EIP_only, "treati1_EIP_only.rds")
+}
+```
+
+```{r}
+plot_treatment_infected(treati1_EIP_only, xlim = c(0, 100), ylim = c(.9, 1))
+```
