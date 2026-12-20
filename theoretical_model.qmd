@@ -1541,7 +1541,7 @@ if (file_exists("mtreat1.rds")) {
 
 ```{r}
 #| label: fig-mass_treatment1
-#| fig-cap: "**Mass treatment scenario:** $R_0$ reduction factor as a function of (i) the proportion of of the total population receiving treatment (color code of the lines) and (ii) the frequency at which treated people take their treatment ($x$-axis)."
+#| fig-cap: "**Mass treatment scenario:** $R_0$ reduction factor as a function of (i) the proportion of the total population receiving treatment (color code of the lines) and (ii) the frequency at which treated people take their treatment ($x$-axis)."
 
 plot_mass_treatment(mtreat1)
 ```
@@ -1673,7 +1673,7 @@ incidence_values |>
               title = expression(p[m]), bty = "n", inset = c(0.125, 0)))
 ```
 
-A function that finds the equilibrium between case incidence and R0 reduction:
+A function that finds the equilibrium between case incidence and $R_0$ reduction:
 
 ::: {.callout-warning title="Time units"}
 The time units for `r`, `a`, `mu` and `n` should be days.
@@ -1686,10 +1686,10 @@ find_equilibrium <- function(R0 = 50, R0m = 15, pm = .5,
                              alpha, beta, gamma, n, pi,
                              EIPmx = 24 * 1000, ...) {
   
+  n <- n * 24
   r <- r / 24
   a <- a / 24
   mu <- mu / 24
-  n <- n * 24
 
   f <- function(rho) {
     Ic <- incidence(rho * R0, R0m, pm, r, a, c, mu)
@@ -1728,5 +1728,58 @@ find_equilibrium(
   pi = 1)
 ```
 
+Takes 2:02'37" on the M2:
+
+```{r eval = FALSE, purl = FALSE}
+sim_out2 <- expand_grid(R0 = seq(2, 100, le = 100),
+                        pi = 1:10 / 10) |> 
+  mutate(reduction = future_map2_dbl(R0, pi, ~ find_equilibrium(R0 = .x, pm = 1,
+                                                                alpha = alpha2,
+                                                                beta = beta2,
+                                                                gamma = gamma2,
+                                                                n = 10, pi = .y)))
+```
+
+```{r include = FALSE}
+if (file_exists("sim_out2.rds")) {
+  sim_out2 <- readRDScache("sim_out2.rds")
+} else {
+  sim_out2 <- expand_grid(R0 = seq(2, 100, le = 100),
+                          pi = 1:10 / 10) |> 
+    mutate(reduction = future_map2_dbl(R0, pi, ~ find_equilibrium(R0 = .x, pm = 1,
+                                                                  alpha = alpha2,
+                                                                  beta = beta2,
+                                                                  gamma = gamma2,
+                                                                  n = 10, pi = .y)))
+  saveRDScache(sim_out2, "sim_out2.rds")
+}
+```
+
+```{r}
+plot_treatment_infected <- function(data, ...) {
+  with(data, plot(R0, reduction, type = "n", xaxs = "i", yaxs = "i",
+                      xlab = bquote(R[0] ~ initial ~ value),
+                      ylab = bquote(R[0] ~ reduction ~ factor), ...))
+   
+  abline(v = 0:15 * 10, col = "grey")
+  abline(h = 90:100 / 100, col = "grey")
+  
+  data |> 
+    nest(data = c(R0, reduction)) |> 
+    mutate(col = tail(YlOrRd11, -1)) |> 
+    with(walk2(data, col, ~ with(.x, lines(R0, reduction, col = .y, lwd = lwd_val))))
+  
+  add_legend("bottomright", title = "proportion of cases treated")
+  
+  box(bty = "o")
+}
+```
+
+```{r}
+#| label: fig-treatment_infected1
+#| fig-cap: "**Treatment of infected scenario:** $R_0$ reduction factor as a function of (i) the proportion of cases receiving treatment (color code of the lines) and (ii) the value of $R_0$ in absence of treatment ($x$-axis)."
+
+plot_treatment_infected(sim_out2, xlim = c(0, 100), ylim = c(.9, 1))
+```
 
 
