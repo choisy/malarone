@@ -40,9 +40,9 @@ rerun_all <- function() {
 ```
 
 
-## Parameters
+## Code parameters
 
-The seee:
+The seed:
 
 ```{r}
 set.seed(123)
@@ -365,65 +365,6 @@ $$
 $$ {#eq-theta}
 
 ### Incubation period
-
-Call $z(\tau)$ the **proportion of infectious mosquitoes** at time $\tau$ post
-infection and assume it increases logistically at the rate $\nu(\tau)$ from some value
-close to 0 right after infection to 1 when all the mosquitoes are infectious. The fact
-that the growth rate $\nu$ depends on $\tau$ accounts for the fact it cumulatively
-gets reduced by any blood meal taken on treated patients. Furthermore,
-
-* assuming, as in the previous section, that mosquitoes get infected by bites on
-untreated humans only and
-* defining here the EIP as the time $T$ post infection where $z(T) = 1 / 2$,
-
-then
-
-$$
-z(\tau) = 1 \bigg/ \left( 1 + \exp\left(n \nu(0) - \int_0^\tau\nu(s)ds\right) \right)
-$$
-
-where $n$ is the EIP in absence of treatment. We can indeed verify that, in absence of
-treatment (i.e. $\nu(\tau) = \nu(0)$, $\forall\tau$), $z(n) = 1/2$.
-
-
-#### Single blood meal on treated human
-
-The mean reduction factor $q(\tau,m,h)$ of the oocyst size at 7 dpi across the
-population of infected mosquitoes at $\tau$ time units post infection due to
-**1 blood meal on a person treated sometimes during the past $m$ time units** reads
-
-$$
-q(\tau,m,h) = 1 - \frac{\int_0^{m} \gamma(t, \tau) h(t) dt}{\int_0^{m}h(t) dt}
-$$  {#eq-q}
-
-
-#### Multiple bites, $p\%$ human treated
-
-In a similar way as done above for the parasite load, we can express the fact that each
-bite on treated human reduces the maturation rate $\nu$ by $100(1 - \xi(q(\tau,m,h)))\%$
-by the following differential equation
-
-$$
-\frac{d\nu}{d\tau} = - (1 - \xi(q(\tau,m,h)))ap(m)\nu(\tau)
-$$
-where $\xi(q)$ is a function that converts a reduction factor $q$ of oocyst size at 7
-dpi into a reduction factor of the parasite maturation rate.
-Call $\kappa(\tau, m, h) = \nu(\tau) / \nu(0)$ the mean cumulative reduction factor of
-the maturation rate. Its expression can then be derived by integrating the above
-equation:
-
-$$
-\kappa(\tau,m,h) = \exp\left[-ap(m) \int_0^\tau (1-\xi(q(s,m,h)))\,ds\right]
-$$  {#eq-kappa}
-
-Now that we have this, we can implicitly express the average EIP $T$ in presence of the
-treatment in the human population as the value $T$ satisfying 
-
-$$
-\int_0^T \kappa(s,m,h)ds = n
-$$
-
-### Incubation period 2
 
 Call $n$ the **extrinsic incubation period** (EIP) in the absence of treatment and
 $\kappa(\tau,m,h)$ the mean cumulative reduction factor of the parasite maturation
