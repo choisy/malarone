@@ -123,10 +123,11 @@ Axes labels:
 axis_label_t <- bquote("time" ~ italic(t) ~ "post treatment (hours)")
 axis_label_TBA <- bquote("TBA" ~ alpha)
 axis_label_oocyst_load <- bquote("oocyst load" ~ italic(L))
-axis_label_oocyst_size <- expression("oocsyt size at" ~ italic(t) ~ "= 7 dpi" ~ (µm^2))
+axis_label_oocyst_size <- expression("oocsyt size at" ~ italic(tau) ~
+                                       "= 7 dpi" ~ (µm^2))
 axis_label_mean_oocyst_size <- bquote("mean" ~ .(axis_label_oocyst_size[[1]]))
-axis_label_oocyst_size_7dpi_0dpt <- expression("oocyst size at" ~ italic(t) ~
-                                                 "= 7 dpi and" ~ italic(tau) ~
+axis_label_oocyst_size_7dpi_0dpt <- expression("oocyst size at" ~ italic(tau) ~
+                                                 "= 7 dpi and" ~ italic(t) ~
                                                  "= 0 dpt" ~ (µm^2))
 ```
 
@@ -136,6 +137,7 @@ axis_label_oocyst_size_7dpi_0dpt <- expression("oocyst size at" ~ italic(t) ~
 ```{r message = FALSE}
 library(statmod)
 library(stringr)
+library(gt)
 library(furrr)
 library(tidyr)
 library(purrr)
@@ -573,6 +575,66 @@ $$
 \alpha = \frac{(1 + ac/\mu)^2}{r\cdot({R_0}_m - 1)^2}
 $$ {#eq-alpha}
 
+
+### Model parameters
+
+The table below lists the model's epidemiological parameters with default values.
+
+```{r}
+#| label: tbl-parameters
+#| tbl-cap: "Model parameters, definitions, units, ranges, default values and references."
+#| echo: false
+
+tibble(symbol = c("$R_0$",
+                  "${R_0}_m$",
+                  "$p_m$",
+                  "$c$",
+                  "$n$",
+                  "$r$",
+                  "$a$",
+                  "$\\mu$"),
+       definition = c("Basic reproduction number in absence of treatment",
+                      "Value of $R_0$ at which case incidence is maximal",
+                      "Maximum proportion of infections making a clinical case",
+                      "Efficiency of transmission from human to mosquito",
+                      "Extrinsic incubation period (EIP) in absence of treatment",
+                      "Human per capita recovery rate",
+                      "Mosquito per capita biting rate",
+                      "Mosquito per capita mortality rate"),
+       units = c("--",
+                 "--",
+                 "--",
+                 "--",
+                 "$\\mathrm{day}$",
+                 "$\\mathrm{human}^{-1}\\cdot\\mathrm{month}^{-1}$",
+                 "$\\mathrm{mosquito}^{-1}\\cdot\\mathrm{day}^{-1}$",
+                 "$\\mathrm{mosquito}^{-1}\\cdot\\mathrm{day}^{-1}$"),
+       range = c("[1,100]",
+                 "[1,100]",
+                 "[0,1]",
+                 "[0,1]",
+                 "$[7,16]$",
+                 "[6,30]",
+                 "$[0.2,0.5]$",
+                 "$[1/3,1/50]$"),
+       default = c(15, 15, 0.8, 0.3, 10, "20/3", "1/3", "1/14"),
+       references = c("", "", "", "", "", "", "", "")) |>
+  gt() |>
+  fmt_markdown() |>
+  cols_label(symbol     = "Symbol",
+             definition = "Definition",
+             units      = "Units",
+             range      = "Value range",
+             default    = "Default value",
+             references = "References") |>
+  cols_align(align = "center") |>
+  fmt_number(columns = default,
+             decimals = 2,
+             drop_trailing_zeros = TRUE) |>
+  tab_options(table.width = pct(100),
+              table.font.size = px(14),
+              data_row.padding = px(5))
+```
 
 ## Data
 
