@@ -101,7 +101,9 @@ lwd_val <- 2
 Colors:
 
 ```{r}
-YlOrRd11 <- hcl.colors(11, "YlOrRd", rev = TRUE)
+YlOrRd10 <- 11 |>
+  hcl.colors("YlOrRd", rev = TRUE) |> 
+  tail(-1)
 cols_shaw <- 1:4
 ```
 
@@ -120,11 +122,10 @@ dpi_ref_hours <- 4 * 24
 Axes labels:
 
 ```{r}
-axis_label_t <- bquote("time" ~ italic(t) ~ "post treatment (hours)")
-axis_label_TBA <- bquote("TBA" ~ alpha)
-axis_label_oocyst_load <- bquote("oocyst load" ~ italic(L))
-axis_label_oocyst_size <- expression("oocsyt size at" ~ italic(tau) ~
-                                       "= 7 dpi" ~ (µm^2))
+axis_label_t <- expression("time" ~ italic(t) ~ "post treatment (hours)")
+axis_label_TBA <- expression("TBA" ~ alpha)
+axis_label_oocyst_load <- expression("oocyst load" ~ italic(L))
+axis_label_oocyst_size <- expression("oocsyt size at" ~ italic(tau) ~ "= 7 dpi" ~ (µm^2))
 axis_label_mean_oocyst_size <- bquote("mean" ~ .(axis_label_oocyst_size[[1]]))
 axis_label_oocyst_size_7dpi_0dpt <- expression("oocyst size at" ~ italic(tau) ~
                                                  "= 7 dpi and" ~ italic(t) ~
@@ -1478,9 +1479,8 @@ In the function `mass_treatment()` below, `T_min` and `T_max` are expressed in w
 whereas all the other rates and durations use the day as time unit.
 :::
 
-
 ```{r}
-mass_treatment <- function(p = 0:10 / 10, T_min = 3, T_max = 8,
+mass_treatment <- function(p = 1:10 / 10, T_min = 3, T_max = 8,
                            n = 10, mu = 1 / 14, a = 1 / 3, EIPmax = 24 * 1000,
                            alpha = alpha2, beta = beta2, gamma = gamma2) {
   n <- n * 24      # because the functions alpha, beta and gamma use time in hours,
@@ -1490,8 +1490,8 @@ mass_treatment <- function(p = 0:10 / 10, T_min = 3, T_max = 8,
   expand_grid(p, m = (T_min * 7):(T_max * 7) * 24) |> 
     mutate(reduction =
              future_map2_dbl(p, m,
-                             ~ reduction_mt(alpha, beta, gamma, n, mu, a, p = .x, m = .y,
-                                            EIPmax)))
+                             ~ reduction_mt(alpha, beta, gamma, n, mu, a,
+                                            p = .x, m = .y, EIPmax)))
 }
 ```
 
@@ -1499,7 +1499,7 @@ A function that adds a legend to a plot:
 
 ```{r}
 add_legend <- function(where, title = title) {
-  legend(where, legend = paste(1:10 * 10, "%"), col = tail(YlOrRd11, -1), lty = 1,
+  legend(where, legend = paste(1:10 * 10, "%"), col = YlOrRd10, lty = 1,
          lwd = lwd_val, title = title, adj = c(1, .5), x.intersp = 4, y.intersp = .85,
          xjust = .5, ncol = 2, inset = .03)
 }
@@ -1524,7 +1524,7 @@ plot_mass_treatment <- function(data) {
   
   data |> 
     group_split(p) |> 
-    walk2(YlOrRd11, ~ with(.x, lines(m, reduction, col = .y, lwd = lwd_val)))
+    walk2(YlOrRd10, ~ with(.x, lines(m, reduction, col = .y, lwd = lwd_val)))
   
   add_legend("bottomleft", title = "proportion of population treated")
   box(bty = "o")
@@ -1774,7 +1774,7 @@ plot_treatment_infected <- function(data, ...) {
   
   data |> 
     nest(data = c(R0, reduction)) |> 
-    mutate(col = tail(YlOrRd11, -1)) |> 
+    mutate(col = YlOrRd10) |> 
     with(walk2(data, col, ~ with(.x, lines(R0, reduction, col = .y, lwd = lwd_val))))
   
   add_legend("bottomright", title = "proportion of cases treated")
@@ -1852,7 +1852,7 @@ Vector of colors:
 tmp1 <- unique(oocyst_size$time_point)
 tmp2 <- c(tmp1[str_starts(tmp1, "H")], tmp1[str_starts(tmp1, "D")])
 
-color_dpa <- c("black", "grey", rev(tail(YlOrRd11, length(tmp2)))) |> 
+color_dpa <- c("black", "grey", rev(tail(YlOrRd10, length(tmp2)))) |> 
   setNames(c(setdiff(tmp1, tmp2), tmp2))
 ```
 
