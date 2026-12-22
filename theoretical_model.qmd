@@ -395,7 +395,8 @@ population of infected mosquitoes at time $\tau$ post infection due to
 $$
 q(\tau,m,h) = 1 - \frac{\displaystyle\int_0^m\gamma(t,\tau)h(t)\,dt}
                        {\displaystyle\int_0^m h(t)\,dt}.
-$$
+$$ {#eq-q}
+
 
 #### Multiple blood meals, \(p\)% humans treated
 
@@ -421,7 +422,7 @@ parasite maturation rate at time $\tau$:
 
 $$
 \kappa(\tau,m,h) = \exp\left[-ap(m)\int_0^\tau (1-\xi(q(s,m,h)))\,ds \right].
-$$
+$$ {#eq-kappa}
 
 
 ### $R_0$ reduction effect
