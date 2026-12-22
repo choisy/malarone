@@ -125,7 +125,8 @@ Axes labels:
 axis_label_t <- expression("time" ~ italic(t) ~ "post treatment (hours)")
 axis_label_TBA <- expression("TBA" ~ alpha)
 axis_label_oocyst_load <- expression("oocyst load" ~ italic(L))
-axis_label_oocyst_size <- expression("oocsyt size at" ~ italic(tau) ~ "= 7 dpi" ~ (µm^2))
+axis_label_oocyst_size <- expression("oocsyt size at" ~ italic(tau) ~
+                                       "= 7 dpi" ~ (µm^2))
 axis_label_mean_oocyst_size <- bquote("mean" ~ .(axis_label_oocyst_size[[1]]))
 axis_label_oocyst_size_7dpi_0dpt <- expression("oocyst size at" ~ italic(tau) ~
                                                  "= 7 dpi and" ~ italic(t) ~
@@ -162,8 +163,10 @@ Tuning data file readers:
 ```{r}
 tune_reader <- function(f) function(file, ...) f(paste0(path2data, file), ...)
 read_excel2 <- tune_reader(readxl::read_excel)
-read_table2 <- tune_reader(readr::read_table)
 read_rds2 <- tune_reader(readr::read_rds)
+read_table2 <- function(...) {
+  tune_reader(readr::read_table)(..., show_col_types = FALSE)
+}
 ```
 
 Tuning `polygon()`:
@@ -737,7 +740,7 @@ plot3d <- function(f, t = seq(0, 350, le = 100), tau = seq(0, 350, le = 10),
     matrix(length(tau)) |> 
     persp(tau, t, z = _, theta = theta, border = border, zlim = zlim,
           xlab = "time \u03C4 post infection (hours)",
-          ylab = axis_label_t,
+          ylab = "time t post treatment (hours)",
           zlab = zlab, ...)
   
   trans3d(rep(tau_val_data, length(t)), t, f(t, tau_val_data), pmat) |> 
@@ -839,7 +842,7 @@ Plotting the data with the model and its confidence interval:
 #| fig-cap: "**Transmission blocking activity** $\\alpha$ as a function of time $t$ post treatment and at time $\\tau = 4$ days post infection. Each blue cross (jittered along the $x$-axis for visibility) is the average effect for 1 patient at 1 time point, the red ribbon represent the 95% confidence interval, the red line the median of the 1,000 boostrap samples, and the black line the model fit on the unbootsrapped data."
 #| 
 plot_data_model(alpha_data, alpha1, alpha_trajectories,
-                bquote("reduction" ~ alpha ~ "of mosquitoes with oocysts"))
+                expression("reduction" ~ alpha ~ "of mosquitoes with oocysts"))
 ```
 
 Let's now look at the dynamics of the drug effect as a function of time $\tau$ post
@@ -905,7 +908,7 @@ Plotting the data with the model and its confidence interval:
 #| fig-cap: "**Transmission reducing activity** $\\beta$ as a function of time $t$ post treatment and at time $\\tau = 4$ days post infection. Each blue cross (jittered along the $x$-axis for visibility) is the average effect for 1 patient at 1 time point, the red ribbon represent the 95% confidence interval, the red line the median of the 1,000 boostrap samples, and the black line the model fit on the unbootsrapped data."
 #| 
 plot_data_model(beta_data, beta2, beta_trajectories,
-                bquote("reduction" ~ beta ~ "of the number of oocysts"))
+                expression("reduction" ~ beta ~ "of the number of oocysts"))
 ```
 
 
@@ -942,7 +945,7 @@ Plotting the data with the model and its confidence interval:
 #| fig-cap: "**Oocyst size reduction $\\gamma$ at 7 dpi** as a function of time $t$ post treatment and at time $\\tau = 4$ days post infection. Each blue cross (jittered along the $x$-axis for visibility) is the average effect for 1 patient at 1 time point, the red ribbon represent the 95% confidence interval, the red line the median of the 1,000 boostrap samples, and the black line the model fit on the unbootsrapped data."
 #| 
 plot_data_model(gamma_data, gamma2, gamma_trajectories,
-                bquote("reduction" ~ gamma ~ "of the oocyst size at 7 dpi"))
+                expression("reduction" ~ gamma ~ "of the oocyst size at 7 dpi"))
 ```
 
 
@@ -1019,7 +1022,7 @@ load_vals <- 1:max_load
 plot(load_vals, g_calibrated(load_vals), type = "h", lwd = lwd_val, col = 4,
      xlim = c(0, max_load), ylim = c(0, .5),
      xlab = axis_label_oocyst_load,
-     ylab = bquote("probability of transmission" ~ italic(g)))
+     ylab = expression("probability of transmission" ~ italic(g)))
 ```
 
 We want to use this relationship to convert a reduction factor of the number of oocysts
@@ -1095,8 +1098,8 @@ zeta_vals <- zeta(lambda_vals)
 opar <- par(pty = "s", xpd = TRUE, plt = c(.15, .95, .15, .95))
 plot(lambda_vals, zeta_vals, type = "l", lwd = lwd_val, col = 4,
      xaxs = "i", yaxs = "i",
-     xlab = bquote("reduction factor" ~ lambda ~ "of oocyst load"),
-     ylab = bquote("reduction factor" ~ zeta ~ "of infectiousness"))
+     xlab = expression("reduction factor" ~ lambda ~ "of oocyst load"),
+     ylab = expression("reduction factor" ~ zeta ~ "of infectiousness"))
 segments(0, 0, 1, 1)
 box(bty = "o")
 par(opar)
@@ -1511,7 +1514,7 @@ A function that plots the output of `mass_treatment()`:
 plot_mass_treatment <- function(data) {
   with(data, plot(m, reduction, type = "n", xaxt = "n", xaxs = "i", yaxs = "i",
                   xlab = "intake frequency (/week)",
-                  ylab = bquote(R[0] ~ "reduction factor"),
+                  ylab = expression(R[0] ~ "reduction factor"),
                   xlim = rev(range(m)), ylim = 0:1))
   
   hours_per_week <- 7 * 24
@@ -1654,7 +1657,7 @@ incidence_values <- expand_grid(R0  = 1:100,
 
 with(incidence_values,
      plot(R0, incidence, type = "n", ylim = c(0, .005),
-          xlab = bquote(R[0]), ylab = "per capita daily case incidence rate"))
+          xlab = expression(R[0]), ylab = "per capita daily case incidence rate"))
 
 incidence_values <- incidence_values |> 
   nest(data = c(R0, incidence)) |> 
@@ -1766,8 +1769,8 @@ if (file_exists("treati1.rds")) {
 ```{r}
 plot_treatment_infected <- function(data, ...) {
   with(data, plot(R0, reduction, type = "n", xaxs = "i", yaxs = "i",
-                      xlab = bquote(R[0] ~ initial ~ value),
-                      ylab = bquote(R[0] ~ reduction ~ factor), ...))
+                      xlab = expression(R[0] ~ initial ~ value),
+                      ylab = expression(R[0] ~ reduction ~ factor), ...))
    
   abline(v = 0:15 * 10, col = "grey")
   abline(h = 90:100 / 100, col = "grey")
@@ -2131,7 +2134,7 @@ gamma_trajectories2 <- trajectories(gamma_model_4dpi2)
 
 ```{r}
 plot_data_model(gamma_data2, gamma3, gamma_trajectories2,
-                bquote("reduction" ~ gamma ~ "of the oocyst size at 7 dpi"))
+                expression("reduction" ~ gamma ~ "of the oocyst size at 7 dpi"))
 ```
 
 Detection curve:
