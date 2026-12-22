@@ -1,0 +1,2192 @@
+---
+title: "Mosquito-mediated epidemiological effects of treatment"
+number-sections: true
+format:
+  html:
+    toc: true
+    toc-depth: 4
+    include-after-body: citation-links.html
+    css: styles.css
+editor: source
+editor_options: 
+  chunk_output_type: console
+bibliography: references.bib
+csl: the-american-naturalist.csl
+---
+
+```{r include = FALSE, eval = FALSE}
+# The code that adds the .nojekyll file to the GitHub repository:
+file <- ".nojekyll"
+file.create(file)
+gert::git_add(file)
+gert::git_commit("Adding the .nojekyll file")
+gert::git_push()
+rm(file)
+```
+
+```{r include = FALSE, eval = FALSE}
+# To run all the code except the cached chunks:
+run_all <- function() {
+  knitr::purl("theoretical_model.qmd", "tmp.R", documentation = FALSE)
+  source("tmp.R")
+  file.remove("tmp.R")  
+}
+
+rerun_all <- function() {
+  rm(list  = grep("run_all", ls(envir = .GlobalEnv), value = TRUE, invert = TRUE),
+     envir = .GlobalEnv)
+  run_all()
+}
+```
+
+
+## Code parameters
+
+The seed:
+
+```{r}
+set.seed(123)
+```
+
+The path to the data:
+
+```{r}
+user <- Sys.getenv("USER")
+
+if (user %in% c("MarcChoisy", "marc")) {  
+  path2data <- paste0(Sys.getenv("HOME"), "/Library/CloudStorage/",
+                      "OneDrive-OxfordUniversityClinicalResearchUnit/",
+                      "GitHub/choisy/malarone/")
+}
+```
+
+```{r include  = FALSE}
+path2cache <- paste0(path2data, "cache/")
+if (! dir.exists(path2cache)) dir.create(path2cache)
+
+make_path <- function(x) paste0(path2cache, x)
+file_exists <- function(x) file.exists(make_path(x))
+readRDScache <- function(x) readr::read_rds(make_path(x))
+saveRDScache <- function(object, file) readr::write_rds(object, make_path(file))
+remove_cache <- function(x) {
+  file.remove(grep(x, dir(path2cache, full.names = TRUE), value = TRUE))
+}
+```
+
+```{r include = FALSE, purl = FALSE}
+par2 <- function(...) par(..., mgp = c(1.75, .5, 0), bty = "n")
+
+knitr::knit_hooks$set(
+  margin1 = function(before, options, envir) {
+    if (before) par2(plt = c(.11, .97, .15, .95)) else NULL
+  },
+  margin2 = function(before, options, envir) {
+    if (before) par2(plt = c(.05, .92, .15, .95)) else NULL
+  })
+
+eps <- .8
+knitr::opts_chunk$set(margin1    = TRUE,
+                      fig.retina = 2,
+                      fig.align  = "center",
+                      fig.height = eps * 5, # default is 5
+                      fig.width = eps * 7) # default is 7
+```
+
+Line width:
+
+```{r}
+lwd_val <- 2
+```
+
+Colors:
+
+```{r}
+YlOrRd10 <- 11 |>
+  hcl.colors("YlOrRd", rev = TRUE) |> 
+  tail(-1)
+cols_shaw <- 1:4
+```
+
+Number of parallel instances:
+
+```{r}
+n_workers <- 12
+```
+
+Time post infection at which the data are collected (in hours):
+
+```{r}
+dpi_ref_hours <- 4 * 24
+```
+
+Axes labels:
+
+```{r}
+axis_label_t <- expression("time" ~ italic(t) ~ "post treatment (hours)")
+axis_label_TBA <- expression("TBA" ~ alpha)
+axis_label_oocyst_load <- expression("oocyst load" ~ italic(L))
+axis_label_oocyst_size <- expression("oocsyt size at" ~ italic(tau) ~
+                                       "= 7 dpi" ~ (µm^2))
+axis_label_mean_oocyst_size <- bquote("mean" ~ .(axis_label_oocyst_size[[1]]))
+axis_label_oocyst_size_7dpi_0dpt <- expression("oocyst size at" ~ italic(tau) ~
+                                                 "= 7 dpi and" ~ italic(t) ~
+                                                 "= 0 dpt" ~ (µm^2))
+```
+
+
+## Packages
+
+```{r message = FALSE}
+library(statmod)
+library(stringr)
+library(gt)
+library(furrr)
+library(tidyr)
+library(purrr)
+library(dplyr)
+```
+
+```{r eval = FALSE}
+library(statmod)
+library(ggplot2)
+```
+
+```{r}
+future::plan(future::multisession, workers = n_workers)
+```
+
+
+## Functions
+
+Tuning data file readers:
+
+```{r}
+tune_reader <- function(f) function(file, ...) f(paste0(path2data, file), ...)
+read_excel2 <- tune_reader(readxl::read_excel)
+read_rds2 <- tune_reader(readr::read_rds)
+read_table2 <- function(...) {
+  tune_reader(readr::read_table)(..., show_col_types = FALSE)
+}
+```
+
+Tuning `polygon()`:
+
+```{r}
+polygon2 <- function(x, y1, y2, ...) {
+  polygon(c(x, rev(x)), c(y1, rev(y2)), border = NA, ...)
+}
+```
+
+A function to read the experimental data:
+
+```{r}
+reading_exp_data <- function(file) {
+  hours <- c(0, 5, 48, 72)
+  days <- c(5, 7, 14, 28)
+  hash <- c(setNames(hours, paste0("H", hours)),
+            setNames(24 * days, paste0("D", days)))
+  
+  file |> 
+    read_rds2() |> 
+    filter(treatment == "AL+AP") |> 
+    mutate(t = hash[stringr::str_remove(time_points, "0")],
+           value = Inhibition / 100) |> 
+    select(t, value)
+}
+```
+
+Stratified bootstrapping:
+
+```{r}
+stratified_bootstrap <- function(df, N) {
+  future_map(1:ceiling(N), ~ df |> 
+                               group_by(t) |> 
+                               group_split() |> 
+                               map(slice_sample, prop = 1, replace = TRUE) |> 
+                               bind_rows(), .options = furrr_options(seed = TRUE))
+}
+```
+
+```{r}
+plot2 <- function(...) plot(..., xlab = "days post infection",
+                                 ylab = "proportion of infectious mosquitoes")
+```
+
+```{r}
+plot3 <- function(...) plot2(..., type = "l", lwd = lwd_val)
+```
+
+```{r}
+predict_glm <- function(object, newdata, ci = .95) {
+  q_val <- qt(1 - (1 - ci) / 2, object$df.residual)
+  f <- object$family$linkinv
+  newdata <- as_tibble(newdata)
+  newdata |> 
+    bind_cols(head(predict(object, newdata, se.fit = TRUE), -1)) |> 
+    mutate(lwr = f(fit - q_val * se.fit),
+           upr = f(fit + q_val * se.fit),
+           fit = f(fit)) |> 
+    select(-se.fit)
+}
+```
+
+```{r}
+arrows2 <- function(...) arrows(..., length = .1, angle = 90, code = 3, lwd = lwd_val)
+```
+
+```{r}
+predict2 <- function(...) predict(..., type = "response")
+```
+
+```{r}
+integrate2 <- function(...) integrate(...)$value
+```
+
+```{r}
+lines2 <- function(...) lines(..., lwd = lwd_val)
+```
+
+A tuning of the `contour()` function that takes the output of `expand_grid()` as an
+input:
+
+```{r}
+contour2 <- function(df, ...) {
+  x <- unique(df[[1]])
+  y <- unique(df[[2]])
+  df |> 
+    pivot_wider(names_from = 2, values_from = 3) |> 
+    select(-1) |> 
+    as.matrix() |> 
+    contour(x, y, z = _, ...)
+}
+```
+
+
+## Theoretical model
+
+### Drug effects
+
+Call
+
+* $t$ the **time post treatment** in treated humans and
+* $\tau$ the **time post infection** in infected mosquitoes.
+
+Call
+
+* $\alpha(t, \tau)$ the **transmission blocking activity** (TBA) defined as the
+percentage reduction of the number of mosquitoes infected consecutively to 1 blood meal 
+at times $t$ and $\tau$,
+* $\beta(t, \tau)$ the **transmission reducing activity** (TRA) defined as the
+percentage reduction of the parasite load in infected mosquitoes consecutively to 1
+blood meal at times $t$ and $\tau$, and
+* $\gamma(t, \tau)$ the **oocyst size reduction** defined as the percentage reduction 
+of the oocyst size at 7 dpi consecutively to 1 blood meal at times $t$ and $\tau$.
+
+Let's use the following 4-parameter functional relationship for $\alpha(t, \tau)$,
+$\beta(t, \tau)$ and $\gamma(t, \tau)$:
+
+$$
+f(t,\tau) = \min\left(1,\, A \cdot (1 - e^{-kt})\cdot e^{-(dt + r\tau)}\right)
+$$ {#eq-f}
+
+whereby,
+
+* as function of $t$, the drug effects are characterized by an initial
+saturating increase (captured by $k$) followed by an exponential decrease (captured by
+$d$) reflecting the **pharmacokinetics** in the treatment humans and the
+**pharmocodynamics** in the infected mosquitoes taking a blood meal of treated humans
+and,
+
+* as function of $\tau$, the effect is characterized by an exponential decrease
+(captured by $r$) simply reflecting the **growth of the parasite** (and thus the
+decrease of the relative concentration of the drug in each blood meal).
+
+Because our experimental data are available for $\tau = 4$ dpi only, we define $A$ as
+the maximum value of the drug effect at $\tau = 4$ dpi.
+
+### Parasite load
+
+#### Single blood meal on treated human
+
+The mean reduction factor of the parasite load due to TBA and TRA and across the
+population of infected mosquitoes at times $t$ and $\tau$ reads
+
+$$
+(1 - \alpha(t, \tau))(1 - \beta(t, \tau)).
+$$
+
+Call $h(t)$ the density of probability of the
+**distribution of times post treatment** in the population of treated humans.
+The mean reduction factor $l(\tau, m, h)$ of the parasite load across the population of
+infected mosquitoes at $\tau$ time units post infection due to
+**1 blood meal on a person treated sometimes during the past m time units** then reads
+
+$$
+l(\tau, m, h) = 1 - \frac{\displaystyle\int_0^{m}[1 - (1 - \alpha(t, \tau))(1 - \beta(t, \tau))]h(t)dt}{\displaystyle\int_0^{m}h(t)dt}.
+$$ {#eq-l}
+
+
+#### Multiple blood meals, $p\%$ human treated
+
+Call
+
+* $a$ the **mosquito biting rate**,
+* $p(m)$ the **proportion of the human population that has received treatment** over
+the past $m$ time units and
+* $\lambda(\tau,m,h)$ the **mean cumulative reduction factor of the parasite load due to all the bites that have occurred until time $\tau$**.
+The fact that each bite on a treated human reduces the parasite load of
+$100(1 - l(\tau,m,h)) \%$ is conveyed by the following differential equation
+
+$$
+\frac{d\lambda}{d\tau} = -(1 - l(\tau, m, h)) a p(m) \lambda(\tau, m, h).
+$$
+
+If we now assume that mosquitoes get infected by bites on untreated humans only then
+
+$$
+\lambda(0, m, h) = 1,
+$$
+
+which leads to the following expression of the mean cumulative reduction factor of the
+parasite load at time $\tau$
+
+$$
+\lambda(\tau, m, h) = \exp\left[-ap(m)\int_0^\tau(1 - l(u,m,h))du\right].
+$$ {#eq-lambda}
+
+#### Infectiousness reduction
+
+Call
+
+* $\zeta(\lambda)$ the function that converts a **reduction factor of parasite load**
+$\lambda$ into a **reduction factor of mosquito infectiousness** and
+
+* $\mu$ the **mosquito death rate** assumed to be independent of the mosquito's age.
+
+The mean reduction factor of mosquito infectiousness in the total mosquito population
+due to TBA and TRA can then be expressed as
+
+$$
+\theta = \int_0^{+\infty}\mu e^{-\mu\tau}\zeta(\lambda(\tau,m, h))d\tau.
+$$ {#eq-theta}
+
+### Incubation period
+
+Call $n$ the **extrinsic incubation period** (EIP) in the absence of treatment and
+$\kappa(\tau,m,h)$ the mean cumulative reduction factor of the parasite maturation
+rate due to all blood meals taken until time $\tau$ post infection. Assuming that
+treatment affects the rate of parasite maturation but not the amount of development
+required for the parasite to reach maturity, the EIP $T$ in the presence of treatment
+is implicitly defined by
+
+$$
+\int_0^T\kappa(s,m,h)\,ds = n.
+$$
+
+By definition, in the absence of treatment, $\kappa(\tau,m,h)=1$ for all $\tau$, and
+we can verify that, in such case, $T = n$.
+
+#### Single blood meal on treated human
+
+The mean reduction factor $q(\tau,m,h)$ of the oocyst size at 7 dpi across the
+population of infected mosquitoes at time $\tau$ post infection due to
+**1 blood meal on a human treated sometime during the past $m$ time units** reads
+
+$$
+q(\tau,m,h) = 1 - \frac{\displaystyle\int_0^m\gamma(t,\tau)h(t)\,dt}
+                       {\displaystyle\int_0^m h(t)\,dt}.
+$$ {#eq-q}
+
+
+#### Multiple blood meals, \(p\)% humans treated
+
+Call $\xi(q)$ the function that converts a reduction factor $q$ of the oocyst size
+at 7 dpi into a reduction factor of the parasite maturation rate. In a similar way as
+done above for the parasite load, we can express the fact that each blood meal on a
+treated human reduces the current maturation rate by $100(1-\xi(q(\tau,m,h)))$% by
+the following differential equation:
+
+$$
+\frac{\partial\kappa}{\partial\tau}
+=-(1-\xi(q(\tau,m,h)))ap(m)\kappa(\tau,m,h).
+$$
+
+If we assume that mosquitoes get infected by bites on untreated humans only, then
+
+$$
+\kappa(0,m,h) = 1,
+$$
+
+which leads to the following expression of the mean cumulative reduction factor of the
+parasite maturation rate at time $\tau$:
+
+$$
+\kappa(\tau,m,h) = \exp\left[-ap(m)\int_0^\tau (1-\xi(q(s,m,h)))\,ds \right].
+$$ {#eq-kappa}
+
+
+### $R_0$ reduction effect
+
+Putting the extension of EIP and the reduction ofinfectiousness (@eq-theta)  in the
+presence of drug, the reduction $\rho$ of $R_0$ reads
+
+$$
+\rho(m, p(m), h, a, \mu, n, \alpha, \beta, \gamma) = e^{-(T - n)\mu} \int_0^{+\infty}\mu e^{-\mu\tau}\zeta(\lambda(\tau,m,h))d\tau.
+$$
+
+with $T$ implicitly defined as the solution of
+
+$$
+\int_0^T \exp\left[-ap(m)\int_0^\tau (1-\xi(q(s,m,h)))\,ds \right]\,d\tau = n.
+$$
+
+### Conversion functions
+
+#### Infectiousness
+
+Controlled experimental data (e.g. @aleshnick_experimental_2020) suggest a exponential
+saturating function of the probability $g$ of transmission as a function of the
+parasite load $L$: 
+
+$$
+g(L) = (1 - e^{-sL})B
+$$ {#eq-gL}
+
+We use this relationship to define the function $\zeta$ that converts a reduction
+factor $\lambda$ of parasite load into a reduction factor of infectiousness:
+
+$$
+\zeta(\lambda) = \sum_{L = 1}^{+\infty}\frac{g(\lambda L)}{g(L)}\omega(L)
+$$ {#eq-zeta}
+
+where $\omega(L)$ is the probability distribution of the parasite loads observed in the
+field (e.g. @bompard_high_2020).
+
+#### Maturation rate
+
+Controlled experimental data (e.g. @shaw_multiple_2020) suggest...
+
+
+### Mass treatment
+
+If a proportion $p_t$ of the total population is treated and if the treatment consist
+in taking drug at time intervals $m_t$ in the absence of any form of synchrony across
+the population of treated people then
+
+$$
+h(t) \sim \operatorname{Unif}(0, m_t) = \frac{1}{m_t}
+$$
+
+and the reduction factor of $R_0$ simply reads
+
+$$
+\rho(m_t, p_t, 1 / m_t, a, \mu, n, \alpha, \beta, \gamma)
+$$
+
+With a uniform distribution of times post treatment, @eq-l becomes
+
+$$
+l(\tau, m_t, \operatorname{Unif}(0, m_t)) = 1 - \frac{1}{m_t} \int_0^{m_t}[1 - (1 - \alpha(t, \tau))(1 - \beta(t, \tau))]dt.
+$$
+
+@eq-lambda becomes
+
+$$
+\lambda(\tau, m_t, \operatorname{Unif}(0, m_t)) = \exp\left[-\frac{ap_t}{m_t}\int_0^\tau\int_0^{m_t}[1 - (1 - \alpha(t, u))(1 - \beta(t, u))]dtdu\right].
+$$ 
+
+@eq-q becomes
+
+$$
+q(\tau,m_t,\operatorname{Unif}(0, m_t)) = 1 - \frac{1}{m_t}\int_0^{m_t} \gamma(t, \tau) dt
+$$
+@eq-kappa becomes
+
+$$
+\kappa(\tau,m_t,\operatorname{Unif}(0, m_t)) = \exp\left[-ap_t \int_0^\tau (1-\xi(1 - \frac{1}{m_t}\int_0^{m_t} \gamma(t, s) dt))\,ds\right]
+$$
+
+### Treatment of infected
+
+If a proportion $p_i$ of new clinical cases is treated and if $I_c$ is the equilibrium
+per capita rate of clinical cases then $p_i\bar{I}_c$ is the equilibrium per
+capita incidence rate of treatment. It follows from this that
+
+$$
+h(t) \sim \operatorname{Exp}(p_i\bar{I}_c) = p_i\bar{I}_c e^{-p_i\bar{I}_ct}
+$$
+
+and the reduction factor of $R_0$ simply reads
+
+$$
+\rho(+\infty, 1, p_i\bar{I}_c e^{-p_i\bar{I}_ct}, a, \mu, n, \alpha, \beta, \gamma)
+$$
+
+With an exponential distribution of times post treatment, @eq-l becomes
+
+$$
+l(\tau, +\infty, \operatorname{Exp}(p_i\bar{I}_c)) = 1 - p_i\bar{I}_c\int_0^{+\infty}[1 - (1 - \alpha(t, \tau))(1 - \beta(t, \tau))] e^{-p_i\bar{I}_ct}dt.
+$$
+@eq-lambda becomes
+
+$$
+\lambda(\tau, +\infty, \operatorname{Exp}(p_i\bar{I}_c)) = \exp\left[-ap_i\bar{I}_c\int_0^\tau\int_0^{+\infty}[1 - (1 - \alpha(t, u))(1 - \beta(t, u))] e^{-p_i\bar{I}_ct}dtdu\right].
+$$
+
+@eq-q becomes
+
+$$
+q(\tau, +\infty, \operatorname{Exp}(p_i\bar{I}_c)) = 1 - p_i\bar{I}_c\int_0^{+\infty} \gamma(t, \tau)e^{-p_i\bar{I}_ct} dt
+$$
+@eq-kappa becomes
+
+$$
+\kappa(\tau,+\infty, \operatorname{Exp}(p_i\bar{I}_c)) = \exp\left[-a \int_0^\tau (1-\xi(1 - p_i\bar{I}_c\int_0^{+\infty} \gamma(t, s)e^{-p_i\bar{I}_ct} dt))\,ds\right]
+$$
+In the Ross-MacDonald model the equilibrium force of infection reads
+
+$$
+\bar{\lambda} = r\frac{R_0-1}{1 + ac/\mu}
+$$ {#eq-foi}
+
+and the equilibrium per capita incidence of infections reads
+
+$$
+\bar{I} = r\frac{R_0-1}{R_0 + ac/\mu}
+$$ {#eq-incidence}
+
+where $c$ is the efficiency of transmission from human to mosquito and $r$ is the human
+recovery rate [@smith_statics_2004]. In areas of high malaria transmission, individuals
+repeatedly exposed to malaria parasites progressively acquire clinical immunity,
+reducing the probability $p_c$ that an infection results in clinical disease. We can
+phenomenologically model this probability $p_c$ as a function of the force of infection
+$\bar{\lambda}$ as so
+
+$$
+p_c = \frac{p_m}{1 + \alpha \bar{\lambda}}
+$$ {#eq-proba_clinical_case}
+where $p_m$ is the maximum value of $p_c$. Combining @eq-foi, @eq-incidence and
+@eq-proba_clinical_case, we can express the incidence of clinical cases as so:
+
+$$
+\bar{I}_c = p_mr\frac{(R_0 - 1)}
+                 {(R_0 + ac/\mu) \left(1 + \alpha r \frac{R_0 - 1}{1 + ac/\mu}\right)}.
+$$ {#eq-clinical_incidence}
+
+Note that, from the above equation, we can relate $\alpha$ to the value ${R_0}_m$ of
+$R_0$ at which the incidence of clinical cases is maximal:
+
+$$
+\alpha = \frac{(1 + ac/\mu)^2}{r\cdot({R_0}_m - 1)^2}
+$$ {#eq-alpha}
+
+
+### Model parameters
+
+The table below lists the model's epidemiological parameters with default values.
+
+```{r}
+#| label: tbl-parameters
+#| tbl-cap: "Model parameters, definitions, units, ranges, default values and references."
+#| echo: false
+
+tibble(symbol = c("$R_0$",
+                  "${R_0}_m$",
+                  "$p_m$",
+                  "$c$",
+                  "$n$",
+                  "$r$",
+                  "$a$",
+                  "$\\mu$"),
+       definition = c("Basic reproduction number in absence of treatment",
+                      "Value of $R_0$ at which case incidence is maximal",
+                      "Maximum proportion of infections making a clinical case",
+                      "Efficiency of transmission from human to mosquito",
+                      "Extrinsic incubation period (EIP) in absence of treatment",
+                      "Human per capita recovery rate",
+                      "Mosquito per capita biting rate",
+                      "Mosquito per capita mortality rate"),
+       units = c("--",
+                 "--",
+                 "--",
+                 "--",
+                 "$\\mathrm{day}$",
+                 "$\\mathrm{human}^{-1}\\cdot\\mathrm{month}^{-1}$",
+                 "$\\mathrm{mosquito}^{-1}\\cdot\\mathrm{day}^{-1}$",
+                 "$\\mathrm{mosquito}^{-1}\\cdot\\mathrm{day}^{-1}$"),
+       range = c("[1,100]",
+                 "[1,100]",
+                 "[0,1]",
+                 "[0,1]",
+                 "$[7,16]$",
+                 "[6,30]",
+                 "$[0.2,0.5]$",
+                 "$[1/3,1/50]$"),
+       default = c(15, 15, 0.8, 0.3, 10, "20/3", "1/3", "1/14"),
+       references = c("", "", "", "", "", "", "", "")) |>
+  gt() |>
+  fmt_markdown() |>
+  cols_label(symbol     = "Symbol",
+             definition = "Definition",
+             units      = "Units",
+             range      = "Value range",
+             default    = "Default value",
+             references = "References") |>
+  cols_align(align = "center") |>
+  fmt_number(columns = default,
+             decimals = 2,
+             drop_trailing_zeros = TRUE) |>
+  tab_options(table.width = pct(100),
+              table.font.size = px(14),
+              data_row.padding = px(5))
+```
+
+## Data
+
+### Drug effects
+
+A version of the $f$ functional relationship of @eq-f at $\tau = 4$ dpi that is the
+only time point post infection for which we have data:
+
+```{r}
+f4dpi <- function(t, A, k, d) A * (1 - exp(-k * t)) * exp(-d * t)
+```
+
+A function that looks for initial values at 4 dpi:
+
+```{r}
+initial_values <- function(x, y) {
+  df1 <- tibble(x, y) |> 
+    arrange(x)
+
+  df2 <- df1 |> 
+    group_by(x) |> 
+    summarise(y = mean(y))
+  
+  A <- df2 |> 
+    pull(y) |> 
+    max()
+  
+  xs <- df2 |> 
+    filter(y == A) |> 
+    pull(x)
+
+  k <- df1 |> 
+    filter(x < first(xs)) |> 
+    lm(y ~ -1 + x, data = _) |> 
+    coef() |> 
+    last()
+  
+  d <- df1 |>
+    filter(x > last(xs), y > 0) |> 
+    mutate(across(y, log)) |> 
+    lm(y ~ x, data = _) |> 
+    coef() |> 
+    last()
+  
+  c(A = A, k = k / A, d = -d)
+}
+```
+
+A function that calibrates the model at 4 dpi with least sum of squares:
+
+```{r}
+calibrate4dpi <- function(x, y) {
+  optim(initial_values(x, y), function(p) sum((y - f4dpi(x, p[1], p[2], p[3]))^2))$par
+}
+```
+
+A function that does bootstrapped calibration at 4 dpi:
+
+```{r}
+boot_calibration_4dpi <- function(data, N = 1e4, eps = 1.1) {
+  data |> 
+    stratified_bootstrap(eps * N) |> 
+    future_map(~ with(.x, safely(calibrate4dpi)(t, value))) |> 
+    keep(~ is.null(.x$error)) |> 
+    map("result") |> 
+    sample(N) |> 
+    set_names(~ paste0("S", seq_along(.)))
+}
+```
+
+A function that parameterizes the $f$ function:
+
+```{r}
+make_effect <- function(A, k, d, r) {
+  A <- A * exp(r * dpi_ref_hours)
+  function(t, tau) pmin(1, A * (1 - exp(-k * t)) * exp(-d * t - r * tau))
+}
+```
+
+A function that generates trajectories from a list of models:
+
+```{r}
+trajectories <- function(model, t = 0:700) {
+  tibble(t = t) |> 
+    bind_cols(map_dfc(model, ~ with(as.list(.x), f4dpi(t, A, k, d))))
+}
+```
+
+A function that plots the drug effect as a function of $t$ and $\tau$ in 3D:
+
+```{r}
+plot3d <- function(f, t = seq(0, 350, le = 100), tau = seq(0, 350, le = 10),
+                   tau_val_data = dpi_ref_hours,
+                   zlab = axis_label_TBA, theta = 45, border = 4, zlim = 0:1, ...) {
+  opar <- par(plt = c(.05, .95, .05, .95))
+  pmat <- expand_grid(t, tau) |> 
+    mutate(value = f(t, tau)) |> 
+    pull(value) |>
+    matrix(length(tau)) |> 
+    persp(tau, t, z = _, theta = theta, border = border, zlim = zlim,
+          xlab = "time \u03C4 post infection (hours)",
+          ylab = "time t post treatment (hours)",
+          zlab = zlab, ...)
+  
+  trans3d(rep(tau_val_data, length(t)), t, f(t, tau_val_data), pmat) |> 
+    with(lines(x, y, col = 2, lwd = 3))
+  par(opar)
+}
+```
+
+A function that plots the drug effect as a function of $t$ and $\tau$ in 2D:
+
+```{r}
+plot2d <- function(f, t = 0:700, tau = seq(0, 700, 24), tau_val_data = dpi_ref_hours) {
+  plot(t, f(t, tau = 0), type = "n", ylim = 0:1,
+       xlab = axis_label_t, ylab = axis_label_TBA)
+  walk(tau, ~ lines(t, f(t, tau = .x), col = 4))
+  lines2(t, f(t, tau = tau_val_data), col = 2)
+}
+```
+
+A function that plots the data together with the model predictions and its confidence
+interval:
+
+```{r}
+plot_data_model <- function(data, model, simulations, ylabel, col_data = 4, col_model = 2) {
+  with(data, plot(t, value, type = "n", ylim = c(min(data$value), 1),
+                  xlab = axis_label_t, ylab = ylabel))
+  abline(h = 0)
+  t <- simulations$t
+  
+  simulations |> 
+    select(-t) |> 
+    t() |> 
+    as.data.frame() |> 
+    map_dfr(quantile, c(.025, .5, .975)) |> 
+    with({
+      polygon2(t, `2.5%`, `97.5%`, col = adjustcolor(col_model, .1))
+      lines(t, `50%`, lwd = lwd_val, col = col_model)
+    })
+  
+  with(data, points(jitter(t), value, col = col_data, lwd = lwd_val, pch = 3))
+  
+  data |> 
+    pull(t) |> 
+    range() |> 
+    set_names("from", "to") |> 
+    as.list() |> 
+    with(seq(from, to, le = 512)) |> 
+    (\(x) lines(x, model(x, dpi_ref_hours)))()
+}
+```
+
+### $\alpha(t, \tau)$
+
+Loading the experimental data:
+
+```{r}
+(alpha_data <- reading_exp_data("figure2a.rds"))
+```
+
+Fitting the model to the data at 4 dpi:
+
+```{r}
+(alpha_fit4dpi <- with(alpha_data, calibrate4dpi(t, value)))
+```
+
+Fitting the model to the boostrap samples of the data (it takes 12" on the M2 and 83"
+on the i7):
+
+```{r eval = FALSE, purl = FALSE}
+(alpha_model_4dpi <- boot_calibration_4dpi(alpha_data))
+```
+
+```{r include = FALSE}
+if (file_exists("alpha_model.rds")) {
+  alpha_model_4dpi <- readRDScache("alpha_model.rds")
+} else {
+  alpha_model_4dpi <- boot_calibration_4dpi(alpha_data)
+  saveRDScache(alpha_model_4dpi, "alpha_model.rds")
+}
+alpha_model_4dpi
+```
+
+Computing the trajectories of the bootstrapped fits:
+
+```{r}
+(alpha_trajectories <- trajectories(alpha_model_4dpi))
+```
+
+Let's define one model for $\alpha(t, \tau)$, assuming here $r = d$:
+
+```{r}
+(alpha1 <- with(as.list(alpha_fit4dpi), make_effect(A, k, d, d)))
+```
+
+Plotting the data with the model and its confidence interval:
+
+```{r}
+#| label: fig-alpha4dpi
+#| fig-cap: "**Transmission blocking activity** $\\alpha$ as a function of time $t$ post treatment and at time $\\tau = 4$ days post infection. Each blue cross (jittered along the $x$-axis for visibility) is the average effect for 1 patient at 1 time point, the red ribbon represent the 95% confidence interval, the red line the median of the 1,000 boostrap samples, and the black line the model fit on the unbootsrapped data."
+#| 
+plot_data_model(alpha_data, alpha1, alpha_trajectories,
+                expression("reduction" ~ alpha ~ "of mosquitoes with oocysts"))
+```
+
+Let's now look at the dynamics of the drug effect as a function of time $\tau$ post
+infection for which we do not have any data and let's consider a second version of the
+$\alpha(t, \tau)$ model in which this time $r = d / 3$:
+
+```{r}
+alpha2 <- with(as.list(alpha_fit4dpi), make_effect(A, k, d, d / 3))
+```
+
+Let's now vizualize the differences:
+
+```{r fig.width = 4, fig.height = 4}
+#| label: fig-dpi
+#| layout-ncol: 2
+#| fig-cap: "**Transmission blocking activity** $\\alpha$ as a function of both the time $t$ post treatment and the time $\\tau$ post infection in 3D (a and b) and 2D (c and d) for $r = d$ (a and c) and $r = d/3$ (b and d). The red line shows the value of $\\tau = 4$ dpi for which we have experimental data."
+#| fig-subcap:
+#|   - ''
+#|   - ''
+#|   - ''
+#|   - ''
+
+plot3d(alpha1)
+plot3d(alpha2)
+opar <- par(plt = c(.135, .995, .15, .95))
+plot2d(alpha1)
+plot2d(alpha2)
+par(opar)
+```
+
+
+
+### $\beta(t, \tau)$
+
+Loading the data and calibrating the model for $\beta(t, \tau)$ in a similar way as
+done above for $\alpha(t, \tau)$:
+
+```{r eval = FALSE, purl = FALSE}
+beta_data <- reading_exp_data("figure2c.rds")
+beta_fit4dpi <- with(beta_data, calibrate4dpi(t, value))
+beta2 <- with(as.list(beta_fit4dpi), make_effect(A, k, d, d / 3))
+beta_model_4dpi <- boot_calibration_4dpi(beta_data)
+beta_trajectories <- trajectories(beta_model_4dpi)
+```
+
+```{r include = FALSE}
+beta_data <- reading_exp_data("figure2c.rds")
+beta_fit4dpi <- with(beta_data, calibrate4dpi(t, value))
+beta2 <- with(as.list(beta_fit4dpi), make_effect(A, k, d, d / 3))
+if (file_exists("beta_model.rds")) {
+  beta_model_4dpi <- readRDScache("beta_model.rds")
+} else {
+  beta_model_4dpi <- boot_calibration_4dpi(beta_data)
+  saveRDScache(beta_model_4dpi, "beta_model.rds")
+}
+beta_trajectories <- trajectories(beta_model_4dpi)
+```
+
+Plotting the data with the model and its confidence interval:
+
+```{r}
+#| label: fig-beta4dpi
+#| fig-cap: "**Transmission reducing activity** $\\beta$ as a function of time $t$ post treatment and at time $\\tau = 4$ days post infection. Each blue cross (jittered along the $x$-axis for visibility) is the average effect for 1 patient at 1 time point, the red ribbon represent the 95% confidence interval, the red line the median of the 1,000 boostrap samples, and the black line the model fit on the unbootsrapped data."
+#| 
+plot_data_model(beta_data, beta2, beta_trajectories,
+                expression("reduction" ~ beta ~ "of the number of oocysts"))
+```
+
+
+### $\gamma(t, \tau)$
+
+Loading the data and calibrating the model for $\gamma(t, \tau)$ in a similar way as
+done above for $\alpha(t, \tau)$ and $\beta(t, \tau)$:
+
+```{r eval = FALSE, purl = FALSE}
+gamma_data <- reading_exp_data("percentage_inhibition_size2.rds")
+gamma_fit4dpi <- with(gamma_data, calibrate4dpi(t, value))
+gamma2 <- with(as.list(gamma_fit4dpi), make_effect(A, k, d, d / 3))
+gamma_model_4dpi <- boot_calibration_4dpi(gamma_data)
+gamma_trajectories <- trajectories(gamma_model_4dpi)
+```
+
+```{r include = FALSE}
+gamma_data <- reading_exp_data("percentage_inhibition_size2.rds")
+gamma_fit4dpi <- with(gamma_data, calibrate4dpi(t, value))
+gamma2 <- with(as.list(gamma_fit4dpi), make_effect(A, k, d, d / 3))
+if (file_exists("gamma_model.rds")) {
+  gamma_model_4dpi <- readRDScache("gamma_model.rds")
+} else {
+  gamma_model_4dpi <- boot_calibration_4dpi(gamma_data)
+  saveRDScache(gamma_model_4dpi, "gamma_model.rds")
+}
+gamma_trajectories <- trajectories(gamma_model_4dpi)
+```
+
+Plotting the data with the model and its confidence interval:
+
+```{r}
+#| label: fig-gamma4dpi
+#| fig-cap: "**Oocyst size reduction $\\gamma$ at 7 dpi** as a function of time $t$ post treatment and at time $\\tau = 4$ days post infection. Each blue cross (jittered along the $x$-axis for visibility) is the average effect for 1 patient at 1 time point, the red ribbon represent the 95% confidence interval, the red line the median of the 1,000 boostrap samples, and the black line the model fit on the unbootsrapped data."
+#| 
+plot_data_model(gamma_data, gamma2, gamma_trajectories,
+                expression("reduction" ~ gamma ~ "of the oocyst size at 7 dpi"))
+```
+
+
+
+### Conversion functions
+
+#### Infectiousness
+
+Figure 2B from @aleshnick_experimental_2020 suggests a non-linear relationship
+between the sporozoite load and the transmission efficiency of *P. yoelii* from
+*An. stephensi* mosquito to mice with 10,000 salivary gland sporozoites being
+significantly more likely to initiate a malaria infection. Furthermore, Figure 1 from
+@miura_strong_2019 documents a strong linear relationship between the numbers of
+*P. falciparum* oocysts at 8 dpi and sporozoites at 16 dpi in *An. stephensi*
+mosquitoes with about 1,000 sporozoites per oocyst (966, 95\% CI: 893–1038)).
+
+Let's load the data from Figure 2B of @aleshnick_experimental_2020 on the relationship
+between sporozoite load and the proportion of successful infections, converting it
+into a relationship with oocyst load using @miura_strong_2019's 1000 factor.
+
+```{r}
+(aleshnick2020 <- "ppat.1008181.s006.xlsx" |> 
+  read_excel2() |> 
+  mutate(load = `Salivary Gland Load` / 1000) |> 
+  rename(infection = `Malaria Infection`) |> 
+  select(load, infection))
+```
+
+The R code of the 2-parameter exponential saturating function of the probability of
+transmission $g$ as a function of the oocyst load $L$ (@eq-gL):
+
+```{r}
+g <- function(L, B, s) B * (1 - exp(-s * L))
+```
+
+Let's calibrate it on @aleshnick_experimental_2020's data:
+
+```{r}
+th <- 25 # the number of oocysts below which the relationship is linear
+
+B <- aleshnick2020 |> 
+  filter(load > th) |> 
+  pull(infection) |> 
+  mean()
+
+s <- aleshnick2020 |> 
+  filter(load < th) |> 
+  arrange(load) |> 
+  map(~ zoo::rollmean(.x, 10)) |> 
+  as_tibble() |> 
+  lm(infection ~ -1 + load, data = _) |> 
+  coef()
+
+mLL <- function(x) {
+  -sum(with(aleshnick2020, dbinom(infection, 1, g(load, exp(x[1]), exp(x[2])), TRUE)))
+}
+
+parameterize_g <- function(params) function(x) g(x, params[1], params[2])
+g_calibrated <- optim(c(B = log(B), s = log(s)), mLL) |> 
+  pluck("par") |> 
+  exp() |> 
+  unname() |> # not sure we need this
+  parameterize_g()
+```
+
+Let's look at the relationship between oocyst load and infectiousness:
+
+```{r}
+#| label: fig-infectiousness_oocyst_load
+#| fig-cap: "Relationship between oocyst load $L$ and probability of transmission $g$ as inferred from data from  @aleshnick_experimental_2020 and @miura_strong_2019 to calibrate @eq-gL."
+max_load <- 250
+load_vals <- 1:max_load
+
+plot(load_vals, g_calibrated(load_vals), type = "h", lwd = lwd_val, col = 4,
+     xlim = c(0, max_load), ylim = c(0, .5),
+     xlab = axis_label_oocyst_load,
+     ylab = expression("probability of transmission" ~ italic(g)))
+```
+
+We want to use this relationship to convert a reduction factor of the number of oocysts
+into a reduction factor of the infectiousness. Given that the relationship of
+@fig-infectiousness_oocyst_load is not linear, we'll aim at computing an average such
+conversion that would be expected for distributions of oocyst numbers typically
+observed in the field. For that let's use the data of Figure 2 of @bompard_high_2020:
+
+```{r message = FALSE}
+(bompard2020 <- "doi_10_5061_dryad_9p8cz8wfh__v20210123/act2datasetRpcr.txt" |>
+  read_table2())
+```
+
+And here is a typical distribution and cumulative distribution of oocyst load in the
+field:
+
+```{r}
+#| label: fig-oocyst_load_distribution
+#| layout-ncol: 2
+#| fig-cap: "Typical distribution (a) and cumulative distribution (b) of oocyst load in the field. Data from @bompard_high_2020."
+#| fig-subcap:
+#|   - ''
+#|   - ''
+
+bompard2020 |> 
+  filter(0 < Total, Total < 50) |> 
+  with(hist(Total, 0:50, xlab = axis_label_oocyst_load, ylab = "frequency",
+            main = NA, col = 4))
+
+bompard2020 |> 
+  group_by(Total) |> 
+  tally() |> 
+  mutate(cum_n = cumsum(n) / sum(n)) |> 
+  with(plot(Total, cum_n, type = "h", col = 4, xlim = c(0, 100), ylim = c(.85, 1),
+            xlab = axis_label_oocyst_load, ylab = "cumulative proportion of samples"))
+```
+
+Let's non-parametrically model the cumulative distribution in order to compute weights:
+
+```{r}
+(weights <- bompard2020 |> 
+  filter(Total > 0) |> 
+  group_by(Total) |> 
+  tally() |> 
+  mutate(cum_n = cumsum(n) / sum(n)) |> 
+  with(approx(Total, cum_n, 1:max(Total))) |> 
+  setNames(c("load", "weight")) |> 
+  as_tibble() |>
+  mutate(across(weight, ~ c(.x[1], diff(.x)))))
+```
+
+Let's now use these weights $\omega$ together with @eq-gL to converts a reduction
+factor $\lambda$ in oocyst load into a reduction factor in infectiousness $\zeta$
+(@eq-zeta):
+
+```{r}
+make_zeta <- function(w, f) {
+  function(lambda) map_dbl(lambda, ~ with(w, sum(weight * f(.x * load) / f(load))))
+}
+ 
+zeta <- make_zeta(weights, g_calibrated) 
+```
+
+Let's vizualize the relationship between the two reduction factors:
+
+```{r fig.height = eps * 5, fig.width = eps * 5, margin1 = FALSE, margin2 = TRUE}
+#| label: fig-zeta
+#| fig-cap: Reduction factor $\zeta$ of infectiousness as a function of the reducing factor $\lambda$ of the oocyst load $L$.
+
+lambda_vals <- seq(0, 1, le = 512)
+zeta_vals <- zeta(lambda_vals)
+
+opar <- par(pty = "s", xpd = TRUE, plt = c(.15, .95, .15, .95))
+plot(lambda_vals, zeta_vals, type = "l", lwd = lwd_val, col = 4,
+     xaxs = "i", yaxs = "i",
+     xlab = expression("reduction factor" ~ lambda ~ "of oocyst load"),
+     ylab = expression("reduction factor" ~ zeta ~ "of infectiousness"))
+segments(0, 0, 1, 1)
+box(bty = "o")
+par(opar)
+```
+
+
+
+#### Maturation rate
+
+Figure 1C of @shaw_multiple_2020 shows data of *P. falciparum* oocysts sizesat 7 dpi in
+*An. gambiae* for 4 populations of *P. falciparum* x numbers of blood meals. Loading
+the corresponding data:
+
+```{r}
+(oosize7dpi <- "journal.ppat.1009131.s013.xlsx" |>
+  read_excel2("Fig1BC") |> 
+  select(Group, `Blood Feeds`, `Mean oocyst size`) |>
+  rename(group = Group, meal = `Blood Feeds`, size = `Mean oocyst size`) |> 
+  mutate(across(meal, as.factor)) |> 
+  na.exclude())
+```
+
+Let's look at the data:
+
+```{r}
+#| label: fig-oocyst_sizes7dpi
+#| fig-cap: "Oocyst sizes at 7 dpi in the *P. falciparum* / *An. gambiae* system, for 4
+#| different groups. Data from Figure 1C of @shaw_multiple_2020."
+
+oosize7dpi |>
+  mutate(labels = paste(group, meal),
+         at1 = as.numeric(as.factor(labels)),
+         at2 = jitter(at1),
+         col = cols_shaw[at1]) |> 
+  (\(x){
+    x |> 
+      with({
+        plot(at2, size, col = col, xaxt = "n", ylim = c(0, max(size)),
+             xlab = NA, ylab = axis_label_mean_oocyst_size)
+        points(at2, size, col = adjustcolor(col, .2), pch = 19)
+      })
+    x |> 
+      select(at1, labels) |> 
+      unique() |> 
+      with(axis(1, at1, labels, tick = FALSE, line = -1, lty = 0))
+  })()
+```
+
+Still for the *P. falciparum* / *An. gambiae* system, Figure 3C of @shaw_multiple_2020
+shows the proportion of mosquitoes that are infectious as a function of time post
+infection, separately for the same 4 groups considered above. Let's load the data:
+
+```{r}
+second_meal <- 3    # the time at which the second meal is given (needed for the model)
+
+(EIP <- "journal.ppat.1009131.s013.xlsx" |>
+  read_excel2("Fig3 & FigS2") |> 
+  rename(group = Group, meal = `Blood Feeds`, dpi = `Days pIBM`) |> 
+  mutate(infected = `Infected?` == "Yes",
+         time = dpi - second_meal,
+         across(meal, as.factor)) |> 
+  select(group, meal, dpi, infected, time) |> 
+  na.exclude())
+```
+
+The models:
+
+```{r}
+models <- EIP |>
+  summarise(mod = list(glm(infected ~ time + time:meal, binomial)), .by = group)
+```
+
+Computing the models predictions together with the data summaries for each combination:
+
+```{r}
+dpis <- seq(0, 15, le = 512)
+
+pred_prop <- EIP |> 
+  nest(data = c(dpi, infected, time)) |> 
+  left_join(models, "group") |> 
+  mutate(predictions =
+           map2(mod, meal,
+                ~ tibble(dpi = dpis + second_meal,
+                         prd = predict2(.x, tibble(time = dpis, meal = .y)))),
+         proportions =
+           map(data,
+               ~ .x |>
+                 summarise(prop = list(prop.test(sum(infected), length(infected))),
+                           .by = dpi) |> 
+                 mutate(p  = map_dbl(prop, "estimate"),
+                        ci = map(prop, ~ setNames(.x$conf.int, c("lwr", "upr")))) |>
+                 unnest_wider(ci)))
+```
+
+The functions with axes labels for the proportion of infectious mosquitoes:
+
+```{r}
+plot_pim <- function(...) {
+  plot(..., xlab = "days post infection", ylab = "proportion of infectious mosquitoes")
+}
+```
+
+A function that plots the model predictions together with the data summaries for 1
+combination:
+
+```{r}
+plot1combination <- function(predictions, proportions, col) {
+  with(predictions, plot_pim(dpi, prd, type = "l", lwd = lwd_val, col = col))
+  with(proportions, {
+    arrows2(dpi, lwr, dpi, upr, col = col)
+    points(dpi, p, pch = 19, col = col)
+  })  
+}
+```
+
+Plotting all the model predictions and data summaries for all combinations:
+
+```{r fig.height = eps * 5 / 1.4, fig.width = eps * 7 / 1.4}
+#| label: fig-proportion_infectious_mosquitoes
+#| layout-ncol: 2
+#| fig-cap: "Proportion of infectious mosquitoes as a function of time post infection
+#| in the *P. falciparum* / *An. gambiae* system, for 4 different groups, showing both the model predictions (lines) and the data summaries (proportion with 95% CI at 4 time points). Data from Figure 3C of @shaw_multiple_2020."
+#| fig-subcap:
+#|   - 'dsGFP 1'
+#|   - 'dsGFP 2'
+#|   - 'dsLp 1'
+#|   - 'dsLp 2'
+
+opar <- par(plt = c(.15, .95, .21, .89))
+with(pred_prop, pwalk(list(predictions, proportions, cols_shaw),
+                      ~ plot1combination(..1, ..2, ..3)))
+par(opar)
+```
+
+Plotting all the model predictions for all combinations on 1 single plot:
+
+```{r}
+#| label: fig-proportion_infectious_mosquitoes_all
+#| fig-cap: "Proportion of infectious mosquitoes as a function of time post infection
+#| in the *P. falciparum* / *An. gambiae* system, for 4 different groups, showing the model predictions. Data from Figure 3C of @shaw_multiple_2020."
+
+with(pred_prop, {
+  predictions |> 
+    bind_rows() |> 
+    with(plot_pim(dpi, prd, type = "n"))
+  predictions |> 
+    walk2(cols_shaw, ~ with(.x, lines(dpi, prd, col = .y, lwd = lwd_val)))
+})
+
+labels <- EIP |> 
+  select(group, meal) |> 
+  unique() |> 
+  with(paste(group, meal))
+
+legend_shaw <- function(...) {
+  legend("topleft", legend = labels, col = cols_shaw, bty = "n", ...)
+}
+
+legend_shaw(lty = 1, lwd = lwd_val)
+```
+
+The EIP on such curves is essentially the inflexion point. This means that the rate of
+maturation is simply the exponential rate of the logistic growth curve. Now, we want to
+retrieve these rates of maturation are relate them to the oocyst sizes at 7 dpi. The
+rates:
+
+```{r}
+rates <- models |> 
+  mutate(rates = map(mod, ~ tibble(meal = unique(EIP$meal),
+                                   rate = cumsum(coef(.x)[-1])))) |> 
+  unnest(rates)
+```
+
+The oocysts sizes at 7 dpi:
+
+```{r}
+oocyst_sizes_7dpi <- summarise(oosize7dpi, size = mean(size), .by = c(group, meal))
+```
+
+Merging the rates and sizes:
+
+```{r}
+rates_sizes <- left_join(rates, oocyst_sizes_7dpi, c("group", "meal"))
+```
+
+The modelled relationship between rate and size:
+
+```{r}
+mod_size2rate <- lm(rate ~ size, rates_sizes)
+make_size2rate <- function(m) function(s) predict(m, list(size = s))
+size2rate <- make_size2rate(mod_size2rate)
+```
+
+Let's look at the relationship between rate and size at 7 dpi:
+
+```{r}
+#| label: fig-rate_x_size7dpi
+#| fig-cap: "The oocyst maturation rate as a function of the oocyst size at 7 dpi, as inferred from data from @shaw_multiple_2020. The grey line shaws the linear model in what follows used to do the conversion of an observed reduction in oocyst size at 7 dpi into a reduction in oocyst maturation rate."
+
+with(rates_sizes, plot(size, rate, col = cols_shaw, pch = 19, cex = 1.5,
+     xlim = c(0, 1100), ylim = c(0, 1.1),     
+     xlab = axis_label_mean_oocyst_size, ylab = "oocyst maturity rate"))
+
+abline(mod_size2rate, col = "grey", lwd = lwd_val)
+legend_shaw(pch = 19)
+```
+
+A function that creates the $\xi$ using a a given reference size:
+
+```{r}
+make_xi <- function(ref_size) function(q) size2rate(q * ref_size) / size2rate(ref_size)
+```
+
+Let's now load the raw data on oocysts sizes:
+
+```{r message = FALSE}
+placebo <- c(7:9, 13, 17, 19, 20)
+
+(oocyst_size <- "oocyst_size2.txt" |>
+  read_table2() |> 
+  mutate(across(Area, ~ .x * 1e6)) |> 
+  rename(patient_id = patient,
+         time_point = time_points,
+         mosquito_id = Mosq_no,
+         area = Area) |> 
+  mutate(treatment = case_when(patient_id %in% placebo ~ "AL+Placebo",
+                               .default = "AL+AP")) |> 
+  select(treatment, patient_id, mosquito_id, time_point, area, Total_oocysts))
+```
+
+And use the mean oocyst size in the control to create the $\xi$ function:
+
+```{r}
+xi <- oocyst_size |> 
+  filter(treatment == "AL+AP", time_point == "H00") |> 
+  pull(area) |> 
+  mean() |> 
+  make_xi()
+```
+
+
+
+## Mass treatment
+
+```{r tests, include = FALSE, eval = FALSE}
+alpha <- alpha2
+beta <- beta2
+
+fct <- function(t, tau) {
+  l <- function(tau) {
+    map_dbl(tau,
+            ~ 1 - integrate2(function(x) (1 - (1 - alpha(x, .x)) * (1 - beta(x, .x))),
+                             0, t) / t)
+  }
+  l(tau)
+}
+
+t <- seq(24, 24 * 28, le = 512)
+tau <- seq(24, 24 * 28, le = 512)
+l_vals <- expand_grid(t = t, tau = tau) |> 
+  mutate(l = future_map2_dbl(t, tau, fct))
+contour2(l_vals, xlab = quote(italic(t)), ylab = quote(tau))
+
+a <- 1 / 3 / 24
+p <- 1
+
+fct <- function(t, tau) {
+  l <- function(tau) {
+    map_dbl(tau,
+            ~ 1 - integrate2(function(x) (1 - (1 - alpha(x, .x)) * (1 - beta(x, .x))),
+                             0, t) / t)
+  }
+  
+  lambda <- function(tau) {
+    map_dbl(tau, ~ exp(-a * p * integrate2(function(x) 1 - l(x), 0, .x)))
+  }
+  
+  lambda(tau)
+}
+
+t <- seq(24, 24 * 28, le = 50)
+tau <- seq(24, 24 * 28, le = 50)
+lambda_vals <- expand_grid(t = t, tau = tau) |> 
+  mutate(lambda = future_map2_dbl(t, tau, fct))
+contour2(lambda_vals, xlab = quote(italic(t)), ylab = quote(tau))
+
+mu <- 1 / 14 / 24
+
+fct <- function(t, tau) {
+  l <- function(tau) {
+    map_dbl(tau,
+            ~ 1 - integrate2(function(x) (1 - (1 - alpha(x, .x)) * (1 - beta(x, .x))),
+                             0, t) / t)
+  }
+  
+  lambda <- function(tau) {
+    map_dbl(tau, ~ exp(-a * p * integrate2(function(x) 1 - l(x), 0, .x)))
+  }
+  
+  integrate2(function(x) dexp(x, mu) * zeta(lambda(x)), 0, Inf)
+}
+
+theta_vals <- tibble(t = seq(24, 24 * 28, le = 100)) |> 
+  mutate(theta = future_map_dbl(t, ~ fct(.x, Inf)))
+
+with(theta_vals, plot(t, theta, type = "l"))
+
+fct <- function(t, tau) {
+  q <- function(tau) map_dbl(tau, ~ 1 - integrate2(function(x) gamma(x, .x), 0, t) / t)
+  q(tau)
+}
+
+t <- seq(24, 24 * 28, le = 512)
+tau <- seq(24, 24 * 28, le = 512)
+q_vals <- expand_grid(t = t, tau = tau) |> 
+  mutate(q = future_map2_dbl(t, tau, fct))
+contour2(q_vals, xlab = quote(italic(t)), ylab = quote(tau))
+q_vals |> 
+  mutate(across(q, xi)) |> 
+  contour2(xlab = quote(italic(t)), ylab = quote(tau))
+
+n <- 10 * 24
+
+fct <- function(t, tau) {
+  q <- function(tau) map_dbl(tau, ~ 1 - integrate2(function(x) gamma(x, .x), 0, t) / t)
+
+  kappa <- function(tau) {
+    map_dbl(tau, ~ exp(-a * p * integrate2(function(x) 1 - xi(q(x)), 0, .x)))
+  }
+  
+  integrate2(kappa, 0, tau) - n
+}
+
+kappa_vals <- tibble(tau = 24 * seq(0, 30)) |> 
+  mutate(kappa = future_map_dbl(tau, ~ fct(28 * 24, .x)))
+
+with(kappa_vals, plot(tau, kappa, type = "l")); abline(h = 0); abline(v = n)
+
+rm(alpha, beta, fct, t, tau, l_vals, a, p, lambda_vals, mu, theta_vals, q_vals, n, kappa_vals)
+```
+
+::: {.callout-warning title="Time units"}
+The time unit for the parameters of the function `reduction_mt()` below is **hours**.
+:::
+
+```{r}
+reduction_mt <- function(alpha, beta, gamma, n, mu, a, p, m = Inf, EIPmx = 24 * 1000) {
+  l <- function(tau) {
+    map_dbl(tau,
+            ~ 1 - integrate2(function(x) (1 - (1 - alpha(x, .x)) * (1 - beta(x, .x))),
+                             0, m) / m)
+  }
+  
+  lambda <- function(tau) {
+    map_dbl(tau, ~ exp(-a * p * integrate2(function(x) 1 - l(x), 0, .x)))
+  }
+    
+  q <- function(tau) {
+    map_dbl(tau, ~ 1 - integrate2(function(x) gamma(x, .x), 0, m) / m)
+  }
+  
+  kappa <- function(tau) {
+    map_dbl(tau, ~ exp(-a * p * integrate2(function(x) 1 - xi(q(x)), 0, .x)))
+  }
+
+  theta <- integrate2(function(x) mu * exp(-mu * x) * zeta(lambda(x)), 0, Inf)
+  EIP <- uniroot(function(x) integrate2(kappa, 0, x) - n, c(0, EIPmx))$root
+  theta * exp((n - EIP) * mu)  
+}
+```
+
+
+```{r tests2, include=FALSE, eval = FALSE}
+reduction_mt(alpha2, beta2, gamma2, n = 10 * 24, mu = 1 / 14 / 24, a = 1 / 3 / 24, p = 1, m = 50 * 24)
+reduction_mt(alpha2, beta2, gamma2, n = 10 * 24, mu = 1 / 14 / 24, a = 1 / 3 / 24, p = 1, m = 100 * 24)
+```
+
+::: {.callout-warning title="Time units"}
+In the function `mass_treatment()` below, `T_min` and `T_max` are expressed in weeks
+whereas all the other rates and durations use the day as time unit.
+:::
+
+```{r}
+mass_treatment <- function(p = 1:10 / 10, T_min = 3, T_max = 8,
+                           n = 10, mu = 1 / 14, a = 1 / 3, EIPmax = 24 * 1000,
+                           alpha = alpha2, beta = beta2, gamma = gamma2) {
+  n <- n * 24      # because the functions alpha, beta and gamma use time in hours,
+  mu <- mu / 24    # all the rates and durations need to be converted to hours too.
+  a <- a / 24      # The time units in the user interface is days as it's more usual.
+  
+  expand_grid(p, m = (T_min * 7):(T_max * 7) * 24) |> 
+    mutate(reduction =
+             future_map2_dbl(p, m,
+                             ~ reduction_mt(alpha, beta, gamma, n, mu, a,
+                                            p = .x, m = .y, EIPmax)))
+}
+```
+
+A function that adds a legend to a plot:
+
+```{r}
+add_legend <- function(where, title = title) {
+  legend(where, legend = paste(1:10 * 10, "%"), col = YlOrRd10, lty = 1,
+         lwd = lwd_val, title = title, adj = c(1, .5), x.intersp = 4, y.intersp = .85,
+         xjust = .5, ncol = 2, inset = .03)
+}
+```
+
+A function that plots the output of `mass_treatment()`:
+
+```{r}
+plot_mass_treatment <- function(data) {
+  with(data, plot(m, reduction, type = "n", xaxt = "n", xaxs = "i", yaxs = "i",
+                  xlab = "intake frequency (/week)",
+                  ylab = expression(R[0] ~ "reduction factor"),
+                  xlim = rev(range(m)), ylim = 0:1))
+  
+  hours_per_week <- 7 * 24
+  T_range <- range(data$m) / hours_per_week
+  labels <- T_range[1]:T_range[2]
+  ats <- labels * hours_per_week
+  axis(1, ats, labels)
+  abline(v = ats, col = "grey")
+  abline(h = 0:10 / 10, col = "grey")
+  
+  data |> 
+    group_split(p) |> 
+    walk2(YlOrRd10, ~ with(.x, lines(m, reduction, col = .y, lwd = lwd_val)))
+  
+  add_legend("bottomleft", title = "proportion of population treated")
+  box(bty = "o")
+}
+```
+
+Takes 1'55" on the M2 (and XXX on the i7):
+
+```{r eval = FALSE, purl = FALSE}
+mtreat1 <- mass_treatment()
+```
+
+```{r include = FALSE}
+if (file_exists("mtreat1.rds")) {
+  mtreat1 <- readRDScache("mtreat1.rds")
+} else {
+  mtreat1 <- mass_treatment()
+  saveRDScache(mtreat1, "mtreat1.rds")
+}
+```
+
+```{r}
+#| label: fig-mass_treatment1
+#| fig-cap: "**Mass treatment scenario:** $R_0$ reduction factor as a function of (i) the proportion of the total population receiving treatment (color code of the lines) and (ii) the frequency at which treated people take their treatment ($x$-axis)."
+
+plot_mass_treatment(mtreat1)
+```
+
+
+
+## Treatment of infected
+
+::: {.callout-warning title="Time units"}
+The time unit for the parameters of the function `reduction_ti()` below is **hours**.
+:::
+
+
+```{r}
+reduction_ti <- function(alpha, beta, gamma, n, mu, a, pi, Ic, EIPmx = 24 * 1000) {
+  b <- pi * Ic
+  
+  l <- function(tau) {
+    map_dbl(tau,
+            ~ 1 - b * integrate2(
+              function(x) (1 - (1 - alpha(x, .x)) * (1 - beta(x, .x))) * exp(-b * x),
+              0, Inf))
+  }
+  
+  lambda <- function(tau) {
+    map_dbl(tau, ~ exp(-a * integrate2(function(x) 1 - l(x), 0, .x)))
+  }
+    
+  q <- function(tau) {
+    map_dbl(tau, ~ 1 - b * integrate2(function(x) gamma(x, .x) * exp(-b * x), 0, Inf))
+  }
+  
+  kappa <- function(tau) {
+    map_dbl(tau, ~ exp(-a * integrate2(function(x) 1 - xi(q(x)), 0, .x)))
+  }
+
+  theta <- integrate2(function(x) mu * exp(-mu * x) * zeta(lambda(x)), 0, Inf)
+  EIP <- uniroot(function(x) integrate2(kappa, 0, x) - n, c(0, EIPmx))$root
+  theta * exp((n - EIP) * mu)  
+}
+```
+
+where `pi` is the proportion $p_i$ of cases that are treated and `Ic` is the
+equilibrium incidence $I_c$ of cases:
+
+```{r tests3, include=FALSE, eval = FALSE}
+reduction_ti(alpha2, beta2, gamma2, n = 10 * 24, mu = 1 / 14 / 24, a = 1 / 3 / 24, pi = 1, Ic = .35 / 365 / 24)
+reduction_ti(alpha2, beta2, gamma2, n = 10 * 24, mu = 1 / 14 / 24, a = 1 / 3 / 24, pi = 1, Ic = 1.7e-3)
+```
+
+The function below uses @eq-alpha to convert the value of $R_0$ at which the incidence
+of cases $I_c$ is maximal into the value of $\alpha$ in @eq-clinical_incidence:
+
+```{r}
+R0m2alpha <- function(R0m = 15, r = 1 / 200, a = 1 / 3, c = .3, mu = 1 / 14) {
+  (1 + a * c / mu)^2 / (r * (R0m - 1)^2)
+}
+```
+
+::: {.callout-warning title="Time units"}
+The time units for `r`, `a` and `mu` should be the same.
+:::
+
+Let's try it:
+
+```{r}
+R0m2alpha()
+```
+
+The R code of @eq-clinical_incidence combined with @eq-alpha:
+
+```{r}
+incidence <- function(R0 = 50, R0m = 15, pm = .5,
+                      r = 1 / 200, a = 1 / 3, c = .3, mu = 1 / 14) {
+  pm * r * (R0 - 1) /
+    ((R0 + a * c / mu) * (1 + R0m2alpha(R0m, r, a, c, mu) * r * (R0 - 1) /
+                            (1 + a * c / mu)))
+}
+```
+
+::: {.callout-warning title="Time units"}
+The time units for `r`, `a` and `mu` should be the same and they determine the time unit of the output.
+:::
+
+Let's try it (equilibrium per capita daily case incidence):
+
+```{r}
+incidence()
+```
+
+Let's illustrate the per capita daily case incidence rate as a function of $R_0$,
+${R_0}$, and $p_m$:
+
+```{r}
+#| label: fig-per_capita_case_incidence
+#| fig-cap: "Equilibrium per capita daily case incidence rate as a function of $R_0$ and the parameters ${R_0}_m$ and $p_m$ determining the phenomenolical relationship between infection and case incidence rates as explained by progressive acquisition of clinical immunity."
+
+incidence_values <- expand_grid(R0  = 1:100,
+            R0m = c(15, 30, 50),
+            pm  = c(.2, .5, .8)) |> 
+  mutate(incidence = incidence(R0, R0m, pm,
+                               r = 1 / 200, a = 1 / 3, c = .3, mu = 1 / 14))
+
+with(incidence_values,
+     plot(R0, incidence, type = "n", ylim = c(0, .005),
+          xlab = expression(R[0]), ylab = "per capita daily case incidence rate"))
+
+incidence_values <- incidence_values |> 
+  nest(data = c(R0, incidence)) |> 
+  mutate(col = as.numeric(as.factor(R0m)) + 1,
+         lty = rev(as.numeric(as.factor(pm))))
+
+incidence_values |> 
+  select(-c(R0m, pm)) |> 
+  pwalk(~ with(..1, lines(R0, incidence, col = ..2, lty = ..3, lwd = lwd_val)))
+
+incidence_values |> 
+  select(R0m, col) |> 
+  unique() |> 
+  arrange(desc(R0m)) |> 
+  with(legend("topleft", legend = R0m, col = col, pch = 15,
+              title = expression(R[0[m]]), bty = "n"))
+
+incidence_values |> 
+  select(pm, lty) |> 
+  unique() |> 
+  arrange(desc(pm)) |> 
+  with(legend("topleft", legend = pm, lty = lty, lwd = lwd_val,
+              title = expression(p[m]), bty = "n", inset = c(0.125, 0)))
+```
+
+A function that finds the equilibrium between case incidence and $R_0$ reduction:
+
+::: {.callout-warning title="Time units"}
+The time units for `r`, `a`, `mu` and `n` should be **hours**.
+:::
+
+```{r}
+find_equilibrium <- function(R0 = 50, R0m = 15, pm = .5,
+                             r = 1 / 200 / 24, a = 1 / 3 / 24, c = .3,
+                             mu = 1 / 14 / 24,
+                             alpha, beta, gamma, n = 10 * 24, pi,
+                             EIPmx = 24 * 1000, ...) {
+  
+  f <- function(rho) {
+    Ic <- incidence(rho * R0, R0m, pm, r, a, c, mu)
+    rho - reduction_ti(alpha, beta, gamma, n, mu, a, pi, Ic, EIPmx)
+  }
+
+  uniroot(f, 0:1, ...)$root
+}
+```
+
+```{r eval = FALSE}
+find_equilibrium(
+  R0 = 50,
+  alpha = alpha2,
+  beta = beta2,
+  gamma = gamma2,
+  n = 10,
+  pi = 1)
+
+find_equilibrium(
+  R0 = 50, pm = .9,
+  alpha = alpha2,
+  beta = beta2,
+  gamma = gamma2,
+  n = 10,
+  pi = 1)
+
+find_equilibrium(
+  R0 = 50, pm = 1,
+  alpha = alpha2,
+  beta = beta2,
+  gamma = gamma2,
+  n = 10,
+  pi = 1)
+```
+
+```{r}
+treatment_infected <- function(p = 1:10 / 10, R0 = seq(1.1, 100, le = 100),
+                               R0m = 15, pm = 1, r = 1 / 200, c = .3, n = 10,
+                               mu = 1 / 14, a = 1 / 3, EIPmax = 24 * 1000,
+                               alpha = alpha2, beta = beta2, gamma = gamma2) {
+  n <- n * 24
+  r <- r / 24
+  a <- a / 24
+  mu <- mu / 24
+    
+  expand_grid(p, R0) |> 
+    mutate(reduction =
+             future_map2_dbl(R0, p, ~ find_equilibrium(R0 = .x, R0m, pm, r, a, c, mu,
+                                                       alpha, beta, gamma, n, pi = .y,
+                                                       EIPmax)))
+}
+```
+
+Takes 2:38'42" on the M2:
+
+```{r eval = FALSE, purl = FALSE}
+system.time(treati1 <- treatment_infected())
+#system.time(treati1_noTBA_noTRA <- treatment_infected(alpha = no_effect, beta = no_effect))
+#saveRDScache(treati1_noTBA_noTRA, "treati1_noTBA_noTRA.rds")
+```
+
+```{r include = FALSE}
+if (file_exists("treati1.rds")) {
+  treati1 <- readRDScache("treati1.rds")
+} else {
+  treati1 <- treatment_infected()
+  saveRDScache(treati1, "treati1.rds")
+}
+```
+
+```{r}
+plot_treatment_infected <- function(data, ...) {
+  with(data, plot(R0, reduction, type = "n", xaxs = "i", yaxs = "i",
+                      xlab = expression(R[0] ~ initial ~ value),
+                      ylab = expression(R[0] ~ reduction ~ factor), ...))
+   
+  abline(v = 0:15 * 10, col = "grey")
+  abline(h = 90:100 / 100, col = "grey")
+  
+  data |> 
+    nest(data = c(R0, reduction)) |> 
+    mutate(col = YlOrRd10) |> 
+    with(walk2(data, col, ~ with(.x, lines(R0, reduction, col = .y, lwd = lwd_val))))
+  
+  add_legend("bottomright", title = "proportion of cases treated")
+  
+  box(bty = "o")
+}
+```
+
+```{r}
+#| label: fig-treatment_infected1
+#| fig-cap: "**Treatment of infected scenario:** $R_0$ reduction factor as a function of (i) the proportion of cases receiving treatment (color code of the lines) and (ii) the value of $R_0$ in absence of treatment ($x$-axis)."
+
+plot_treatment_infected(treati1, xlim = c(0, 100), ylim = c(.9, 1))
+```
+
+
+
+## Removing TBA and TRA
+
+```{r}
+no_effect <- function(t, tau) rep(0, length(t))
+```
+
+Takes 18" on the M2:
+
+```{r eval = FALSE, purl = FALSE}
+mtreat1_noTBA_noTRA <- mass_treatment(alpha = no_effect, beta = no_effect)
+```
+
+```{r include = FALSE}
+if (file_exists("mtreat1_noTBA_noTRA.rds")) {
+  mtreat1_noTBA_noTRA <- readRDScache("mtreat1_noTBA_noTRA.rds")
+} else {
+  mtreat1_noTBA_noTRA <- mass_treatment(alpha = no_effect, beta = no_effect)
+  saveRDScache(mtreat1_noTBA_noTRA, "mtreat1_noTBA_noTRA.rds")
+}
+```
+
+```{r}
+#| label: fig-mass_treatment1_noTBA_noTRA
+#| fig-cap: same as @fig-mass_treatment1 where TBA and TRA have been removed.
+
+plot_mass_treatment(mtreat1_noTBA_noTRA)
+```
+
+```{r eval = FALSE, purl = FALSE}
+system.time(treati1_noTBA_noTRA <- treatment_infected(alpha = no_effect, beta = no_effect)
+```
+
+```{r include = FALSE}
+if (file_exists("treati1_noTBA_noTRA.rds")) {
+  treati1_noTBA_noTRA <- readRDScache("treati1_noTBA_noTRA.rds")
+} else {
+  treati1_noTBA_noTRA <- treatment_infected(alpha = no_effect, beta = no_effect)
+  saveRDScache(treati1_noTBA_noTRA, "treati1_noTBA_noTRA.rds")
+}
+```
+
+```{r}
+#| label: fig-treatment_infected1_noTBA_noTRA
+#| fig-cap: same as @fig-treatment_infected1 where TBA and TRA have been removed.
+
+plot_treatment_infected(treati1_noTBA_noTRA, xlim = c(0, 100), ylim = c(.9, 1))
+```
+
+
+
+## EIP effect only
+
+### Oocysts size distribution
+
+Vector of colors:
+
+```{r}
+tmp1 <- unique(oocyst_size$time_point)
+tmp2 <- c(tmp1[str_starts(tmp1, "H")], tmp1[str_starts(tmp1, "D")])
+
+color_dpa <- c("black", "grey", rev(tail(YlOrRd10, length(tmp2)))) |> 
+  setNames(c(setdiff(tmp1, tmp2), tmp2))
+```
+
+Adding the vector of colors to `oocyst_size`:
+
+```{r}
+oocyst_size <- oocyst_size |> 
+  mutate(color = color_dpa[time_point])
+```
+
+The distribution of the oocyst sizes at 7 dpi:
+
+```{r}
+densities <- oocyst_size |> 
+  mutate(across(area, log10)) |> 
+  select(time_point, area, color) |> 
+  nest(data = area) |> 
+  mutate(density = map(data, ~ density(.x$area)))
+
+densities_plot <- densities |>
+  mutate(across(density, ~ map(.x, ~ {.x$x <- 10^.x$x; .x})))
+
+x_max <- densities_plot |> 
+  pull(density) |> 
+  map("x") |> 
+  unlist() |> 
+  max()
+
+x_min <- densities_plot |> 
+  pull(density) |> 
+  map("x") |> 
+  unlist() |> 
+  min()
+
+y_max <- densities_plot |> 
+  pull(density) |> 
+  map("y") |> 
+  unlist() |> 
+  max()
+
+plot(NA, xlim = c(x_min, x_max), ylim = c(0, y_max), log = "x",
+     xlab = axis_label_oocyst_size, ylab = "density")
+with(densities_plot, walk2(density, color, ~ lines(.x, col = .y, lwd = lwd_val)))
+
+legend("topleft", legend = names(color_dpa), col = color_dpa, lty = 1, lwd = lwd_val,
+       bty = "n")
+```
+
+An other vizualization of the distribution of the oocyst sizes at 7 dpi:
+
+```{r}
+xs <- seq(1, log10(5000), le = 512)
+
+time_points <- names(color_dpa) 
+
+densities |> 
+  arrange(match(time_point, time_points)) |> 
+  mutate(den_val = map(density, ~ with(.x, tibble(approx(x, y, xs)$y)))) |> 
+  pull(den_val) |> 
+  bind_cols(.name_repair = "unique_quiet") |> 
+  as.matrix() |> 
+  t() |> 
+  image(1:10, xs, z = _, xaxt = "n", yaxt = "n",
+        xlab = NA, ylab = axis_label_oocyst_size)
+
+labels <- 10^(1:3) |> 
+  (\(x) sort(c(x, 5 * x)))()
+
+axis(1, 1:10, time_points)
+axis(2, log10(labels), labels)
+box(bty = "o")
+```
+
+The log-normal fit on the `H00` time point:
+
+```{r}
+H00 <- oocyst_size |> 
+  filter(time_point == "H00") |> 
+  pull(area)
+
+dst <- density(H00, from = 0)
+
+xs <- seq(0, max(H00), le = 512)
+fitdstr <- as.list(fitdistrplus::fitdist(H00, "lnorm")$estimate)
+ys <- with(fitdstr, dlnorm(xs, meanlog, sdlog))
+
+plot(dst, lwd = lwd_val, col = 4, main = NA, ylim = c(0, max(dst$y, ys)),
+     xlab = axis_label_oocyst_size_7dpi_0dpt, ylab = "density")
+lines(xs, ys, lwd = lwd_val, col = 2)
+
+legend("topright", legend = c("kernel density", "log-normal fit"), lty = 1,
+       lwd = lwd_val, col = c(4, 2), bty = "n")
+```
+
+The quality of the log-normal fit as compared to the kernel density estimate:
+
+```{r fig.height = eps * 5, fig.width = eps * 5, margin1 = FALSE, margin2 = TRUE}
+#| label: fig-log_normal_fit_quality
+#| fig-cap: blablabla.
+
+ys2 <- with(fitdstr, dlnorm(dst$x, meanlog, sdlog))
+opar <- par(pty = "s", xpd = TRUE, plt = c(.15, .95, .15, .95))
+xylim <- c(0, max(dst$y, ys2))
+plot(dst$y, ys2, xlab = "kernel density", ylab = "log-normal fit", col = 4,
+     xaxs = "i", yaxs = "i", xlim = xylim, ylim = xylim, axes = FALSE)
+xylim |> 
+  rep(each = 2) |> 
+  as.list() |> 
+  do.call(segments, args = _)
+
+for (i in 1:2) {
+  at <- axTicks(i)
+  axis(i, at = at, labels = ifelse(at == 0, "0", format(at)))
+}
+
+box(bty = "o")
+par(opar)
+```
+
+The between-mosquito variability of the distribution of oocyst size at 7 dpi and time
+point `H00`:
+
+```{r}
+densities <- oocyst_size |> 
+  filter(time_point == "H00") |> 
+  select(patient_id, mosquito_id, area) |> 
+  nest(data = area) |> 
+  filter(map_int(data, nrow) > 1) |> 
+  mutate(density = map(data, ~ density(.x$area, from = 0))) |> 
+  pull(density)
+
+plot(NA, xlim = c(0, max(unlist(map(densities, "x")))), ylim = c(0, .01),
+     xlab = axis_label_oocyst_size_7dpi_0dpt, ylab = "density")
+
+walk(densities, ~ lines(.x, col = adjustcolor(1, .2)))
+
+oocyst_size |> 
+  filter(time_point == "H00") |> 
+  pull(area) |> 
+  density() |> 
+  lines(col = 2, lwd = lwd_val)
+
+abline(v = 50, lwd = lwd_val, col = 4)
+```
+
+The relationship between the mean and standard deviation of the oocyst sizes at $t = 7$
+dpi and $\tau = 0$ dpt:
+
+```{r}
+oo_size_mu_sd <- oocyst_size |> 
+  filter(time_point == "H00") |> 
+  select(patient_id, mosquito_id, area) |> 
+  summarise(mu   = mean(area),
+            sd   = sd(area),
+            n    = n(), .by = c(patient_id, mosquito_id))
+
+with(oo_size_mu_sd, plot(mu, sd, xlim = c(0, max(mu)), cex = sqrt(n), col = 4,
+     xlab = expression("mean oocyst size" ~ (µm^2)),
+     ylab = expression("standard deviation of oocyst size" ~ (µm^2))))
+mod <- lm(sd ~ -1 + mu, oo_size_mu_sd, weights = n)
+abline(mod)
+```
+
+```{r}
+(gamma_shape <- 1 / coef(mod)^2)
+```
+
+```{r}
+(log_sd <- sqrt(log(1 + coef(mod)^2)))
+```
+
+The same across all the time points:
+
+```{r}
+oo_size_mu_sd <- oocyst_size |> 
+  select(time_point, patient_id, mosquito_id, area) |> 
+  summarise(mu = mean(area),
+            sd   = sd(area),
+            n    = n(), .by = c(time_point, patient_id, mosquito_id))
+
+with(oo_size_mu_sd, plot(mu, sd, xlim = c(0, max(mu)), cex = sqrt(n),
+                         col = adjustcolor(4, .15),
+                         xlab = "mean oocyst size",
+                         ylab = "standard deviation of oocyst size"))
+mod <- lm(sd ~ -1 + mu, oo_size_mu_sd, weights = n)
+abline(mod)
+```
+
+```{r}
+(gamma_shape <- 1 / coef(mod)^2)
+```
+
+```{r}
+(log_sd <- sqrt(log(1 + coef(mod)^2)))
+```
+
+### Fitting a EIP-only model
+
+```{r}
+oocyst_size2 <- oocyst_size |> 
+  filter_out(time_point %in% c("Unfed", "Control")) |> 
+  filter(treatment == "AL+AP") |> 
+  select(patient_id, mosquito_id, time_point, area) |> 
+  na.exclude()
+```
+
+```{r}
+oocyst_count <- "ASAAP4b_oocyst2.txt" |>
+  read_table2() |> 
+  rename(time_point = time_points,
+         count      = total_oocysts) |> 
+  mutate(across(time_point, ~ case_when(.x == "H0" ~ "H00",
+                                        .x == "H5" ~ "H05",
+                                        .x == "D5" ~ "D05",
+                                        .x == "D7" ~ "D07", .default = .x)),
+         treatment = case_when(patient_id %in% placebo ~ "AL+Placebo",
+                               .default = "AL+AP")) |> 
+  select(treatment, patient_id, time_point, day_of_dissection, count)
+```
+
+```{r}
+oocyst_count2 <- oocyst_count |> 
+  filter_out(time_point %in% c("Unfed", "Control")) |> 
+  filter(day_of_dissection == "7dpi", treatment == "AL+AP") |> 
+  select(patient_id, time_point, count) |> 
+  na.exclude()
+```
+
+Fitting a model with patient and timepoint as fixed effects:
+
+```{r}
+fit_patient_x_timepoint_fixed <- readRDScache("fit_patient_x_timepoint_fixed.rds")
+```
+
+A hash table:
+
+```{r}
+hours <- c(0, 5, 48, 72)
+days <- c(5, 7, 14, 28)
+hash <- c(setNames(hours, sprintf("H%02d", hours)),
+          setNames(24 * days, sprintf("D%02d", days)))
+```
+
+The new $\gamma$ data:
+
+```{r}
+gamma_data2 <- fit_patient_x_timepoint_fixed |> 
+  magrittr::use_series(patient_effects) |> 
+  mutate(t = hash[as.character(time_point)]) |> 
+  select(t, size_reduction) |> 
+  filter(t > 0) |> 
+  rename(value = size_reduction) |> 
+  arrange(t)
+```
+
+Takes 12" on the M2:
+
+```{r eval = FALSE, purl = FALSE}
+gamma_fit4dpi2 <- with(gamma_data2, calibrate4dpi(t, value))
+gamma3 <- with(as.list(gamma_fit4dpi2), make_effect(A, k, d, d / 3))
+gamma_model_4dpi2 <- boot_calibration_4dpi(gamma_data2)
+gamma_trajectories2 <- trajectories(gamma_model_4dpi2)
+```
+
+```{r include = FALSE}
+gamma_fit4dpi2 <- with(gamma_data2, calibrate4dpi(t, value))
+gamma3 <- with(as.list(gamma_fit4dpi2), make_effect(A, k, d, d / 3))
+if (file_exists("gamma_model2.rds")) {
+  gamma_model_4dpi2 <- readRDScache("gamma_model2.rds")
+} else {
+  gamma_model_4dpi2 <- boot_calibration_4dpi(gamma_data2)
+  saveRDScache(gamma_model_4dpi2, "gamma_model2.rds")
+}
+gamma_trajectories2 <- trajectories(gamma_model_4dpi2)
+```
+
+```{r}
+plot_data_model(gamma_data2, gamma3, gamma_trajectories2,
+                expression("reduction" ~ gamma ~ "of the oocyst size at 7 dpi"))
+```
+
+Detection curve:
+
+```{r}
+detection <- function(x, d50, b) 1 / (1 + exp(-b * (log(x) - log(d50))))
+```
+
+```{r}
+xs <- seq(0, 1000, le = 512)
+plot(xs, with(fit_patient_x_timepoint_fixed, detection(xs, d50, b)),
+     type = "l", ylim = 0:1, lwd = lwd_val, col = 4,
+     xlab = "oocyst size", ylab = "probability of detection")
+```
+
+### New figures
+
+Takes 23" on the M2:
+
+```{r eval = FALSE, purl = FALSE}
+mtreat1_EIP_only <- mass_treatment(alpha = no_effect, beta = no_effect, gamma = gamma3)
+```
+
+```{r include = FALSE}
+if (file_exists("mtreat1_EIP_only.rds")) {
+  mtreat1_EIP_only <- readRDScache("mtreat1_EIP_only.rds")
+} else {
+  system.time(mtreat1_EIP_only <- mass_treatment(alpha = no_effect, beta = no_effect, gamma = gamma3))
+  saveRDScache(mtreat1_EIP_only, "mtreat1_EIP_only.rds")
+}
+```
+
+```{r}
+plot_mass_treatment(mtreat1_EIP_only)
+```
+
+Takes 7'30" on the M2:
+
+```{r eval = FALSE, purl = FALSE}
+treati1_EIP_only <- treatment_infected(alpha = no_effect, beta = no_effect, gamma = gamma3)
+```
+
+```{r include = FALSE}
+if (file_exists("treati1_EIP_only.rds")) {
+  treati1_EIP_only <- readRDScache("treati1_EIP_only.rds")
+} else {
+  system.time(treati1_EIP_only <- treatment_infected(alpha = no_effect, beta = no_effect, gamma = gamma3))
+  saveRDScache(treati1_EIP_only, "treati1_EIP_only.rds")
+}
+```
+
+```{r}
+plot_treatment_infected(treati1_EIP_only, xlim = c(0, 100), ylim = c(.9, 1))
+```
