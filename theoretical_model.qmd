@@ -2222,83 +2222,18 @@ mu : 1/10 et 1/18 | done is 1 / 14
 
 c: 0.02 et 0.5 | done is 0.3
 
-### Mass treatment all
-
-1'25" on the M2:
-
-```{r eval = FALSE, purl = FALSE}
-mtreat1n14 <- mass_treatment(p = 1, n = 14)
-```
-
-```{r include = FALSE}
-if (file_exists("mtreat1n14.rds")) {
-  mtreat1n14 <- readRDScache("mtreat1n14.rds")
-} else {
-  system.time(mtreat1n14 <- mass_treatment(p = 1, n = 14))
-  saveRDScache(mtreat1n14, "mtreat1n14.rds")
-}
-```
-
-Takes 13" on the M2:
-
-```{r eval = FALSE, purl = FALSE}
-mtreat1a05 <- mass_treatment(p = 1, a = 1 / 2)
-```
-
-```{r include = FALSE}
-if (file_exists("mtreat1a05.rds")) {
-  mtreat1a05 <- readRDScache("mtreat1a05.rds")
-} else {
-  system.time(mtreat1a05 <- mass_treatment(p = 1, a = 1 / 2))
-  saveRDScache(mtreat1a05, "mtreat1a05.rds")
-}
-```
-
-Takes 25" on the M2:
-
-```{r eval = FALSE, purl = FALSE}
-mtreat1mu10 <- mass_treatment(p = 1, mu = 1 / 10)
-mtreat1mu18 <- mass_treatment(p = 1, mu = 1 / 18)
-```
-
-```{r include = FALSE}
-if (file_exists("mtreat1mu10.rds")) {
-  mtreat1mu10 <- readRDScache("mtreat1mu10.rds")
-} else {
-  system.time(mtreat1mu10 <- mass_treatment(p = 1, mu = 1 / 10))
-  saveRDScache(mtreat1mu10, "mtreat1mu10.rds")
-}
-
-if (file_exists("mtreat1mu18.rds")) {
-  mtreat1mu18 <- readRDScache("mtreat1mu18.rds")
-} else {
-  system.time(mtreat1mu18 <- mass_treatment(p = 1, mu = 1 / 18))
-  saveRDScache(mtreat1mu18, "mtreat1mu18.rds")
-}
-```
+### Mass treatment
 
 Preparing the data for the plots:
 
 ```{r}
-mtreat1n_effect <- bind_rows(mtreat1 |>
-                               filter_out(p < 1) |> 
-                               mutate(n = 10),
-                             mtreat1n14 |> 
-                               mutate(n = 14))
-
-mtreat1a_effect <- bind_rows(mtreat1 |>
-                               filter_out(p < 1) |> 
-                               mutate(a = 0.3),
-                             mtreat1a05 |> 
-                               mutate(a = 0.5))
-
-mtreat1mu_effect <- bind_rows(mtreat1 |>
-                                filter_out(p < 1) |> 
-                                mutate(mu = 14),
-                              mtreat1mu10 |> 
-                                mutate(mu = 10),
-                              mtreat1mu18 |> 
-                                mutate(mu = 18))
+data_preparation <- function(original, n14, a05, mu10, mu18) {
+  original <- filter_out(original, p < 1)
+  list(n_effect  = bind_rows(mutate(original, n = 10),  mutate(n14, n = 14)),
+       a_effect  = bind_rows(mutate(original, a = 0.3), mutate(a05, a = 0.5)),
+       mu_effect = bind_rows(mutate(original, mu = 14), mutate(mu10, mu = 10),
+                                                        mutate(mu18, mu = 18)))
+}
 ```
 
 ```{r}
@@ -2335,46 +2270,62 @@ plot_mass_treatment_sensitivity <- function(n_effect, a_effect, mu_effect,
 }
 ```
 
-### Mass treatment EIP only
-
-3" on the M2:
+Takes 2'16" on the M2:
 
 ```{r eval = FALSE, purl = FALSE}
+mtreat1n14 <- mass_treatment(p = 1, n = 14)
+mtreat1a05 <- mass_treatment(p = 1, a = 1 / 2)
+mtreat1mu10 <- mass_treatment(p = 1, mu = 1 / 10)
+mtreat1mu18 <- mass_treatment(p = 1, mu = 1 / 18)
 mtreat1_EIP_only_n14 <- mass_treatment_EIP_only(p = 1, n = 14)
+mtreat1_EIP_only_a05 <- mass_treatment_EIP_only(p = 1, a = 1 / 2)
+mtreat1_EIP_only_mu10 <- mass_treatment_EIP_only(p = 1, mu = 1 / 10)
+mtreat1_EIP_only_mu18 <- mass_treatment_EIP_only(p = 1, mu = 1 / 18)
 ```
 
 ```{r include = FALSE}
+if (file_exists("mtreat1n14.rds")) {
+  mtreat1n14 <- readRDScache("mtreat1n14.rds")
+} else {
+  system.time(mtreat1n14 <- mass_treatment(p = 1, n = 14))
+  saveRDScache(mtreat1n14, "mtreat1n14.rds")
+}
+
+if (file_exists("mtreat1a05.rds")) {
+  mtreat1a05 <- readRDScache("mtreat1a05.rds")
+} else {
+  system.time(mtreat1a05 <- mass_treatment(p = 1, a = 1 / 2))
+  saveRDScache(mtreat1a05, "mtreat1a05.rds")
+}
+
+if (file_exists("mtreat1mu10.rds")) {
+  mtreat1mu10 <- readRDScache("mtreat1mu10.rds")
+} else {
+  system.time(mtreat1mu10 <- mass_treatment(p = 1, mu = 1 / 10))
+  saveRDScache(mtreat1mu10, "mtreat1mu10.rds")
+}
+
+if (file_exists("mtreat1mu18.rds")) {
+  mtreat1mu18 <- readRDScache("mtreat1mu18.rds")
+} else {
+  system.time(mtreat1mu18 <- mass_treatment(p = 1, mu = 1 / 18))
+  saveRDScache(mtreat1mu18, "mtreat1mu18.rds")
+}
+
 if (file_exists("mtreat1_EIP_only_n14.rds")) {
   mtreat1_EIP_only_n14 <- readRDScache("mtreat1_EIP_only_n14.rds")
 } else {
   system.time(mtreat1_EIP_only_n14 <- mass_treatment_EIP_only(p = 1, n = 14))
   saveRDScache(mtreat1_EIP_only_n14, "mtreat1_EIP_only_n14.rds")
 }
-```
 
-Takes 4" on the M2:
-
-```{r eval = FALSE, purl = FALSE}
-mtreat1_EIP_only_a05 <- mass_treatment_EIP_only(p = 1, a = 1 / 2)
-```
-
-```{r include = FALSE}
 if (file_exists("mtreat1_EIP_only_a05.rds")) {
   mtreat1_EIP_only_a05 <- readRDScache("mtreat1_EIP_only_a05.rds")
 } else {
   system.time(mtreat1_EIP_only_a05 <- mass_treatment_EIP_only(p = 1, a = 1 / 2))
   saveRDScache(mtreat1_EIP_only_a05, "mtreat1_EIP_only_a05.rds")
 }
-```
 
-Takes 6" on the M2:
-
-```{r eval = FALSE, purl = FALSE}
-mtreat1_EIP_only_mu10 <- mass_treatment_EIP_only(p = 1, mu = 1 / 10)
-mtreat1_EIP_only_mu18 <- mass_treatment_EIP_only(p = 1, mu = 1 / 18)
-```
-
-```{r include = FALSE}
 if (file_exists("mtreat1_EIP_only_mu10.rds")) {
   mtreat1_EIP_only_mu10 <- readRDScache("mtreat1_EIP_only_mu10.rds")
 } else {
@@ -2390,34 +2341,10 @@ if (file_exists("mtreat1_EIP_only_mu18.rds")) {
 }
 ```
 
-Preparing the data for the plots:
-
-```{r}
-mtreat1n_effect_EIP_only <- bind_rows(mtreat1_EIP_only |>
-                                        filter_out(p < 1) |> 
-                                        mutate(n = 10),
-                                      mtreat1_EIP_only_n14 |> 
-                                        mutate(n = 14))
-
-mtreat1a_effect_EIP_only <- bind_rows(mtreat1_EIP_only |>
-                                        filter_out(p < 1) |> 
-                                        mutate(a = 0.3),
-                                      mtreat1_EIP_only_a05 |> 
-                                        mutate(a = 0.5))
-
-mtreat1mu_effect_EIP_only <- bind_rows(mtreat1_EIP_only |>
-                                         filter_out(p < 1) |> 
-                                         mutate(mu = 14),
-                                       mtreat1_EIP_only_mu10 |> 
-                                         mutate(mu = 10),
-                                       mtreat1_EIP_only_mu18 |> 
-                                         mutate(mu = 18))
-```
-
 ```{r}
 #| label: fig-mass_treatment_sensitivity
 #| layout-ncol: 3
-#| fig-cap: "blablabla."
+#| fig-cap: "Sensitivity analysis for the mass treatment."
 #| fig-subcap:
 #|   - ''
 #|   - ''
@@ -2426,8 +2353,8 @@ mtreat1mu_effect_EIP_only <- bind_rows(mtreat1_EIP_only |>
 #|   - ''
 #|   - ''
 
-plot_mass_treatment_sensitivity(mtreat1n_effect, mtreat1a_effect, mtreat1mu_effect)
-plot_mass_treatment_sensitivity(mtreat1n_effect_EIP_only,
-                                mtreat1a_effect_EIP_only,
-                                mtreat1mu_effect_EIP_only)
+list(data_preparation(mtreat1, mtreat1n14, mtreat1a05, mtreat1mu10, mtreat1mu18),
+     data_preparation(mtreat1_EIP_only, mtreat1_EIP_only_n14, mtreat1_EIP_only_a05,
+                      mtreat1_EIP_only_mu10, mtreat1_EIP_only_mu18)) |> 
+  walk(~ with(.x, plot_mass_treatment_sensitivity(n_effect, a_effect, mu_effect)))
 ```
