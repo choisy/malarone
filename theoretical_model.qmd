@@ -104,6 +104,7 @@ Colors:
 YlOrRd10 <- 11 |>
   hcl.colors("YlOrRd", rev = TRUE) |> 
   tail(-1)
+
 cols_shaw <- 1:4
 ```
 
@@ -398,7 +399,7 @@ q(\tau,m,h) = 1 - \frac{\displaystyle\int_0^m\gamma(t,\tau)h(t)\,dt}
 $$ {#eq-q}
 
 
-#### Multiple blood meals, \(p\)% humans treated
+#### Multiple blood meals, $p$% humans treated
 
 Call $\xi(q)$ the function that converts a reduction factor $q$ of the oocyst size
 at 7 dpi into a reduction factor of the parasite maturation rate. In a similar way as
@@ -618,12 +619,19 @@ tibble(symbol = c("$R_0$",
                  "[1,100]",
                  "[0,1]",
                  "[0,1]",
-                 "$[7,16]$",
+                 "$[10,14]$",
                  "[6,30]",
                  "$[0.2,0.5]$",
                  "$[1/3,1/50]$"),
-       default = c(15, 15, 0.8, 0.3, 10, "20/3", "1/3", "1/14"),
-       references = c("", "", "", "", "", "", "", "")) |>
+       default = c("--", 15, 0.8, 0.3, 10, "20/3", "1/3", "1/14"),
+       references = c("[@smithRevisitingBasicReproductive2007]",
+                      "",
+                      "",
+                      "",
+                      "[@lefevre_transmission_2018]",
+                      "",
+                      "",
+                      "")) |>
   gt() |>
   fmt_markdown() |>
   cols_label(symbol     = "Symbol",
@@ -1512,7 +1520,7 @@ add_legend <- function(where, title = title) {
 A function that plots the output of `mass_treatment()`:
 
 ```{r}
-plot_mass_treatment <- function(data) {
+plot_mass_treatment_frame <- function(data) {
   with(data, plot(m, reduction, type = "n", xaxt = "n", xaxs = "i", yaxs = "i",
                   xlab = "intake frequency (/week)",
                   ylab = expression(R[0] ~ "reduction factor"),
@@ -1525,13 +1533,18 @@ plot_mass_treatment <- function(data) {
   axis(1, ats, labels)
   abline(v = ats, col = "grey")
   abline(h = 0:10 / 10, col = "grey")
-  
+  box(bty = "o")
+}
+```
+
+```{r}
+plot_mass_treatment <- function(data) {
+  plot_mass_treatment_frame(data)
   data |> 
     group_split(p) |> 
     walk2(YlOrRd10, ~ with(.x, lines(m, reduction, col = .y, lwd = lwd_val)))
   
   add_legend("bottomleft", title = "proportion of population treated")
-  box(bty = "o")
 }
 ```
 
@@ -2190,3 +2203,58 @@ if (file_exists("treati1_EIP_only.rds")) {
 ```{r}
 plot_treatment_infected(treati1_EIP_only, xlim = c(0, 100), ylim = c(.9, 1))
 ```
+
+## Sensitivity
+
+n: 10 (done) et 14
+mu : 1/10 et 1/18 | done is 1 / 14
+c: 0.02 et 0.5 | done is 0.3
+a: 0.3 (done i.e. 1/3) et 0.5
+
+### Mass treatment all
+
+2' on the M2:
+
+```{r eval = FALSE, purl = FALSE}
+mtreat1n14 <- mass_treatment(n = 14)
+```
+
+```{r include = FALSE}
+if (file_exists("mtreat1n14.rds")) {
+  mtreat1n14 <- readRDScache("mtreat1n14.rds")
+} else {
+  system.time(mtreat1n14 <- mass_treatment(n = 14))
+  saveRDScache(mtreat1n14, "mtreat1n14.rds")
+}
+```
+
+```{r}
+plot_mass_treatment(mtreat1)
+```
+
+```{r}
+plot_mass_treatment(mtreat1n14)
+```
+
+```{r}
+mtreat1b <- mtreat1 |>
+  filter_out(p < 1) |> 
+  mutate(n = 10)
+
+mtreat1n14b <- mtreat1n14 |>
+  filter_out(p < 1) |> 
+  mutate(n = 14)
+
+mtreat1n_effect <- bind_rows(mtreat1b, mtreat1n14b)
+
+cols <- c(2,4)
+
+plot_mass_treatment_frame(mtreat1n_effect)
+mtreat1n_effect |> 
+  group_split(n) |> 
+  walk2(cols, ~ with(.x, lines(m, reduction, col = .y, lwd = lwd_val)))
+
+legend("topright", legend = paste("n =", c(10, 14)), lty = 1, lwd = lwd_val, col = cols)
+```
+
+
