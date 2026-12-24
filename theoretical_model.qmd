@@ -2210,9 +2210,9 @@ n: 10 (done) et 14
 
 mu : 1/10 et 1/18 | done is 1 / 14
 
-c: 0.02 et 0.5 | done is 0.3
-
 a: 0.3 (done i.e. 1/3) et 0.5
+
+c: 0.02 et 0.5 | done is 0.3
 
 ### Mass treatment all
 
@@ -2288,7 +2288,42 @@ mtreat1mu_effect |>
   group_split(mu) |> 
   walk2(cols, ~ with(.x, lines(m, reduction, col = .y, lwd = lwd_val)))
 
-legend("topright", legend = as.expression(map(c(10, 14, 18), ~
-         bquote(mu == 1/.(.x) ~ plain(day)^{-1}))), lty = 1, lwd = lwd_val, col = cols)
+legend("topright", lty = 1, lwd = lwd_val, col = cols,
+       legend = as.expression(map(c(10, 14, 18),
+                                  ~ bquote(mu == 1/.(.x) ~ plain(day)^{-1}))))
+```
+
+Takes 13" on the M2:
+
+```{r eval = FALSE, purl = FALSE}
+mtreat1a05 <- mass_treatment(p = 1, a = 1 / 2)
+```
+
+```{r include = FALSE}
+if (file_exists("mtreat1a05.rds")) {
+  mtreat1a05 <- readRDScache("mtreat1a05.rds")
+} else {
+  system.time(mtreat1a05 <- mass_treatment(p = 1, a = 1 / 2))
+  saveRDScache(mtreat1a05, "mtreat1a05.rds")
+}
+```
+
+```{r}
+cols <- c(2, 4)
+
+mtreat1a_effect <- bind_rows(mtreat1 |>
+                               filter_out(p < 1) |> 
+                               mutate(a = 0.3),
+                             mtreat1a05 |> 
+                               mutate(a = 0.5))
+
+plot_mass_treatment_frame(mtreat1a_effect)
+mtreat1a_effect |> 
+  group_split(a) |> 
+  walk2(cols, ~ with(.x, lines(m, reduction, col = .y, lwd = lwd_val)))
+
+legend("topright", lty = 1, lwd = lwd_val, col = cols,
+       legend = as.expression(map(3:2,
+                                  ~ bquote(a == 1/.(.x) ~ plain(day)^{-1}))))
 ```
 
