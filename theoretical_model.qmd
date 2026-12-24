@@ -2200,12 +2200,6 @@ make_it_EIP_only <- function(f, new_gamma = gamma3) {
 mass_treatment_EIP_only <- make_it_EIP_only(mass_treatment)
 ```
 
-```{r}
-#mass_treatment_EIP_only <- function(...) {
-#  mass_treatment(..., alpha = no_effect, beta = no_effect, gamma = gamma3)
-#}
-```
-
 Takes 23" on the M2:
 
 ```{r eval = FALSE, purl = FALSE}
@@ -2229,16 +2223,9 @@ plot_mass_treatment(mtreat1_EIP_only)
 treatment_infected_EIP_only <- make_it_EIP_only(treatment_infected)
 ```
 
-```{r}
-#treatment_infected_EIP_only <- function(...) {
-#  treatment_infected(..., alpha = no_effect, beta = no_effect, gamma = gamma3)
-#}
-```
-
 Takes 7'30" on the M2:
 
 ```{r eval = FALSE, purl = FALSE}
-#treati1_EIP_only <- treatment_infected(alpha = no_effect, beta = no_effect, gamma = gamma3)
 treati1_EIP_only <- treatment_infected_EIP_only()
 ```
 
@@ -2246,7 +2233,6 @@ treati1_EIP_only <- treatment_infected_EIP_only()
 if (file_exists("treati1_EIP_only.rds")) {
   treati1_EIP_only <- readRDScache("treati1_EIP_only.rds")
 } else {
-#  system.time(treati1_EIP_only <- treatment_infected(alpha = no_effect, beta = no_effect, gamma = gamma3))
   system.time(treati1_EIP_only <- treatment_infected_EIP_only())
   saveRDScache(treati1_EIP_only, "treati1_EIP_only.rds")
 }
