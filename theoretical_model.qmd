@@ -2231,21 +2231,19 @@ if (file_exists("mtreat1n14.rds")) {
 }
 ```
 
-```{r}
-cols <- c(2, 4)
+Takes 13" on the M2:
 
-mtreat1n_effect <- bind_rows(mtreat1 |>
-                               filter_out(p < 1) |> 
-                               mutate(n = 10),
-                             mtreat1n14 |> 
-                               mutate(n = 14))
+```{r eval = FALSE, purl = FALSE}
+mtreat1a05 <- mass_treatment(p = 1, a = 1 / 2)
+```
 
-plot_mass_treatment_frame(mtreat1n_effect)
-mtreat1n_effect |> 
-  group_split(n) |> 
-  walk2(cols, ~ with(.x, lines(m, reduction, col = .y, lwd = lwd_val)))
-
-legend("topright", legend = paste("n =", c(10, 14), "days"), lty = 1, lwd = lwd_val, col = cols)
+```{r include = FALSE}
+if (file_exists("mtreat1a05.rds")) {
+  mtreat1a05 <- readRDScache("mtreat1a05.rds")
+} else {
+  system.time(mtreat1a05 <- mass_treatment(p = 1, a = 1 / 2))
+  saveRDScache(mtreat1a05, "mtreat1a05.rds")
+}
 ```
 
 Takes 25" on the M2:
@@ -2271,8 +2269,20 @@ if (file_exists("mtreat1mu18.rds")) {
 }
 ```
 
+Preparing the data for the plots:
+
 ```{r}
-cols <- c(3, 2, 4)
+mtreat1n_effect <- bind_rows(mtreat1 |>
+                               filter_out(p < 1) |> 
+                               mutate(n = 10),
+                             mtreat1n14 |> 
+                               mutate(n = 14))
+
+mtreat1a_effect <- bind_rows(mtreat1 |>
+                               filter_out(p < 1) |> 
+                               mutate(a = 0.3),
+                             mtreat1a05 |> 
+                               mutate(a = 0.5))
 
 mtreat1mu_effect <- bind_rows(mtreat1 |>
                                 filter_out(p < 1) |> 
@@ -2281,41 +2291,23 @@ mtreat1mu_effect <- bind_rows(mtreat1 |>
                                 mutate(mu = 10),
                               mtreat1mu18 |> 
                                 mutate(mu = 18))
-
-plot_mass_treatment_frame(mtreat1mu_effect)
-mtreat1mu_effect |> 
-  arrange(mu) |> 
-  group_split(mu) |> 
-  walk2(cols, ~ with(.x, lines(m, reduction, col = .y, lwd = lwd_val)))
-
-legend("topright", lty = 1, lwd = lwd_val, col = cols,
-       legend = as.expression(map(c(10, 14, 18),
-                                  ~ bquote(mu == 1/.(.x) ~ plain(day)^{-1}))))
-```
-
-Takes 13" on the M2:
-
-```{r eval = FALSE, purl = FALSE}
-mtreat1a05 <- mass_treatment(p = 1, a = 1 / 2)
-```
-
-```{r include = FALSE}
-if (file_exists("mtreat1a05.rds")) {
-  mtreat1a05 <- readRDScache("mtreat1a05.rds")
-} else {
-  system.time(mtreat1a05 <- mass_treatment(p = 1, a = 1 / 2))
-  saveRDScache(mtreat1a05, "mtreat1a05.rds")
-}
 ```
 
 ```{r}
-cols <- c(2, 4)
+#| label: fig-mass_treatment_all_sensitivity
+#| layout-ncol: 3
+#| fig-cap: "blablabla."
+#| fig-subcap:
+#|   - ''
+#|   - ''
 
-mtreat1a_effect <- bind_rows(mtreat1 |>
-                               filter_out(p < 1) |> 
-                               mutate(a = 0.3),
-                             mtreat1a05 |> 
-                               mutate(a = 0.5))
+cols <- c(2, 4)
+plot_mass_treatment_frame(mtreat1n_effect)
+mtreat1n_effect |> 
+  group_split(n) |> 
+  walk2(cols, ~ with(.x, lines(m, reduction, col = .y, lwd = lwd_val)))
+legend("topright", legend = paste("n =", c(10, 14), "days"), lty = 1, lwd = lwd_val, col = cols)
+
 
 plot_mass_treatment_frame(mtreat1a_effect)
 mtreat1a_effect |> 
@@ -2325,5 +2317,16 @@ mtreat1a_effect |>
 legend("topright", lty = 1, lwd = lwd_val, col = cols,
        legend = as.expression(map(3:2,
                                   ~ bquote(a == 1/.(.x) ~ plain(day)^{-1}))))
+
+
+cols <- c(3, 2, 4)
+plot_mass_treatment_frame(mtreat1mu_effect)
+mtreat1mu_effect |> 
+  arrange(mu) |> 
+  group_split(mu) |> 
+  walk2(cols, ~ with(.x, lines(m, reduction, col = .y, lwd = lwd_val)))
+legend("topright", lty = 1, lwd = lwd_val, col = cols,
+       legend = as.expression(map(c(10, 14, 18),
+                                  ~ bquote(mu == 1/.(.x) ~ plain(day)^{-1}))))
 ```
 
