@@ -2100,6 +2100,8 @@ oocyst_count2 <- oocyst_count |>
 
 Fitting a model with patient and timepoint as fixed effects:
 
+Takes 3h36'40" on the M2:
+
 ```{r}
 fit_patient_x_timepoint_fixed <- readRDScache("fit_patient_x_timepoint_fixed.rds")
 ```
@@ -2208,9 +2210,9 @@ plot_treatment_infected(treati1_EIP_only, xlim = c(0, 100), ylim = c(.9, 1))
 
 n: 10 (done) et 14
 
-mu : 1/10 et 1/18 | done is 1 / 14
-
 a: 0.3 (done i.e. 1/3) et 0.5
+
+mu : 1/10 et 1/18 | done is 1 / 14
 
 c: 0.02 et 0.5 | done is 0.3
 
@@ -2294,39 +2296,138 @@ mtreat1mu_effect <- bind_rows(mtreat1 |>
 ```
 
 ```{r}
-#| label: fig-mass_treatment_all_sensitivity
+plot_mass_treatment_sensitivity <- function(n_effect, a_effect, mu_effect,
+                                            location = "bottomleft") {
+  cols <- c(2, 4)
+  plot_mass_treatment_frame(n_effect)
+  n_effect |> 
+    group_split(n) |> 
+    walk2(cols, ~ with(.x, lines(m, reduction, col = .y, lwd = lwd_val)))
+  legend(location, legend = paste("n =", c(10, 14), "days"),
+         lty = 1, lwd = lwd_val, col = cols)
+  
+  
+  plot_mass_treatment_frame(a_effect)
+  a_effect |> 
+    group_split(a) |> 
+    walk2(cols, ~ with(.x, lines(m, reduction, col = .y, lwd = lwd_val)))
+  
+  legend(location, lty = 1, lwd = lwd_val, col = cols,
+         legend = as.expression(map(3:2,
+                                    ~ bquote(a == 1/.(.x) ~ plain(day)^{-1}))))
+  
+  
+  cols <- c(3, 2, 4)
+  plot_mass_treatment_frame(mu_effect)
+  mu_effect |> 
+    arrange(mu) |> 
+    group_split(mu) |> 
+    walk2(cols, ~ with(.x, lines(m, reduction, col = .y, lwd = lwd_val)))
+  legend(location, lty = 1, lwd = lwd_val, col = cols,
+         legend = as.expression(map(c(10, 14, 18),
+                                    ~ bquote(mu == 1/.(.x) ~ plain(day)^{-1}))))
+}
+```
+
+### Mass treatment EIP only
+
+```{r}
+mass_treatment_EIP_only <- function(...) {
+  mass_treatment(..., alpha = no_effect, beta = no_effect, gamma = gamma3)
+}
+```
+
+3" on the M2:
+
+```{r eval = FALSE, purl = FALSE}
+mtreat1_EIP_only_n14 <- mass_treatment_EIP_only(p = 1, n = 14)
+```
+
+```{r include = FALSE}
+if (file_exists("mtreat1_EIP_only_n14.rds")) {
+  mtreat1_EIP_only_n14 <- readRDScache("mtreat1_EIP_only_n14.rds")
+} else {
+  system.time(mtreat1_EIP_only_n14 <- mass_treatment_EIP_only(p = 1, n = 14))
+  saveRDScache(mtreat1_EIP_only_n14, "mtreat1_EIP_only_n14.rds")
+}
+```
+
+Takes 4" on the M2:
+
+```{r eval = FALSE, purl = FALSE}
+mtreat1_EIP_only_a05 <- mass_treatment_EIP_only(p = 1, a = 1 / 2)
+```
+
+```{r include = FALSE}
+if (file_exists("mtreat1_EIP_only_a05.rds")) {
+  mtreat1_EIP_only_a05 <- readRDScache("mtreat1_EIP_only_a05.rds")
+} else {
+  system.time(mtreat1_EIP_only_a05 <- mass_treatment_EIP_only(p = 1, a = 1 / 2))
+  saveRDScache(mtreat1_EIP_only_a05, "mtreat1_EIP_only_a05.rds")
+}
+```
+
+Takes 6" on the M2:
+
+```{r eval = FALSE, purl = FALSE}
+mtreat1_EIP_only_mu10 <- mass_treatment_EIP_only(p = 1, mu = 1 / 10)
+mtreat1_EIP_only_mu18 <- mass_treatment_EIP_only(p = 1, mu = 1 / 18)
+```
+
+```{r include = FALSE}
+if (file_exists("mtreat1_EIP_only_mu10.rds")) {
+  mtreat1_EIP_only_mu10 <- readRDScache("mtreat1_EIP_only_mu10.rds")
+} else {
+  system.time(mtreat1_EIP_only_mu10 <- mass_treatment_EIP_only(p = 1, mu = 1 / 10))
+  saveRDScache(mtreat1_EIP_only_mu10, "mtreat1_EIP_only_mu10.rds")
+}
+
+if (file_exists("mtreat1_EIP_only_mu18.rds")) {
+  mtreat1_EIP_only_mu18 <- readRDScache("mtreat1_EIP_only_mu18.rds")
+} else {
+  system.time(mtreat1_EIP_only_mu18 <- mass_treatment_EIP_only(p = 1, mu = 1 / 18))
+  saveRDScache(mtreat1_EIP_only_mu18, "mtreat1_EIP_only_mu18.rds")
+}
+```
+
+Preparing the data for the plots:
+
+```{r}
+mtreat1n_effect_EIP_only <- bind_rows(mtreat1_EIP_only |>
+                                        filter_out(p < 1) |> 
+                                        mutate(n = 10),
+                                      mtreat1_EIP_only_n14 |> 
+                                        mutate(n = 14))
+
+mtreat1a_effect_EIP_only <- bind_rows(mtreat1_EIP_only |>
+                                        filter_out(p < 1) |> 
+                                        mutate(a = 0.3),
+                                      mtreat1_EIP_only_a05 |> 
+                                        mutate(a = 0.5))
+
+mtreat1mu_effect_EIP_only <- bind_rows(mtreat1_EIP_only |>
+                                         filter_out(p < 1) |> 
+                                         mutate(mu = 14),
+                                       mtreat1_EIP_only_mu10 |> 
+                                         mutate(mu = 10),
+                                       mtreat1_EIP_only_mu18 |> 
+                                         mutate(mu = 18))
+```
+
+```{r}
+#| label: fig-mass_treatment_sensitivity
 #| layout-ncol: 3
 #| fig-cap: "blablabla."
 #| fig-subcap:
 #|   - ''
 #|   - ''
+#|   - ''
+#|   - ''
+#|   - ''
+#|   - ''
 
-cols <- c(2, 4)
-plot_mass_treatment_frame(mtreat1n_effect)
-mtreat1n_effect |> 
-  group_split(n) |> 
-  walk2(cols, ~ with(.x, lines(m, reduction, col = .y, lwd = lwd_val)))
-legend("topright", legend = paste("n =", c(10, 14), "days"), lty = 1, lwd = lwd_val, col = cols)
-
-
-plot_mass_treatment_frame(mtreat1a_effect)
-mtreat1a_effect |> 
-  group_split(a) |> 
-  walk2(cols, ~ with(.x, lines(m, reduction, col = .y, lwd = lwd_val)))
-
-legend("topright", lty = 1, lwd = lwd_val, col = cols,
-       legend = as.expression(map(3:2,
-                                  ~ bquote(a == 1/.(.x) ~ plain(day)^{-1}))))
-
-
-cols <- c(3, 2, 4)
-plot_mass_treatment_frame(mtreat1mu_effect)
-mtreat1mu_effect |> 
-  arrange(mu) |> 
-  group_split(mu) |> 
-  walk2(cols, ~ with(.x, lines(m, reduction, col = .y, lwd = lwd_val)))
-legend("topright", lty = 1, lwd = lwd_val, col = cols,
-       legend = as.expression(map(c(10, 14, 18),
-                                  ~ bquote(mu == 1/.(.x) ~ plain(day)^{-1}))))
+plot_mass_treatment_sensitivity(mtreat1n_effect, mtreat1a_effect, mtreat1mu_effect)
+plot_mass_treatment_sensitivity(mtreat1n_effect_EIP_only,
+                                mtreat1a_effect_EIP_only,
+                                mtreat1mu_effect_EIP_only)
 ```
-
