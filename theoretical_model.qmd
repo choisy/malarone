@@ -2258,14 +2258,6 @@ plot_treatment_infected(treati1_EIP_only, xlim = c(0, 100), ylim = c(.9, 1))
 
 ## Sensitivity
 
-n: 10 (done) et 14
-
-a: 0.3 (done i.e. 1/3) et 0.5
-
-mu : 1/10 et 1/18 | done is 1 / 14
-
-c: 0.02 et 0.5 | done is 0.3
-
 ### Mass treatment
 
 Preparing the data for the plots:
