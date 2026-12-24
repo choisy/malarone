@@ -2168,17 +2168,23 @@ plot(xs, with(fit_patient_x_timepoint_fixed, detection(xs, d50, b)),
 
 ### New figures
 
+```{r}
+mass_treatment_EIP_only <- function(...) {
+  mass_treatment(..., alpha = no_effect, beta = no_effect, gamma = gamma3)
+}
+```
+
 Takes 23" on the M2:
 
 ```{r eval = FALSE, purl = FALSE}
-mtreat1_EIP_only <- mass_treatment(alpha = no_effect, beta = no_effect, gamma = gamma3)
+mtreat1_EIP_only <- mass_treatment_EIP_only()
 ```
 
 ```{r include = FALSE}
 if (file_exists("mtreat1_EIP_only.rds")) {
   mtreat1_EIP_only <- readRDScache("mtreat1_EIP_only.rds")
 } else {
-  system.time(mtreat1_EIP_only <- mass_treatment(alpha = no_effect, beta = no_effect, gamma = gamma3))
+  system.time(mtreat1_EIP_only <- mass_treatment_EIP_only())
   saveRDScache(mtreat1_EIP_only, "mtreat1_EIP_only.rds")
 }
 ```
@@ -2330,12 +2336,6 @@ plot_mass_treatment_sensitivity <- function(n_effect, a_effect, mu_effect,
 ```
 
 ### Mass treatment EIP only
-
-```{r}
-mass_treatment_EIP_only <- function(...) {
-  mass_treatment(..., alpha = no_effect, beta = no_effect, gamma = gamma3)
-}
-```
 
 3" on the M2:
 
