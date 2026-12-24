@@ -1767,8 +1767,6 @@ Takes 2:38'42" on the M2:
 
 ```{r eval = FALSE, purl = FALSE}
 system.time(treati1 <- treatment_infected())
-#system.time(treati1_noTBA_noTRA <- treatment_infected(alpha = no_effect, beta = no_effect))
-#saveRDScache(treati1_noTBA_noTRA, "treati1_noTBA_noTRA.rds")
 ```
 
 ```{r include = FALSE}
@@ -1781,7 +1779,27 @@ if (file_exists("treati1.rds")) {
 ```
 
 ```{r}
-plot_treatment_infected <- function(data, ...) {
+#plot_treatment_infected0 <- function(data, ...) {
+#  with(data, plot(R0, reduction, type = "n", xaxs = "i", yaxs = "i",
+#                      xlab = expression(R[0] ~ initial ~ value),
+#                      ylab = expression(R[0] ~ reduction ~ factor), ...))
+#   
+#  abline(v = 0:15 * 10, col = "grey")
+#  abline(h = 90:100 / 100, col = "grey")
+#  
+#  data |> 
+#    nest(data = c(R0, reduction)) |> 
+#    mutate(col = YlOrRd10) |> 
+#    with(walk2(data, col, ~ with(.x, lines(R0, reduction, col = .y, lwd = lwd_val))))
+#  
+#  add_legend("bottomright", title = "proportion of cases treated")
+#  
+#  box(bty = "o")
+#}
+```
+
+```{r}
+plot_treatment_infected_frame <- function(data, ...) {
   with(data, plot(R0, reduction, type = "n", xaxs = "i", yaxs = "i",
                       xlab = expression(R[0] ~ initial ~ value),
                       ylab = expression(R[0] ~ reduction ~ factor), ...))
@@ -1789,14 +1807,18 @@ plot_treatment_infected <- function(data, ...) {
   abline(v = 0:15 * 10, col = "grey")
   abline(h = 90:100 / 100, col = "grey")
   
+  box(bty = "o")
+}
+```
+
+```{r}
+plot_treatment_infected <- function(data, ...) {
+  plot_treatment_infected_frame(data, ...)
   data |> 
     nest(data = c(R0, reduction)) |> 
     mutate(col = YlOrRd10) |> 
     with(walk2(data, col, ~ with(.x, lines(R0, reduction, col = .y, lwd = lwd_val))))
-  
   add_legend("bottomright", title = "proportion of cases treated")
-  
-  box(bty = "o")
 }
 ```
 
@@ -2169,9 +2191,19 @@ plot(xs, with(fit_patient_x_timepoint_fixed, detection(xs, d50, b)),
 ### New figures
 
 ```{r}
-mass_treatment_EIP_only <- function(...) {
-  mass_treatment(..., alpha = no_effect, beta = no_effect, gamma = gamma3)
+make_it_EIP_only <- function(f, new_gamma = gamma3) {
+  function(...) f(..., alpha = no_effect, beta = no_effect, gamma = new_gamma)
 }
+```
+
+```{r}
+mass_treatment_EIP_only <- make_it_EIP_only(mass_treatment)
+```
+
+```{r}
+#mass_treatment_EIP_only <- function(...) {
+#  mass_treatment(..., alpha = no_effect, beta = no_effect, gamma = gamma3)
+#}
 ```
 
 Takes 23" on the M2:
@@ -2193,17 +2225,29 @@ if (file_exists("mtreat1_EIP_only.rds")) {
 plot_mass_treatment(mtreat1_EIP_only)
 ```
 
+```{r}
+treatment_infected_EIP_only <- make_it_EIP_only(treatment_infected)
+```
+
+```{r}
+#treatment_infected_EIP_only <- function(...) {
+#  treatment_infected(..., alpha = no_effect, beta = no_effect, gamma = gamma3)
+#}
+```
+
 Takes 7'30" on the M2:
 
 ```{r eval = FALSE, purl = FALSE}
-treati1_EIP_only <- treatment_infected(alpha = no_effect, beta = no_effect, gamma = gamma3)
+#treati1_EIP_only <- treatment_infected(alpha = no_effect, beta = no_effect, gamma = gamma3)
+treati1_EIP_only <- treatment_infected_EIP_only()
 ```
 
 ```{r include = FALSE}
 if (file_exists("treati1_EIP_only.rds")) {
   treati1_EIP_only <- readRDScache("treati1_EIP_only.rds")
 } else {
-  system.time(treati1_EIP_only <- treatment_infected(alpha = no_effect, beta = no_effect, gamma = gamma3))
+#  system.time(treati1_EIP_only <- treatment_infected(alpha = no_effect, beta = no_effect, gamma = gamma3))
+  system.time(treati1_EIP_only <- treatment_infected_EIP_only())
   saveRDScache(treati1_EIP_only, "treati1_EIP_only.rds")
 }
 ```
@@ -2237,33 +2281,36 @@ data_preparation <- function(original, n14, a05, mu10, mu18) {
 ```
 
 ```{r}
-plot_mass_treatment_sensitivity <- function(n_effect, a_effect, mu_effect,
+plot_treatment_sensitivity <- function(plot_treatment_frame, y = m,
+                                            n_effect, a_effect, mu_effect,
                                             location = "bottomleft") {
   cols <- c(2, 4)
-  plot_mass_treatment_frame(n_effect)
+  add_lines <- function(x) {
+    walk2(x, cols, ~ lines(pull(.x, {{ y }}), .x$reduction, col = .y, lwd = lwd_val))
+  }
+
+  plot_treatment_frame(n_effect)
   n_effect |> 
     group_split(n) |> 
-    walk2(cols, ~ with(.x, lines(m, reduction, col = .y, lwd = lwd_val)))
+    add_lines()
   legend(location, legend = paste("n =", c(10, 14), "days"),
          lty = 1, lwd = lwd_val, col = cols)
   
   
-  plot_mass_treatment_frame(a_effect)
+  plot_treatment_frame(a_effect)
   a_effect |> 
     group_split(a) |> 
-    walk2(cols, ~ with(.x, lines(m, reduction, col = .y, lwd = lwd_val)))
-  
+    add_lines()
   legend(location, lty = 1, lwd = lwd_val, col = cols,
          legend = as.expression(map(3:2,
                                     ~ bquote(a == 1/.(.x) ~ plain(day)^{-1}))))
   
-  
   cols <- c(3, 2, 4)
-  plot_mass_treatment_frame(mu_effect)
+  plot_treatment_frame(mu_effect)
   mu_effect |> 
     arrange(mu) |> 
     group_split(mu) |> 
-    walk2(cols, ~ with(.x, lines(m, reduction, col = .y, lwd = lwd_val)))
+    add_lines()
   legend(location, lty = 1, lwd = lwd_val, col = cols,
          legend = as.expression(map(c(10, 14, 18),
                                     ~ bquote(mu == 1/.(.x) ~ plain(day)^{-1}))))
@@ -2356,5 +2403,161 @@ if (file_exists("mtreat1_EIP_only_mu18.rds")) {
 list(data_preparation(mtreat1, mtreat1n14, mtreat1a05, mtreat1mu10, mtreat1mu18),
      data_preparation(mtreat1_EIP_only, mtreat1_EIP_only_n14, mtreat1_EIP_only_a05,
                       mtreat1_EIP_only_mu10, mtreat1_EIP_only_mu18)) |> 
-  walk(~ with(.x, plot_mass_treatment_sensitivity(n_effect, a_effect, mu_effect)))
+  walk(~ with(.x, plot_treatment_sensitivity(plot_mass_treatment_frame, m, n_effect, a_effect, mu_effect)))
 ```
+
+
+### Treatment of infected
+
+```{r}
+data_preparation_infected <- function(original, n14, a05, mu10, mu18, c05) {
+  tmp <- data_preparation(original, n14, a05, mu10, mu18)
+  tmp$c_effect <- bind_rows(original |> filter_out(p < 1) |> mutate(c = .3),
+                            mutate(c05, c = .5))
+  tmp
+}
+```
+
+```{r}
+plot_treatment_infected_sensitivity <- function(n_effect, a_effect, mu_effect, c_effect,
+                                                location = "bottomleft") {
+  cols <- c(2, 4)
+  plot_treatment_infected_frame(c_effect)
+  c_effect |> 
+    group_split(c) |> 
+    walk2(cols, ~ with(.x, lines(R0, reduction, col = .y, lwd = lwd_val)))
+  legend(location, legend = paste("n =", c(10, 14), "days"),
+         lty = 1, lwd = lwd_val, col = cols)
+
+  plot_treatment_sensitivity(plot_treatment_infected_frame,
+                             n_effect, a_effect, mu_effect, location)
+}
+```
+
+Takes 29'17" on the M2:
+
+```{r eval = FALSE, purl = FALSE}
+treati1n14 <- treatment_infected(p = 1, n = 14)
+treati1a05 <- treatment_infected(p = 1, a = 1 / 2)
+treati1mu10 <- treatment_infected(p = 1, mu = 1 / 10)
+treati1mu18 <- treatment_infected(p = 1, mu = 1 / 18)
+treati1c05 <- treatment_infected(p = 1, c = .5)
+treati1_EIP_only_n14 <- treatment_infected_EIP_only(p = 1, n = 14)
+treati1_EIP_only_a05 <- treatment_infected_EIP_only(p = 1, a = 1 / 2)
+treati1_EIP_only_mu10 <- treatment_infected_EIP_only(p = 1, mu = 1 / 10)
+treati1_EIP_only_mu18 <- treatment_infected_EIP_only(p = 1, mu = 1 / 18)
+treati1_EIP_only_c05 <- treatment_infected_EIP_only(p = 1, c = .5)
+```
+
+```{r include = FALSE}
+if (file_exists("treati1n14.rds")) {
+  treati1n14 <- readRDScache("treati1n14.rds")
+} else {
+  system.time(treati1n14 <- treatment_infected(p = 1, n = 14))
+  saveRDScache(treati1n14, "treati1n14.rds")
+}
+
+if (file_exists("treati1a05.rds")) {
+  treati1a05 <- readRDScache("treati1a05.rds")
+} else {
+  system.time(treati1a05 <- treatment_infected(p = 1, a = 1 / 2))
+  saveRDScache(treati1a05, "treati1a05.rds")
+}
+
+if (file_exists("treati1mu10.rds")) {
+  treati1mu10 <- readRDScache("treati1mu10.rds")
+} else {
+  system.time(treati1mu10 <- treatment_infected(p = 1, mu = 1 / 10))
+  saveRDScache(treati1mu10, "treati1mu10.rds")
+}
+
+if (file_exists("treati1mu18.rds")) {
+  treati1mu18 <- readRDScache("treati1mu18.rds")
+} else {
+  system.time(treati1mu18 <- treatment_infected(p = 1, mu = 1 / 18))
+  saveRDScache(treati1mu18, "treati1mu18.rds")
+}
+
+if (file_exists("treati1c05.rds")) {
+  treati1c05 <- readRDScache("treati1c05.rds")
+} else {
+  system.time(treati1c05 <- treatment_infected(p = 1, c = .5))
+  saveRDScache(treati1c05, "treati1c05.rds")
+}
+
+if (file_exists("treati1_EIP_only_n14.rds")) {
+  treati1_EIP_only_n14 <- readRDScache("treati1_EIP_only_n14.rds")
+} else {
+  system.time(treati1_EIP_only_n14 <- treatment_infected_EIP_only(p = 1, n = 14))
+  saveRDScache(treati1_EIP_only_n14, "treati1_EIP_only_n14.rds")
+}
+
+if (file_exists("treati1_EIP_only_a05.rds")) {
+  treati1_EIP_only_a05 <- readRDScache("treati1_EIP_only_a05.rds")
+} else {
+  system.time(treati1_EIP_only_a05 <- treatment_infected_EIP_only(p = 1, a = 1 / 2))
+  saveRDScache(treati1_EIP_only_a05, "treati1_EIP_only_a05.rds")
+}
+
+if (file_exists("treati1_EIP_only_mu10.rds")) {
+  treati1_EIP_only_mu10 <- readRDScache("treati1_EIP_only_mu10.rds")
+} else {
+  system.time(treati1_EIP_only_mu10 <- treatment_infected_EIP_only(p = 1, mu = 1 / 10))
+  saveRDScache(treati1_EIP_only_mu10, "treati1_EIP_only_mu10.rds")
+}
+
+if (file_exists("treati1_EIP_only_mu18.rds")) {
+  treati1_EIP_only_mu18 <- readRDScache("treati1_EIP_only_mu18.rds")
+} else {
+  system.time(treati1_EIP_only_mu18 <- treatment_infected_EIP_only(p = 1, mu = 1 / 18))
+  saveRDScache(treati1_EIP_only_mu18, "treati1_EIP_only_mu18.rds")
+}
+
+if (file_exists("treati1_EIP_only_c05.rds")) {
+  treati1_EIP_only_c05 <- readRDScache("treati1_EIP_only_c05.rds")
+} else {
+  system.time(treati1_EIP_only_c05 <- treatment_infected_EIP_only(p = 1, c = .5))
+  saveRDScache(treati1_EIP_only_c05, "treati1_EIP_only_c05.rds")
+}
+```
+
+```{r}
+plot_treatment_infected_sensitivity <- function(n_effect, a_effect, mu_effect, c_effect,
+                                                location = "bottomleft") {
+  cols <- c(2, 4)
+  
+  plot_frame <- function(...) plot_treatment_infected_frame(..., ylim = c(.9, 1))
+  plot_frame(c_effect)
+  c_effect |> 
+    group_split(c) |> 
+    walk2(cols, ~ with(.x, lines(R0, reduction, col = .y, lwd = lwd_val)))
+  legend(location, legend = paste("c =", c(0.3, 0.5)),
+         lty = 1, lwd = lwd_val, col = cols)
+
+  plot_treatment_sensitivity(plot_frame, R0,
+                             n_effect, a_effect, mu_effect, location)
+}
+```
+
+```{r}
+#| label: fig-treatment_infected_sensitivity
+#| layout-ncol: 4
+#| fig-cap: "Sensitivity analysis for the treatment of infected."
+#| fig-subcap:
+#|   - ''
+#|   - ''
+#|   - ''
+#|   - ''
+#|   - ''
+#|   - ''
+
+list(data_preparation_infected(treati1, treati1n14, treati1a05, treati1mu10,
+                               treati1mu18, treati1c05),
+     data_preparation_infected(treati1_EIP_only, treati1_EIP_only_n14,
+                               treati1_EIP_only_a05, treati1_EIP_only_mu10,
+                               treati1_EIP_only_mu18, treati1_EIP_only_c05)) |> 
+  walk(~ with(.x, plot_treatment_infected_sensitivity(n_effect,
+                                                      a_effect, mu_effect, c_effect,
+                                                      location = "bottomright")))
+```
+
