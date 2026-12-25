@@ -11,7 +11,7 @@ editor: source
 editor_options: 
   chunk_output_type: console
 bibliography: references.bib
-csl: the-american-naturalist.csl
+csl: the-lancet.csl
 ---
 
 ```{r include = FALSE, eval = FALSE}

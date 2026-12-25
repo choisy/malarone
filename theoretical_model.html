@@ -65,7 +65,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
-  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -489,7 +488,7 @@ q(\tau,m,h) = 1 - \frac{\displaystyle\int_0^m\gamma(t,\tau)h(t)\,dt}
 <h3 data-number="4.5" class="anchored" data-anchor-id="conversion-functions"><span class="header-section-number">4.5</span> Conversion functions</h3>
 <section id="infectiousness" class="level4" data-number="4.5.1">
 <h4 data-number="4.5.1" class="anchored" data-anchor-id="infectiousness"><span class="header-section-number">4.5.1</span> Infectiousness</h4>
-<p>Controlled experimental data (e.g. <span class="citation" data-cites="aleshnick2020">Aleshnick <em>et al.</em> (<a href="#ref-aleshnick2020" role="doc-biblioref">2020</a>)</span>) suggest a exponential saturating function of the probability <span class="math inline">\(g\)</span> of transmission as a function of the parasite load <span class="math inline">\(L\)</span>:</p>
+<p>Controlled experimental data (e.g.<span class="citation" data-cites="aleshnick2020"><sup><a href="#ref-aleshnick2020" role="doc-biblioref">1</a></sup></span>) suggest a exponential saturating function of the probability <span class="math inline">\(g\)</span> of transmission as a function of the parasite load <span class="math inline">\(L\)</span>:</p>
 <p><span id="eq-gL"><span class="math display">\[
 g(L) = (1 - e^{-sL})B
 \tag{7}\]</span></span></p>
@@ -497,11 +496,11 @@ g(L) = (1 - e^{-sL})B
 <p><span id="eq-zeta"><span class="math display">\[
 \zeta(\lambda) = \sum_{L = 1}^{+\infty}\frac{g(\lambda L)}{g(L)}\omega(L)
 \tag{8}\]</span></span></p>
-<p>where <span class="math inline">\(\omega(L)\)</span> is the probability distribution of the parasite loads observed in the field (e.g. <span class="citation" data-cites="bompard2020">Bompard <em>et al.</em> (<a href="#ref-bompard2020" role="doc-biblioref">2020</a>)</span>).</p>
+<p>where <span class="math inline">\(\omega(L)\)</span> is the probability distribution of the parasite loads observed in the field (e.g.<span class="citation" data-cites="bompard2020"><sup><a href="#ref-bompard2020" role="doc-biblioref">2</a></sup></span>).</p>
 </section>
 <section id="maturation-rate" class="level4" data-number="4.5.2">
 <h4 data-number="4.5.2" class="anchored" data-anchor-id="maturation-rate"><span class="header-section-number">4.5.2</span> Maturation rate</h4>
-<p>Controlled experimental data (e.g. <span class="citation" data-cites="shaw2020">Shaw <em>et al.</em> (<a href="#ref-shaw2020" role="doc-biblioref">2020</a>)</span>) suggest…</p>
+<p>Controlled experimental data (e.g.<span class="citation" data-cites="shaw2020"><sup><a href="#ref-shaw2020" role="doc-biblioref">3</a></sup></span>) suggest…</p>
 </section>
 </section>
 <section id="mass-treatment" class="level3" data-number="4.6">
@@ -561,7 +560,7 @@ q(\tau, +\infty, \operatorname{Exp}(p_i\bar{I}_c)) = 1 - p_i\bar{I}_c\int_0^{+\i
 <p><span id="eq-incidence"><span class="math display">\[
 \bar{I} = r\frac{R_0-1}{R_0 + ac/\mu}
 \tag{10}\]</span></span></p>
-<p>where <span class="math inline">\(c\)</span> is the efficiency of transmission from human to mosquito and <span class="math inline">\(r\)</span> is the human recovery rate <span class="citation" data-cites="smith2004">(<a href="#ref-smith2004" role="doc-biblioref">Smith &amp; McKenzie 2004</a>)</span>. In areas of high malaria transmission, individuals repeatedly exposed to malaria parasites progressively acquire clinical immunity, reducing the probability <span class="math inline">\(p_c\)</span> that an infection results in clinical disease. We can phenomenologically model this probability <span class="math inline">\(p_c\)</span> as a function of the force of infection <span class="math inline">\(\bar{\lambda}\)</span> as so</p>
+<p>where <span class="math inline">\(c\)</span> is the efficiency of transmission from human to mosquito and <span class="math inline">\(r\)</span> is the human recovery rate<span class="citation" data-cites="smith2004"><sup><a href="#ref-smith2004" role="doc-biblioref">4</a></sup></span>. In areas of high malaria transmission, individuals repeatedly exposed to malaria parasites progressively acquire clinical immunity, reducing the probability <span class="math inline">\(p_c\)</span> that an infection results in clinical disease. We can phenomenologically model this probability <span class="math inline">\(p_c\)</span> as a function of the force of infection <span class="math inline">\(\bar{\lambda}\)</span> as so</p>
 <p><span id="eq-proba_clinical_case"><span class="math display">\[
 p_c = \frac{p_m}{1 + \alpha \bar{\lambda}}
 \tag{11}\]</span></span> where <span class="math inline">\(p_m\)</span> is the maximum value of <span class="math inline">\(p_c\)</span>. Combining <a href="#eq-foi" class="quarto-xref">Equation&nbsp;9</a>, <a href="#eq-incidence" class="quarto-xref">Equation&nbsp;10</a> and <a href="#eq-proba_clinical_case" class="quarto-xref">Equation&nbsp;11</a>, we can express the incidence of clinical cases as so:</p>
@@ -1053,7 +1052,7 @@ Table&nbsp;1: Model parameters, definitions, units, ranges, default values and r
 <td class="gt_row gt_center" headers="units">–</td>
 <td class="gt_row gt_center" headers="range">[1,100]</td>
 <td class="gt_row gt_center" headers="default">–</td>
-<td class="gt_row gt_center" headers="references"><span class="citation" data-cites="smith2007">(<a href="#ref-smith2007" role="doc-biblioref">Smith <em>et al.</em> 2007</a>)</span></td>
+<td class="gt_row gt_center" headers="references"><span class="citation" data-cites="smith2007"><sup><a href="#ref-smith2007" role="doc-biblioref">5</a></sup></span></td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_center" headers="symbol"><span class="math inline">\({R_0}_m\)</span></td>
@@ -1085,7 +1084,7 @@ Table&nbsp;1: Model parameters, definitions, units, ranges, default values and r
 <td class="gt_row gt_center" headers="units"><span class="math inline">\(\mathrm{day}\)</span></td>
 <td class="gt_row gt_center" headers="range"><span class="math inline">\([10,14]\)</span></td>
 <td class="gt_row gt_center" headers="default">10</td>
-<td class="gt_row gt_center" headers="references"><span class="citation" data-cites="lefevre2018">(<a href="#ref-lefevre2018" role="doc-biblioref">Lefevre <em>et al.</em> 2018</a>)</span></td>
+<td class="gt_row gt_center" headers="references"><span class="citation" data-cites="lefevre2018"><sup><a href="#ref-lefevre2018" role="doc-biblioref">6</a></sup></span></td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_center" headers="symbol"><span class="math inline">\(r\)</span></td>
@@ -1321,7 +1320,7 @@ Table&nbsp;1: Model parameters, definitions, units, ranges, default values and r
 <div class="cell-output cell-output-stdout">
 <pre><code>function (t, tau) 
 pmin(1, A * (1 - exp(-k * t)) * exp(-d * t - r * tau))
-&lt;environment: 0xba2f3d150&gt;</code></pre>
+&lt;environment: 0xc31b9d348&gt;</code></pre>
 </div>
 </div>
 <p>Plotting the data with the model and its confidence interval:</p>
@@ -1357,7 +1356,7 @@ Figure&nbsp;1: <strong>Transmission blocking activity</strong> <span class="math
 <div aria-describedby="fig-dpi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-dpi" style="flex-basis: 50.0%;justify-content: center;">
-<div id="fig-dpi-1" class="quarto-float quarto-figure quarto-figure-center anchored" width="384" data-fig-align="center">
+<div id="fig-dpi-1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="384">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-dpi-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-dpi-1.png" id="fig-dpi-1" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-dpi" width="384">
@@ -1369,7 +1368,7 @@ Figure&nbsp;1: <strong>Transmission blocking activity</strong> <span class="math
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-dpi" style="flex-basis: 50.0%;justify-content: center;">
-<div id="fig-dpi-2" class="quarto-float quarto-figure quarto-figure-center anchored" width="384" data-fig-align="center">
+<div id="fig-dpi-2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="384">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-dpi-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-dpi-2.png" id="fig-dpi-2" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-dpi" width="384">
@@ -1383,7 +1382,7 @@ Figure&nbsp;1: <strong>Transmission blocking activity</strong> <span class="math
 </div>
 <div class="quarto-layout-row">
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-dpi" style="flex-basis: 50.0%;justify-content: center;">
-<div id="fig-dpi-3" class="quarto-float quarto-figure quarto-figure-center anchored" width="384" data-fig-align="center">
+<div id="fig-dpi-3" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="384">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-dpi-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-dpi-3.png" id="fig-dpi-3" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-dpi" width="384">
@@ -1395,7 +1394,7 @@ Figure&nbsp;1: <strong>Transmission blocking activity</strong> <span class="math
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-dpi" style="flex-basis: 50.0%;justify-content: center;">
-<div id="fig-dpi-4" class="quarto-float quarto-figure quarto-figure-center anchored" width="384" data-fig-align="center">
+<div id="fig-dpi-4" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="384">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-dpi-4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-dpi-4.png" id="fig-dpi-4" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-dpi" width="384">
@@ -1474,8 +1473,8 @@ Figure&nbsp;4: <strong>Oocyst size reduction <span class="math inline">\(\gamma\
 <h3 data-number="5.5" class="anchored" data-anchor-id="conversion-functions-1"><span class="header-section-number">5.5</span> Conversion functions</h3>
 <section id="infectiousness-1" class="level4" data-number="5.5.1">
 <h4 data-number="5.5.1" class="anchored" data-anchor-id="infectiousness-1"><span class="header-section-number">5.5.1</span> Infectiousness</h4>
-<p>Figure 2B from <span class="citation" data-cites="aleshnick2020">Aleshnick <em>et al.</em> (<a href="#ref-aleshnick2020" role="doc-biblioref">2020</a>)</span> suggests a non-linear relationship between the sporozoite load and the transmission efficiency of <em>P. yoelii</em> from <em>An. stephensi</em> mosquito to mice with 10,000 salivary gland sporozoites being significantly more likely to initiate a malaria infection. Furthermore, Figure 1 from <span class="citation" data-cites="miura2019">Miura <em>et al.</em> (<a href="#ref-miura2019" role="doc-biblioref">2019</a>)</span> documents a strong linear relationship between the numbers of <em>P. falciparum</em> oocysts at 8 dpi and sporozoites at 16 dpi in <em>An. stephensi</em> mosquitoes with about 1,000 sporozoites per oocyst (966, 95% CI: 893–1038)).</p>
-<p>Let’s load the data from Figure 2B of <span class="citation" data-cites="aleshnick2020">Aleshnick <em>et al.</em> (<a href="#ref-aleshnick2020" role="doc-biblioref">2020</a>)</span> on the relationship between sporozoite load and the proportion of successful infections, converting it into a relationship with oocyst load using <span class="citation" data-cites="miura2019">Miura <em>et al.</em> (<a href="#ref-miura2019" role="doc-biblioref">2019</a>)</span>’s 1000 factor.</p>
+<p>Figure 2B from<span class="citation" data-cites="aleshnick2020"><sup><a href="#ref-aleshnick2020" role="doc-biblioref">1</a></sup></span> suggests a non-linear relationship between the sporozoite load and the transmission efficiency of <em>P. yoelii</em> from <em>An. stephensi</em> mosquito to mice with 10,000 salivary gland sporozoites being significantly more likely to initiate a malaria infection. Furthermore, Figure 1 from<span class="citation" data-cites="miura2019"><sup><a href="#ref-miura2019" role="doc-biblioref">7</a></sup></span> documents a strong linear relationship between the numbers of <em>P. falciparum</em> oocysts at 8 dpi and sporozoites at 16 dpi in <em>An. stephensi</em> mosquitoes with about 1,000 sporozoites per oocyst (966, 95% CI: 893–1038)).</p>
+<p>Let’s load the data from Figure 2B of<span class="citation" data-cites="aleshnick2020"><sup><a href="#ref-aleshnick2020" role="doc-biblioref">1</a></sup></span> on the relationship between sporozoite load and the proportion of successful infections, converting it into a relationship with oocyst load using<span class="citation" data-cites="miura2019"><sup><a href="#ref-miura2019" role="doc-biblioref">7</a></sup></span>’s 1000 factor.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>(aleshnick2020 <span class="ot">&lt;-</span> <span class="st">"ppat.1008181.s006.xlsx"</span> <span class="sc">|&gt;</span> </span>
 <span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">read_excel2</span>() <span class="sc">|&gt;</span> </span>
@@ -1503,7 +1502,7 @@ Figure&nbsp;4: <strong>Oocyst size reduction <span class="math inline">\(\gamma\
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> <span class="cf">function</span>(L, B, s) B <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">exp</span>(<span class="sc">-</span>s <span class="sc">*</span> L))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Let’s calibrate it on <span class="citation" data-cites="aleshnick2020">Aleshnick <em>et al.</em> (<a href="#ref-aleshnick2020" role="doc-biblioref">2020</a>)</span>’s data:</p>
+<p>Let’s calibrate it on<span class="citation" data-cites="aleshnick2020"><sup><a href="#ref-aleshnick2020" role="doc-biblioref">1</a></sup></span>’s data:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>th <span class="ot">&lt;-</span> <span class="dv">25</span> <span class="co"># the number of oocysts below which the relationship is linear</span></span>
 <span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -1547,13 +1546,13 @@ Figure&nbsp;4: <strong>Oocyst size reduction <span class="math inline">\(\gamma\
 <img src="theoretical_model_files/figure-html/fig-infectiousness_oocyst_load-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="537">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-infectiousness_oocyst_load-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: Relationship between oocyst load <span class="math inline">\(L\)</span> and probability of transmission <span class="math inline">\(g\)</span> as inferred from data from <span class="citation" data-cites="aleshnick2020">Aleshnick <em>et al.</em> (<a href="#ref-aleshnick2020" role="doc-biblioref">2020</a>)</span> and <span class="citation" data-cites="miura2019">Miura <em>et al.</em> (<a href="#ref-miura2019" role="doc-biblioref">2019</a>)</span> to calibrate <a href="#eq-gL" class="quarto-xref">Equation&nbsp;7</a>.
+Figure&nbsp;5: Relationship between oocyst load <span class="math inline">\(L\)</span> and probability of transmission <span class="math inline">\(g\)</span> as inferred from data from<span class="citation" data-cites="aleshnick2020"><sup><a href="#ref-aleshnick2020" role="doc-biblioref">1</a></sup></span> and<span class="citation" data-cites="miura2019"><sup><a href="#ref-miura2019" role="doc-biblioref">7</a></sup></span> to calibrate <a href="#eq-gL" class="quarto-xref">Equation&nbsp;7</a>.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>We want to use this relationship to convert a reduction factor of the number of oocysts into a reduction factor of the infectiousness. Given that the relationship of <a href="#fig-infectiousness_oocyst_load" class="quarto-xref">Figure&nbsp;5</a> is not linear, we’ll aim at computing an average such conversion that would be expected for distributions of oocyst numbers typically observed in the field. For that let’s use the data of Figure 2 of <span class="citation" data-cites="bompard2020">Bompard <em>et al.</em> (<a href="#ref-bompard2020" role="doc-biblioref">2020</a>)</span>:</p>
+<p>We want to use this relationship to convert a reduction factor of the number of oocysts into a reduction factor of the infectiousness. Given that the relationship of <a href="#fig-infectiousness_oocyst_load" class="quarto-xref">Figure&nbsp;5</a> is not linear, we’ll aim at computing an average such conversion that would be expected for distributions of oocyst numbers typically observed in the field. For that let’s use the data of Figure 2 of<span class="citation" data-cites="bompard2020"><sup><a href="#ref-bompard2020" role="doc-biblioref">2</a></sup></span>:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a>(bompard2020 <span class="ot">&lt;-</span> <span class="st">"doi_10_5061_dryad_9p8cz8wfh__v20210123/act2datasetRpcr.txt"</span> <span class="sc">|&gt;</span></span>
 <span id="cb53-2"><a href="#cb53-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">read_table2</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1592,7 +1591,7 @@ Figure&nbsp;5: Relationship between oocyst load <span class="math inline">\(L\)<
 <div aria-describedby="fig-oocyst_load_distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-oocyst_load_distribution" style="flex-basis: 50.0%;justify-content: center;">
-<div id="fig-oocyst_load_distribution-1" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-oocyst_load_distribution-1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-oocyst_load_distribution-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-oocyst_load_distribution-1.png" id="fig-oocyst_load_distribution-1" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-oocyst_load_distribution" width="537">
@@ -1604,7 +1603,7 @@ Figure&nbsp;5: Relationship between oocyst load <span class="math inline">\(L\)<
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-oocyst_load_distribution" style="flex-basis: 50.0%;justify-content: center;">
-<div id="fig-oocyst_load_distribution-2" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-oocyst_load_distribution-2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-oocyst_load_distribution-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-oocyst_load_distribution-2.png" id="fig-oocyst_load_distribution-2" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-oocyst_load_distribution" width="537">
@@ -1618,7 +1617,7 @@ Figure&nbsp;5: Relationship between oocyst load <span class="math inline">\(L\)<
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-oocyst_load_distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6: Typical distribution (a) and cumulative distribution (b) of oocyst load in the field. Data from <span class="citation" data-cites="bompard2020">Bompard <em>et al.</em> (<a href="#ref-bompard2020" role="doc-biblioref">2020</a>)</span>.
+Figure&nbsp;6: Typical distribution (a) and cumulative distribution (b) of oocyst load in the field. Data from<span class="citation" data-cites="bompard2020"><sup><a href="#ref-bompard2020" role="doc-biblioref">2</a></sup></span>.
 </figcaption>
 </figure>
 </div>
@@ -1687,7 +1686,7 @@ Figure&nbsp;7: Reduction factor <span class="math inline">\(\zeta\)</span> of in
 </section>
 <section id="maturation-rate-1" class="level4" data-number="5.5.2">
 <h4 data-number="5.5.2" class="anchored" data-anchor-id="maturation-rate-1"><span class="header-section-number">5.5.2</span> Maturation rate</h4>
-<p>Figure 1C of <span class="citation" data-cites="shaw2020">Shaw <em>et al.</em> (<a href="#ref-shaw2020" role="doc-biblioref">2020</a>)</span> shows data of <em>P. falciparum</em> oocysts sizesat 7 dpi in <em>An. gambiae</em> for 4 populations of <em>P. falciparum</em> x numbers of blood meals. Loading the corresponding data:</p>
+<p>Figure 1C of<span class="citation" data-cites="shaw2020"><sup><a href="#ref-shaw2020" role="doc-biblioref">3</a></sup></span> shows data of <em>P. falciparum</em> oocysts sizesat 7 dpi in <em>An. gambiae</em> for 4 populations of <em>P. falciparum</em> x numbers of blood meals. Loading the corresponding data:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>(oosize7dpi <span class="ot">&lt;-</span> <span class="st">"journal.ppat.1009131.s013.xlsx"</span> <span class="sc">|&gt;</span></span>
 <span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">read_excel2</span>(<span class="st">"Fig1BC"</span>) <span class="sc">|&gt;</span> </span>
@@ -1738,13 +1737,13 @@ Figure&nbsp;7: Reduction factor <span class="math inline">\(\zeta\)</span> of in
 <img src="theoretical_model_files/figure-html/fig-oocyst_sizes7dpi-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="537">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-oocyst_sizes7dpi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8: Oocyst sizes at 7 dpi in the <em>P. falciparum</em> / <em>An. gambiae</em> system, for 4 different groups. Data from Figure 1C of <span class="citation" data-cites="shaw2020">Shaw <em>et al.</em> (<a href="#ref-shaw2020" role="doc-biblioref">2020</a>)</span>.
+Figure&nbsp;8: Oocyst sizes at 7 dpi in the <em>P. falciparum</em> / <em>An. gambiae</em> system, for 4 different groups. Data from Figure 1C of<span class="citation" data-cites="shaw2020"><sup><a href="#ref-shaw2020" role="doc-biblioref">3</a></sup></span>.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Still for the <em>P. falciparum</em> / <em>An. gambiae</em> system, Figure 3C of <span class="citation" data-cites="shaw2020">Shaw <em>et al.</em> (<a href="#ref-shaw2020" role="doc-biblioref">2020</a>)</span> shows the proportion of mosquitoes that are infectious as a function of time post infection, separately for the same 4 groups considered above. Let’s load the data:</p>
+<p>Still for the <em>P. falciparum</em> / <em>An. gambiae</em> system, Figure 3C of<span class="citation" data-cites="shaw2020"><sup><a href="#ref-shaw2020" role="doc-biblioref">3</a></sup></span> shows the proportion of mosquitoes that are infectious as a function of time post infection, separately for the same 4 groups considered above. Let’s load the data:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href="#cb63-1" aria-hidden="true" tabindex="-1"></a>second_meal <span class="ot">&lt;-</span> <span class="dv">3</span>    <span class="co"># the time at which the second meal is given (needed for the model)</span></span>
 <span id="cb63-2"><a href="#cb63-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -1876,7 +1875,7 @@ Figure&nbsp;8: Oocyst sizes at 7 dpi in the <em>P. falciparum</em> / <em>An. gam
 </div>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-proportion_infectious_mosquitoes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9: Proportion of infectious mosquitoes as a function of time post infection in the <em>P. falciparum</em> / <em>An. gambiae</em> system, for 4 different groups, showing both the model predictions (lines) and the data summaries (proportion with 95% CI at 4 time points). Data from Figure 3C of <span class="citation" data-cites="shaw2020">Shaw <em>et al.</em> (<a href="#ref-shaw2020" role="doc-biblioref">2020</a>)</span>.
+Figure&nbsp;9: Proportion of infectious mosquitoes as a function of time post infection in the <em>P. falciparum</em> / <em>An. gambiae</em> system, for 4 different groups, showing both the model predictions (lines) and the data summaries (proportion with 95% CI at 4 time points). Data from Figure 3C of<span class="citation" data-cites="shaw2020"><sup><a href="#ref-shaw2020" role="doc-biblioref">3</a></sup></span>.
 </figcaption>
 </figure>
 </div>
@@ -1907,7 +1906,7 @@ Figure&nbsp;9: Proportion of infectious mosquitoes as a function of time post in
 <img src="theoretical_model_files/figure-html/fig-proportion_infectious_mosquitoes_all-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="537">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-proportion_infectious_mosquitoes_all-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;10: Proportion of infectious mosquitoes as a function of time post infection in the <em>P. falciparum</em> / <em>An. gambiae</em> system, for 4 different groups, showing the model predictions. Data from Figure 3C of <span class="citation" data-cites="shaw2020">Shaw <em>et al.</em> (<a href="#ref-shaw2020" role="doc-biblioref">2020</a>)</span>.
+Figure&nbsp;10: Proportion of infectious mosquitoes as a function of time post infection in the <em>P. falciparum</em> / <em>An. gambiae</em> system, for 4 different groups, showing the model predictions. Data from Figure 3C of<span class="citation" data-cites="shaw2020"><sup><a href="#ref-shaw2020" role="doc-biblioref">3</a></sup></span>.
 </figcaption>
 </figure>
 </div>
@@ -1949,7 +1948,7 @@ Figure&nbsp;10: Proportion of infectious mosquitoes as a function of time post i
 <img src="theoretical_model_files/figure-html/fig-rate_x_size7dpi-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="537">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rate_x_size7dpi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;11: The oocyst maturation rate as a function of the oocyst size at 7 dpi, as inferred from data from <span class="citation" data-cites="shaw2020">Shaw <em>et al.</em> (<a href="#ref-shaw2020" role="doc-biblioref">2020</a>)</span>. The grey line shaws the linear model in what follows used to do the conversion of an observed reduction in oocyst size at 7 dpi into a reduction in oocyst maturation rate.
+Figure&nbsp;11: The oocyst maturation rate as a function of the oocyst size at 7 dpi, as inferred from data from<span class="citation" data-cites="shaw2020"><sup><a href="#ref-shaw2020" role="doc-biblioref">3</a></sup></span>. The grey line shaws the linear model in what follows used to do the conversion of an observed reduction in oocyst size at 7 dpi into a reduction in oocyst maturation rate.
 </figcaption>
 </figure>
 </div>
@@ -2897,7 +2896,7 @@ Figure&nbsp;17: blablabla.
 <div aria-describedby="fig-mass_treatment_sensitivity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-mass_treatment_sensitivity" style="flex-basis: 33.3%;justify-content: center;">
-<div id="fig-mass_treatment_sensitivity-1" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-mass_treatment_sensitivity-1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-mass_treatment_sensitivity-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-mass_treatment_sensitivity-1.png" id="fig-mass_treatment_sensitivity-1" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-mass_treatment_sensitivity" width="537">
@@ -2909,7 +2908,7 @@ Figure&nbsp;17: blablabla.
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-mass_treatment_sensitivity" style="flex-basis: 33.3%;justify-content: center;">
-<div id="fig-mass_treatment_sensitivity-2" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-mass_treatment_sensitivity-2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-mass_treatment_sensitivity-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-mass_treatment_sensitivity-2.png" id="fig-mass_treatment_sensitivity-2" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-mass_treatment_sensitivity" width="537">
@@ -2921,7 +2920,7 @@ Figure&nbsp;17: blablabla.
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-mass_treatment_sensitivity" style="flex-basis: 33.3%;justify-content: center;">
-<div id="fig-mass_treatment_sensitivity-3" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-mass_treatment_sensitivity-3" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-mass_treatment_sensitivity-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-mass_treatment_sensitivity-3.png" id="fig-mass_treatment_sensitivity-3" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-mass_treatment_sensitivity" width="537">
@@ -2935,7 +2934,7 @@ Figure&nbsp;17: blablabla.
 </div>
 <div class="quarto-layout-row">
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-mass_treatment_sensitivity" style="flex-basis: 33.3%;justify-content: center;">
-<div id="fig-mass_treatment_sensitivity-4" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-mass_treatment_sensitivity-4" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-mass_treatment_sensitivity-4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-mass_treatment_sensitivity-4.png" id="fig-mass_treatment_sensitivity-4" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-mass_treatment_sensitivity" width="537">
@@ -2947,7 +2946,7 @@ Figure&nbsp;17: blablabla.
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-mass_treatment_sensitivity" style="flex-basis: 33.3%;justify-content: center;">
-<div id="fig-mass_treatment_sensitivity-5" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-mass_treatment_sensitivity-5" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-mass_treatment_sensitivity-5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-mass_treatment_sensitivity-5.png" id="fig-mass_treatment_sensitivity-5" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-mass_treatment_sensitivity" width="537">
@@ -2959,7 +2958,7 @@ Figure&nbsp;17: blablabla.
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-mass_treatment_sensitivity" style="flex-basis: 33.3%;justify-content: center;">
-<div id="fig-mass_treatment_sensitivity-6" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-mass_treatment_sensitivity-6" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-mass_treatment_sensitivity-6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-mass_treatment_sensitivity-6.png" id="fig-mass_treatment_sensitivity-6" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-mass_treatment_sensitivity" width="537">
@@ -3046,7 +3045,7 @@ Figure&nbsp;18: Sensitivity analysis for the mass treatment.
 <div aria-describedby="fig-treatment_infected_sensitivity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-treatment_infected_sensitivity" style="flex-basis: 25.0%;justify-content: center;">
-<div id="fig-treatment_infected_sensitivity-1" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-treatment_infected_sensitivity-1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-treatment_infected_sensitivity-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-1.png" id="fig-treatment_infected_sensitivity-1" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-treatment_infected_sensitivity" width="537">
@@ -3058,7 +3057,7 @@ Figure&nbsp;18: Sensitivity analysis for the mass treatment.
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-treatment_infected_sensitivity" style="flex-basis: 25.0%;justify-content: center;">
-<div id="fig-treatment_infected_sensitivity-2" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-treatment_infected_sensitivity-2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-treatment_infected_sensitivity-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-2.png" id="fig-treatment_infected_sensitivity-2" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-treatment_infected_sensitivity" width="537">
@@ -3070,7 +3069,7 @@ Figure&nbsp;18: Sensitivity analysis for the mass treatment.
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-treatment_infected_sensitivity" style="flex-basis: 25.0%;justify-content: center;">
-<div id="fig-treatment_infected_sensitivity-3" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-treatment_infected_sensitivity-3" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-treatment_infected_sensitivity-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-3.png" id="fig-treatment_infected_sensitivity-3" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-treatment_infected_sensitivity" width="537">
@@ -3082,7 +3081,7 @@ Figure&nbsp;18: Sensitivity analysis for the mass treatment.
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-treatment_infected_sensitivity" style="flex-basis: 25.0%;justify-content: center;">
-<div id="fig-treatment_infected_sensitivity-4" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-treatment_infected_sensitivity-4" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-treatment_infected_sensitivity-4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-4.png" id="fig-treatment_infected_sensitivity-4" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-treatment_infected_sensitivity" width="537">
@@ -3096,7 +3095,7 @@ Figure&nbsp;18: Sensitivity analysis for the mass treatment.
 </div>
 <div class="quarto-layout-row">
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-treatment_infected_sensitivity" style="flex-basis: 25.0%;justify-content: center;">
-<div id="fig-treatment_infected_sensitivity-5" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-treatment_infected_sensitivity-5" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-treatment_infected_sensitivity-5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-5.png" id="fig-treatment_infected_sensitivity-5" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-treatment_infected_sensitivity" width="537">
@@ -3108,7 +3107,7 @@ Figure&nbsp;18: Sensitivity analysis for the mass treatment.
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-treatment_infected_sensitivity" style="flex-basis: 25.0%;justify-content: center;">
-<div id="fig-treatment_infected_sensitivity-6" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-treatment_infected_sensitivity-6" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-treatment_infected_sensitivity-6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-6.png" id="fig-treatment_infected_sensitivity-6" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-treatment_infected_sensitivity" width="537">
@@ -3120,7 +3119,7 @@ Figure&nbsp;18: Sensitivity analysis for the mass treatment.
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-treatment_infected_sensitivity" style="flex-basis: 25.0%;justify-content: center;">
-<div id="fig-treatment_infected_sensitivity-7" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-treatment_infected_sensitivity-7" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-treatment_infected_sensitivity-7-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-7.png" id="fig-treatment_infected_sensitivity-7" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-treatment_infected_sensitivity" width="537">
@@ -3132,7 +3131,7 @@ Figure&nbsp;18: Sensitivity analysis for the mass treatment.
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-treatment_infected_sensitivity" style="flex-basis: 25.0%;justify-content: center;">
-<div id="fig-treatment_infected_sensitivity-8" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-treatment_infected_sensitivity-8" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-treatment_infected_sensitivity-8-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-8.png" id="fig-treatment_infected_sensitivity-8" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-treatment_infected_sensitivity" width="537">
@@ -3154,27 +3153,27 @@ Figure&nbsp;19: Sensitivity analysis for the treatment of infected.
 </section>
 </section>
 
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" role="list">
 <div id="ref-aleshnick2020" class="csl-entry" role="listitem">
-Aleshnick M., Ganusov V.V., Nasir G., Yenokyan G. &amp; Sinnis P.<strong> 2020.</strong> Experimental determination of the force of malaria infection reveals a non-linear relationship to mosquito sporozoite loads. <em>PLOS Pathogens</em> <strong>16</strong>:e1008181. <a href="https://doi.org/10.1371/journal.ppat.1008181">10.1371/journal.ppat.1008181</a>.
+<div class="csl-left-margin">1 </div><div class="csl-right-inline">Aleshnick M, Ganusov VV, Nasir G, Yenokyan G, Sinnis P. <a href="https://doi.org/10.1371/journal.ppat.1008181">Experimental determination of the force of malaria infection reveals a non-linear relationship to mosquito sporozoite loads</a>. <em>PLoS Pathog</em> 2020; <strong>16</strong>: e1008181.</div>
 </div>
 <div id="ref-bompard2020" class="csl-entry" role="listitem">
-Bompard A., Dabiré R.K., Ouédraogo J.B., Lefèvre T., Churcher T.S. &amp; Cohuet A.<strong> 2020.</strong> High <span>Plasmodium</span> infection intensity in naturally infected malaria vectors in <span>Africa</span>. <em>International Journal for Parasitology</em> <strong>50</strong>:985–996. <a href="https://doi.org/10.1016/j.ijpara.2020.05.012">10.1016/j.ijpara.2020.05.012</a>.
-</div>
-<div id="ref-lefevre2018" class="csl-entry" role="listitem">
-Lefevre T., Ohm J., Dabiré K.R., Cohuet A., Choisy M., Thomas M.B. &amp; Cator L.<strong> 2018.</strong> Transmission traits of malaria parasites within the mosquito: <span>Genetic</span> variation, phenotypic plasticity, and consequences for control. <em>Evolutionary Applications</em> <strong>11</strong>:456–469. <a href="https://doi.org/10.1111/eva.12571">10.1111/eva.12571</a>.
-</div>
-<div id="ref-miura2019" class="csl-entry" role="listitem">
-Miura K., Swihart B.J., Deng B., Zhou L., Pham T.P., Diouf A., Fay M.P. <em>et al.</em><strong> 2019.</strong> Strong concordance between percent inhibition in oocyst and sporozoite intensities in a <span>Plasmodium</span> falciparum standard membrane-feeding assay. <em>Parasites &amp; Vectors</em> <strong>12</strong>:206. <a href="https://doi.org/10.1186/s13071-019-3470-3">10.1186/s13071-019-3470-3</a>.
+<div class="csl-left-margin">2 </div><div class="csl-right-inline">Bompard A, Dabiré RK, Ouédraogo JB, Lefèvre T, Churcher TS, Cohuet A. <a href="https://doi.org/10.1016/j.ijpara.2020.05.012">High <span>Plasmodium</span> infection intensity in naturally infected malaria vectors in <span>Africa</span></a>. <em>Int J Parasitol</em> 2020; <strong>50</strong>: 985–96.</div>
 </div>
 <div id="ref-shaw2020" class="csl-entry" role="listitem">
-Shaw W.R., Holmdahl I.E., Itoe M.A., Werling K., Marquette M., Paton D.G., Singh N. <em>et al.</em><strong> 2020.</strong> Multiple blood feeding in mosquitoes shortens the <span>Plasmodium</span> falciparum incubation period and increases malaria transmission potential. <em>PLOS Pathogens</em> <strong>16</strong>:e1009131. <a href="https://doi.org/10.1371/journal.ppat.1009131">10.1371/journal.ppat.1009131</a>.
+<div class="csl-left-margin">3 </div><div class="csl-right-inline">Shaw WR, Holmdahl IE, Itoe MA, <em>et al.</em> <a href="https://doi.org/10.1371/journal.ppat.1009131">Multiple blood feeding in mosquitoes shortens the <span>Plasmodium</span> falciparum incubation period and increases malaria transmission potential</a>. <em>PLoS Pathog</em> 2020; <strong>16</strong>: e1009131.</div>
 </div>
 <div id="ref-smith2004" class="csl-entry" role="listitem">
-Smith D.L. &amp; McKenzie E.F.<strong> 2004.</strong> Statics and dynamics of malaria infection in <span>Anopheles</span> mosquitoes. <em>Malaria Journal</em> <strong>3</strong>:13. <a href="https://doi.org/10.1186/1475-2875-3-13">10.1186/1475-2875-3-13</a>.
+<div class="csl-left-margin">4 </div><div class="csl-right-inline">Smith DL, McKenzie EF. <a href="https://doi.org/10.1186/1475-2875-3-13">Statics and dynamics of malaria infection in <span>Anopheles</span> mosquitoes</a>. <em>Malar J</em> 2004; <strong>3</strong>: 13.</div>
 </div>
 <div id="ref-smith2007" class="csl-entry" role="listitem">
-Smith D.L., McKenzie F.E., Snow R.W. &amp; Hay S.I.<strong> 2007.</strong> Revisiting the <span>Basic Reproductive Number</span> for <span>Malaria</span> and <span>Its Implications</span> for <span>Malaria Control</span>. <em>PLoS Biology</em> <strong>5</strong>:e42. <a href="https://doi.org/10.1371/journal.pbio.0050042">10.1371/journal.pbio.0050042</a>.
+<div class="csl-left-margin">5 </div><div class="csl-right-inline">Smith DL, McKenzie FE, Snow RW, Hay SI. <a href="https://doi.org/10.1371/journal.pbio.0050042">Revisiting the <span>Basic Reproductive Number</span> for <span>Malaria</span> and <span>Its Implications</span> for <span>Malaria Control</span></a>. <em>PLoS Biol</em> 2007; <strong>5</strong>: e42.</div>
+</div>
+<div id="ref-lefevre2018" class="csl-entry" role="listitem">
+<div class="csl-left-margin">6 </div><div class="csl-right-inline">Lefèvre T, Ohm J, Dabiré KR, <em>et al.</em> <a href="https://doi.org/10.1111/eva.12571">Transmission traits of malaria parasites within the mosquito: <span>Genetic</span> variation, phenotypic plasticity, and consequences for control</a>. <em>Evol Appl</em> 2018; <strong>11</strong>: 456–69.</div>
+</div>
+<div id="ref-miura2019" class="csl-entry" role="listitem">
+<div class="csl-left-margin">7 </div><div class="csl-right-inline">Miura K, Swihart BJ, Deng B, <em>et al.</em> <a href="https://doi.org/10.1186/s13071-019-3470-3">Strong concordance between percent inhibition in oocyst and sporozoite intensities in a <span>Plasmodium</span> falciparum standard membrane-feeding assay</a>. <em>Parasites Vectors</em> 2019; <strong>12</strong>: 206.</div>
 </div>
 </div></section></div></main>
 <!-- /main column -->
