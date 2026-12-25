@@ -445,9 +445,8 @@ $$
 
 #### Infectiousness
 
-Controlled experimental data (e.g. @aleshnick_experimental_2020) suggest a exponential
-saturating function of the probability $g$ of transmission as a function of the
-parasite load $L$: 
+Controlled experimental data (e.g. @aleshnick2020) suggest a exponential saturating
+function of the probability $g$ of transmission as a function of the parasite load $L$: 
 
 $$
 g(L) = (1 - e^{-sL})B
@@ -461,11 +460,11 @@ $$
 $$ {#eq-zeta}
 
 where $\omega(L)$ is the probability distribution of the parasite loads observed in the
-field (e.g. @bompard_high_2020).
+field (e.g. @bompard2020).
 
 #### Maturation rate
 
-Controlled experimental data (e.g. @shaw_multiple_2020) suggest...
+Controlled experimental data (e.g. @shaw2020) suggest...
 
 
 ### Mass treatment
@@ -557,7 +556,7 @@ $$
 $$ {#eq-incidence}
 
 where $c$ is the efficiency of transmission from human to mosquito and $r$ is the human
-recovery rate [@smith_statics_2004]. In areas of high malaria transmission, individuals
+recovery rate [@smith2004]. In areas of high malaria transmission, individuals
 repeatedly exposed to malaria parasites progressively acquire clinical immunity,
 reducing the probability $p_c$ that an infection results in clinical disease. We can
 phenomenologically model this probability $p_c$ as a function of the force of infection
@@ -624,11 +623,11 @@ tibble(symbol = c("$R_0$",
                  "$[0.2,0.5]$",
                  "$[1/3,1/50]$"),
        default = c("--", 15, 0.8, 0.3, 10, "20/3", "1/3", "1/14"),
-       references = c("[@smithRevisitingBasicReproductive2007]",
+       references = c("[@smith2007]",
                       "",
                       "",
                       "",
-                      "[@lefevre_transmission_2018]",
+                      "[@lefevre2018]",
                       "",
                       "",
                       "")) |>
@@ -963,17 +962,17 @@ plot_data_model(gamma_data, gamma2, gamma_trajectories,
 
 #### Infectiousness
 
-Figure 2B from @aleshnick_experimental_2020 suggests a non-linear relationship
+Figure 2B from @aleshnick2020 suggests a non-linear relationship
 between the sporozoite load and the transmission efficiency of *P. yoelii* from
 *An. stephensi* mosquito to mice with 10,000 salivary gland sporozoites being
 significantly more likely to initiate a malaria infection. Furthermore, Figure 1 from
-@miura_strong_2019 documents a strong linear relationship between the numbers of
+@miura2019 documents a strong linear relationship between the numbers of
 *P. falciparum* oocysts at 8 dpi and sporozoites at 16 dpi in *An. stephensi*
 mosquitoes with about 1,000 sporozoites per oocyst (966, 95\% CI: 893–1038)).
 
-Let's load the data from Figure 2B of @aleshnick_experimental_2020 on the relationship
+Let's load the data from Figure 2B of @aleshnick2020 on the relationship
 between sporozoite load and the proportion of successful infections, converting it
-into a relationship with oocyst load using @miura_strong_2019's 1000 factor.
+into a relationship with oocyst load using @miura2019's 1000 factor.
 
 ```{r}
 (aleshnick2020 <- "ppat.1008181.s006.xlsx" |> 
@@ -990,7 +989,7 @@ transmission $g$ as a function of the oocyst load $L$ (@eq-gL):
 g <- function(L, B, s) B * (1 - exp(-s * L))
 ```
 
-Let's calibrate it on @aleshnick_experimental_2020's data:
+Let's calibrate it on @aleshnick2020's data:
 
 ```{r}
 th <- 25 # the number of oocysts below which the relationship is linear
@@ -1024,7 +1023,7 @@ Let's look at the relationship between oocyst load and infectiousness:
 
 ```{r}
 #| label: fig-infectiousness_oocyst_load
-#| fig-cap: "Relationship between oocyst load $L$ and probability of transmission $g$ as inferred from data from  @aleshnick_experimental_2020 and @miura_strong_2019 to calibrate @eq-gL."
+#| fig-cap: "Relationship between oocyst load $L$ and probability of transmission $g$ as inferred from data from  @aleshnick2020 and @miura2019 to calibrate @eq-gL."
 max_load <- 250
 load_vals <- 1:max_load
 
@@ -1038,7 +1037,7 @@ We want to use this relationship to convert a reduction factor of the number of 
 into a reduction factor of the infectiousness. Given that the relationship of
 @fig-infectiousness_oocyst_load is not linear, we'll aim at computing an average such
 conversion that would be expected for distributions of oocyst numbers typically
-observed in the field. For that let's use the data of Figure 2 of @bompard_high_2020:
+observed in the field. For that let's use the data of Figure 2 of @bompard2020:
 
 ```{r message = FALSE}
 (bompard2020 <- "doi_10_5061_dryad_9p8cz8wfh__v20210123/act2datasetRpcr.txt" |>
@@ -1051,7 +1050,7 @@ field:
 ```{r}
 #| label: fig-oocyst_load_distribution
 #| layout-ncol: 2
-#| fig-cap: "Typical distribution (a) and cumulative distribution (b) of oocyst load in the field. Data from @bompard_high_2020."
+#| fig-cap: "Typical distribution (a) and cumulative distribution (b) of oocyst load in the field. Data from @bompard2020."
 #| fig-subcap:
 #|   - ''
 #|   - ''
@@ -1118,7 +1117,7 @@ par(opar)
 
 #### Maturation rate
 
-Figure 1C of @shaw_multiple_2020 shows data of *P. falciparum* oocysts sizesat 7 dpi in
+Figure 1C of @shaw2020 shows data of *P. falciparum* oocysts sizesat 7 dpi in
 *An. gambiae* for 4 populations of *P. falciparum* x numbers of blood meals. Loading
 the corresponding data:
 
@@ -1136,7 +1135,7 @@ Let's look at the data:
 ```{r}
 #| label: fig-oocyst_sizes7dpi
 #| fig-cap: "Oocyst sizes at 7 dpi in the *P. falciparum* / *An. gambiae* system, for 4
-#| different groups. Data from Figure 1C of @shaw_multiple_2020."
+#| different groups. Data from Figure 1C of @shaw2020."
 
 oosize7dpi |>
   mutate(labels = paste(group, meal),
@@ -1157,9 +1156,9 @@ oosize7dpi |>
   })()
 ```
 
-Still for the *P. falciparum* / *An. gambiae* system, Figure 3C of @shaw_multiple_2020
-shows the proportion of mosquitoes that are infectious as a function of time post
-infection, separately for the same 4 groups considered above. Let's load the data:
+Still for the *P. falciparum* / *An. gambiae* system, Figure 3C of @shaw2020 shows the
+proportion of mosquitoes that are infectious as a function of time post infection,
+separately for the same 4 groups considered above. Let's load the data:
 
 ```{r}
 second_meal <- 3    # the time at which the second meal is given (needed for the model)
@@ -1230,7 +1229,7 @@ Plotting all the model predictions and data summaries for all combinations:
 #| label: fig-proportion_infectious_mosquitoes
 #| layout-ncol: 2
 #| fig-cap: "Proportion of infectious mosquitoes as a function of time post infection
-#| in the *P. falciparum* / *An. gambiae* system, for 4 different groups, showing both the model predictions (lines) and the data summaries (proportion with 95% CI at 4 time points). Data from Figure 3C of @shaw_multiple_2020."
+#| in the *P. falciparum* / *An. gambiae* system, for 4 different groups, showing both the model predictions (lines) and the data summaries (proportion with 95% CI at 4 time points). Data from Figure 3C of @shaw2020."
 #| fig-subcap:
 #|   - 'dsGFP 1'
 #|   - 'dsGFP 2'
@@ -1248,7 +1247,7 @@ Plotting all the model predictions for all combinations on 1 single plot:
 ```{r}
 #| label: fig-proportion_infectious_mosquitoes_all
 #| fig-cap: "Proportion of infectious mosquitoes as a function of time post infection
-#| in the *P. falciparum* / *An. gambiae* system, for 4 different groups, showing the model predictions. Data from Figure 3C of @shaw_multiple_2020."
+#| in the *P. falciparum* / *An. gambiae* system, for 4 different groups, showing the model predictions. Data from Figure 3C of @shaw2020."
 
 with(pred_prop, {
   predictions |> 
@@ -1306,7 +1305,7 @@ Let's look at the relationship between rate and size at 7 dpi:
 
 ```{r}
 #| label: fig-rate_x_size7dpi
-#| fig-cap: "The oocyst maturation rate as a function of the oocyst size at 7 dpi, as inferred from data from @shaw_multiple_2020. The grey line shaws the linear model in what follows used to do the conversion of an observed reduction in oocyst size at 7 dpi into a reduction in oocyst maturation rate."
+#| fig-cap: "The oocyst maturation rate as a function of the oocyst size at 7 dpi, as inferred from data from @shaw2020. The grey line shaws the linear model in what follows used to do the conversion of an observed reduction in oocyst size at 7 dpi into a reduction in oocyst maturation rate."
 
 with(rates_sizes, plot(size, rate, col = cols_shaw, pch = 19, cex = 1.5,
      xlim = c(0, 1100), ylim = c(0, 1.1),     
