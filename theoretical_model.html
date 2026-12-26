@@ -390,7 +390,7 @@ f(t,\tau) = \min\left(1,\, A \cdot (1 - e^{-kt})\cdot e^{-(dt + r\tau)}\right)
 \tag{1}\]</span></span></p>
 <p>whereby,</p>
 <ul>
-<li><p>as function of <span class="math inline">\(t\)</span>, the drug effects are characterized by an initial saturating increase (captured by <span class="math inline">\(k\)</span>) followed by an exponential decrease (captured by <span class="math inline">\(d\)</span>) reflecting the <strong>pharmacokinetics</strong> in the treatment humans and the <strong>pharmocodynamics</strong> in the infected mosquitoes taking a blood meal of treated humans and,</p></li>
+<li><p>as function of <span class="math inline">\(t\)</span>, the drug effects are characterized by an initial saturating increase (captured by <span class="math inline">\(k\)</span>) followed by an exponential decrease (captured by <span class="math inline">\(d\)</span>) reflecting the <strong>pharmacokinetics</strong> in the treatment humans and the <strong>pharmacodynamics</strong> in the infected mosquitoes taking a blood meal of treated humans and,</p></li>
 <li><p>as function of <span class="math inline">\(\tau\)</span>, the effect is characterized by an exponential decrease (captured by <span class="math inline">\(r\)</span>) simply reflecting the <strong>growth of the parasite</strong> (and thus the decrease of the relative concentration of the drug in each blood meal).</p></li>
 </ul>
 <p>Because our experimental data are available for <span class="math inline">\(\tau = 4\)</span> dpi only, we define <span class="math inline">\(A\)</span> as the maximum value of the drug effect at <span class="math inline">\(\tau = 4\)</span> dpi.</p>
@@ -1320,7 +1320,7 @@ Table&nbsp;1: Model parameters, definitions, units, ranges, default values and r
 <div class="cell-output cell-output-stdout">
 <pre><code>function (t, tau) 
 pmin(1, A * (1 - exp(-k * t)) * exp(-d * t - r * tau))
-&lt;environment: 0xc31b9d348&gt;</code></pre>
+&lt;environment: 0x94ee7d3f0&gt;</code></pre>
 </div>
 </div>
 <p>Plotting the data with the model and its confidence interval:</p>

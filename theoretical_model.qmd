@@ -295,7 +295,7 @@ whereby,
 * as function of $t$, the drug effects are characterized by an initial
 saturating increase (captured by $k$) followed by an exponential decrease (captured by
 $d$) reflecting the **pharmacokinetics** in the treatment humans and the
-**pharmocodynamics** in the infected mosquitoes taking a blood meal of treated humans
+**pharmacodynamics** in the infected mosquitoes taking a blood meal of treated humans
 and,
 
 * as function of $\tau$, the effect is characterized by an exponential decrease
