@@ -1090,25 +1090,25 @@ Table&nbsp;1: Model parameters, definitions, units, ranges, default values and r
 <td class="gt_row gt_center" headers="symbol"><span class="math inline">\(r\)</span></td>
 <td class="gt_row gt_center" headers="definition">Human per capita recovery rate</td>
 <td class="gt_row gt_center" headers="units"><span class="math inline">\(\mathrm{human}^{-1}\cdot\mathrm{month}^{-1}\)</span></td>
-<td class="gt_row gt_center" headers="range">[6,30]</td>
-<td class="gt_row gt_center" headers="default">20/3</td>
-<td class="gt_row gt_center" headers="references"></td>
+<td class="gt_row gt_center" headers="range">[1/30,1/6]</td>
+<td class="gt_row gt_center" headers="default">1/6</td>
+<td class="gt_row gt_center" headers="references"><span class="citation" data-cites="smith2005a"><sup><a href="#ref-smith2005a" role="doc-biblioref">7</a></sup></span></td>
 </tr>
 <tr class="odd">
 <td class="gt_row gt_center" headers="symbol"><span class="math inline">\(a\)</span></td>
 <td class="gt_row gt_center" headers="definition">Mosquito per capita biting rate</td>
 <td class="gt_row gt_center" headers="units"><span class="math inline">\(\mathrm{mosquito}^{-1}\cdot\mathrm{day}^{-1}\)</span></td>
-<td class="gt_row gt_center" headers="range"><span class="math inline">\([0.2,0.5]\)</span></td>
+<td class="gt_row gt_center" headers="range"><span class="math inline">\([1/3,1/2]\)</span></td>
 <td class="gt_row gt_center" headers="default">1/3</td>
-<td class="gt_row gt_center" headers="references"></td>
+<td class="gt_row gt_center" headers="references"><span class="citation" data-cites="smith2004"><sup><a href="#ref-smith2004" role="doc-biblioref">4</a></sup></span></td>
 </tr>
 <tr class="even">
 <td class="gt_row gt_center" headers="symbol"><span class="math inline">\(\mu\)</span></td>
 <td class="gt_row gt_center" headers="definition">Mosquito per capita mortality rate</td>
 <td class="gt_row gt_center" headers="units"><span class="math inline">\(\mathrm{mosquito}^{-1}\cdot\mathrm{day}^{-1}\)</span></td>
-<td class="gt_row gt_center" headers="range"><span class="math inline">\([1/3,1/50]\)</span></td>
+<td class="gt_row gt_center" headers="range"><span class="math inline">\([1/14,1/7]\)</span></td>
 <td class="gt_row gt_center" headers="default">1/14</td>
-<td class="gt_row gt_center" headers="references"></td>
+<td class="gt_row gt_center" headers="references"><span class="citation" data-cites="smith2007"><sup><a href="#ref-smith2007" role="doc-biblioref">5</a></sup></span></td>
 </tr>
 </tbody>
 </table>
@@ -1320,7 +1320,7 @@ Table&nbsp;1: Model parameters, definitions, units, ranges, default values and r
 <div class="cell-output cell-output-stdout">
 <pre><code>function (t, tau) 
 pmin(1, A * (1 - exp(-k * t)) * exp(-d * t - r * tau))
-&lt;environment: 0xb08eb3850&gt;</code></pre>
+&lt;environment: 0xb22e32b30&gt;</code></pre>
 </div>
 </div>
 <p>Plotting the data with the model and its confidence interval:</p>
@@ -1473,8 +1473,8 @@ Figure&nbsp;4: <strong>Oocyst size reduction <span class="math inline">\(\gamma\
 <h3 data-number="5.5" class="anchored" data-anchor-id="conversion-functions-1"><span class="header-section-number">5.5</span> Conversion functions</h3>
 <section id="infectiousness-1" class="level4" data-number="5.5.1">
 <h4 data-number="5.5.1" class="anchored" data-anchor-id="infectiousness-1"><span class="header-section-number">5.5.1</span> Infectiousness</h4>
-<p>Figure 2B from<span class="citation" data-cites="aleshnick2020"><sup><a href="#ref-aleshnick2020" role="doc-biblioref">1</a></sup></span> suggests a non-linear relationship between the sporozoite load and the transmission efficiency of <em>P. yoelii</em> from <em>An. stephensi</em> mosquito to mice with 10,000 salivary gland sporozoites being significantly more likely to initiate a malaria infection. Furthermore, Figure 1 from<span class="citation" data-cites="miura2019"><sup><a href="#ref-miura2019" role="doc-biblioref">7</a></sup></span> documents a strong linear relationship between the numbers of <em>P. falciparum</em> oocysts at 8 dpi and sporozoites at 16 dpi in <em>An. stephensi</em> mosquitoes with about 1,000 sporozoites per oocyst (966, 95% CI: 893–1038)).</p>
-<p>Let’s load the data from Figure 2B of<span class="citation" data-cites="aleshnick2020"><sup><a href="#ref-aleshnick2020" role="doc-biblioref">1</a></sup></span> on the relationship between sporozoite load and the proportion of successful infections, converting it into a relationship with oocyst load using<span class="citation" data-cites="miura2019"><sup><a href="#ref-miura2019" role="doc-biblioref">7</a></sup></span>’s 1000 factor.</p>
+<p>Figure 2B from<span class="citation" data-cites="aleshnick2020"><sup><a href="#ref-aleshnick2020" role="doc-biblioref">1</a></sup></span> suggests a non-linear relationship between the sporozoite load and the transmission efficiency of <em>P. yoelii</em> from <em>An. stephensi</em> mosquito to mice with 10,000 salivary gland sporozoites being significantly more likely to initiate a malaria infection. Furthermore, Figure 1 from<span class="citation" data-cites="miura2019"><sup><a href="#ref-miura2019" role="doc-biblioref">8</a></sup></span> documents a strong linear relationship between the numbers of <em>P. falciparum</em> oocysts at 8 dpi and sporozoites at 16 dpi in <em>An. stephensi</em> mosquitoes with about 1,000 sporozoites per oocyst (966, 95% CI: 893–1038)).</p>
+<p>Let’s load the data from Figure 2B of<span class="citation" data-cites="aleshnick2020"><sup><a href="#ref-aleshnick2020" role="doc-biblioref">1</a></sup></span> on the relationship between sporozoite load and the proportion of successful infections, converting it into a relationship with oocyst load using<span class="citation" data-cites="miura2019"><sup><a href="#ref-miura2019" role="doc-biblioref">8</a></sup></span>’s 1000 factor.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>(aleshnick2020 <span class="ot">&lt;-</span> <span class="st">"ppat.1008181.s006.xlsx"</span> <span class="sc">|&gt;</span> </span>
 <span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">read_excel2</span>() <span class="sc">|&gt;</span> </span>
@@ -1546,7 +1546,7 @@ Figure&nbsp;4: <strong>Oocyst size reduction <span class="math inline">\(\gamma\
 <img src="theoretical_model_files/figure-html/fig-infectiousness_oocyst_load-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="537">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-infectiousness_oocyst_load-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: Relationship between oocyst load <span class="math inline">\(L\)</span> and probability of transmission <span class="math inline">\(g\)</span> as inferred from data from<span class="citation" data-cites="aleshnick2020"><sup><a href="#ref-aleshnick2020" role="doc-biblioref">1</a></sup></span> and<span class="citation" data-cites="miura2019"><sup><a href="#ref-miura2019" role="doc-biblioref">7</a></sup></span> to calibrate <a href="#eq-gL" class="quarto-xref">Equation&nbsp;7</a>.
+Figure&nbsp;5: Relationship between oocyst load <span class="math inline">\(L\)</span> and probability of transmission <span class="math inline">\(g\)</span> as inferred from data from<span class="citation" data-cites="aleshnick2020"><sup><a href="#ref-aleshnick2020" role="doc-biblioref">1</a></sup></span> and<span class="citation" data-cites="miura2019"><sup><a href="#ref-miura2019" role="doc-biblioref">8</a></sup></span> to calibrate <a href="#eq-gL" class="quarto-xref">Equation&nbsp;7</a>.
 </figcaption>
 </figure>
 </div>
@@ -2101,7 +2101,7 @@ Figure&nbsp;11: The oocyst maturation rate as a function of the oocyst size at 7
 <span id="cb84-4"><a href="#cb84-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_split</span>(p) <span class="sc">|&gt;</span> </span>
 <span id="cb84-5"><a href="#cb84-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">walk2</span>(YlOrRd10, <span class="sc">~</span> <span class="fu">with</span>(.x, <span class="fu">lines</span>(m, reduction, <span class="at">col =</span> .y, <span class="at">lwd =</span> lwd_val)))</span>
 <span id="cb84-6"><a href="#cb84-6" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb84-7"><a href="#cb84-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_legend</span>(<span class="st">"bottomleft"</span>, <span class="at">title =</span> <span class="st">"proportion of population treated"</span>)</span>
+<span id="cb84-7"><a href="#cb84-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_legend</span>(<span class="st">"bottomright"</span>, <span class="at">title =</span> <span class="st">"proportion of population treated"</span>)</span>
 <span id="cb84-8"><a href="#cb84-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Takes 1’55” on the M2 (and XXX on the i7):</p>
@@ -2326,7 +2326,7 @@ Figure&nbsp;13: Equilibrium per capita daily case incidence rate as a function o
 </div>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb97"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb97-1"><a href="#cb97-1" aria-hidden="true" tabindex="-1"></a>treatment_infected <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">p =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span> <span class="sc">/</span> <span class="dv">10</span>, <span class="at">R0 =</span> <span class="fu">seq</span>(<span class="fl">1.1</span>, <span class="dv">100</span>, <span class="at">le =</span> <span class="dv">100</span>),</span>
-<span id="cb97-2"><a href="#cb97-2" aria-hidden="true" tabindex="-1"></a>                               <span class="at">R0m =</span> <span class="dv">15</span>, <span class="at">pm =</span> <span class="dv">1</span>, <span class="at">r =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">200</span>, <span class="at">c =</span> .<span class="dv">3</span>, <span class="at">n =</span> <span class="dv">10</span>,</span>
+<span id="cb97-2"><a href="#cb97-2" aria-hidden="true" tabindex="-1"></a>                               <span class="at">R0m =</span> <span class="dv">15</span>, <span class="at">pm =</span> <span class="dv">1</span>, <span class="at">r =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">6</span> <span class="sc">/</span> <span class="dv">30</span>, <span class="at">c =</span> .<span class="dv">5</span>, <span class="at">n =</span> <span class="dv">10</span>,</span>
 <span id="cb97-3"><a href="#cb97-3" aria-hidden="true" tabindex="-1"></a>                               <span class="at">mu =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">14</span>, <span class="at">a =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">3</span>, <span class="at">EIPmax =</span> <span class="dv">24</span> <span class="sc">*</span> <span class="dv">1000</span>,</span>
 <span id="cb97-4"><a href="#cb97-4" aria-hidden="true" tabindex="-1"></a>                               <span class="at">alpha =</span> alpha2, <span class="at">beta =</span> beta2, <span class="at">gamma =</span> gamma2) {</span>
 <span id="cb97-5"><a href="#cb97-5" aria-hidden="true" tabindex="-1"></a>  n <span class="ot">&lt;-</span> n <span class="sc">*</span> <span class="dv">24</span></span>
@@ -2341,53 +2341,34 @@ Figure&nbsp;13: Equilibrium per capita daily case incidence rate as a function o
 <span id="cb97-14"><a href="#cb97-14" aria-hidden="true" tabindex="-1"></a>                                                       EIPmax)))</span>
 <span id="cb97-15"><a href="#cb97-15" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Takes 2:38’42” on the M2:</p>
+<p>Takes 45’30” on the M2:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb98"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a><span class="fu">system.time</span>(treati1 <span class="ot">&lt;-</span> <span class="fu">treatment_infected</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb98"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a>treati1 <span class="ot">&lt;-</span> <span class="fu">treatment_infected</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb99"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb99-1"><a href="#cb99-1" aria-hidden="true" tabindex="-1"></a><span class="co">#plot_treatment_infected0 &lt;- function(data, ...) {</span></span>
-<span id="cb99-2"><a href="#cb99-2" aria-hidden="true" tabindex="-1"></a><span class="co">#  with(data, plot(R0, reduction, type = "n", xaxs = "i", yaxs = "i",</span></span>
-<span id="cb99-3"><a href="#cb99-3" aria-hidden="true" tabindex="-1"></a><span class="co">#                      xlab = expression(R[0] ~ initial ~ value),</span></span>
-<span id="cb99-4"><a href="#cb99-4" aria-hidden="true" tabindex="-1"></a><span class="co">#                      ylab = expression(R[0] ~ reduction ~ factor), ...))</span></span>
-<span id="cb99-5"><a href="#cb99-5" aria-hidden="true" tabindex="-1"></a><span class="co">#   </span></span>
-<span id="cb99-6"><a href="#cb99-6" aria-hidden="true" tabindex="-1"></a><span class="co">#  abline(v = 0:15 * 10, col = "grey")</span></span>
-<span id="cb99-7"><a href="#cb99-7" aria-hidden="true" tabindex="-1"></a><span class="co">#  abline(h = 90:100 / 100, col = "grey")</span></span>
-<span id="cb99-8"><a href="#cb99-8" aria-hidden="true" tabindex="-1"></a><span class="co">#  </span></span>
-<span id="cb99-9"><a href="#cb99-9" aria-hidden="true" tabindex="-1"></a><span class="co">#  data |&gt; </span></span>
-<span id="cb99-10"><a href="#cb99-10" aria-hidden="true" tabindex="-1"></a><span class="co">#    nest(data = c(R0, reduction)) |&gt; </span></span>
-<span id="cb99-11"><a href="#cb99-11" aria-hidden="true" tabindex="-1"></a><span class="co">#    mutate(col = YlOrRd10) |&gt; </span></span>
-<span id="cb99-12"><a href="#cb99-12" aria-hidden="true" tabindex="-1"></a><span class="co">#    with(walk2(data, col, ~ with(.x, lines(R0, reduction, col = .y, lwd = lwd_val))))</span></span>
-<span id="cb99-13"><a href="#cb99-13" aria-hidden="true" tabindex="-1"></a><span class="co">#  </span></span>
-<span id="cb99-14"><a href="#cb99-14" aria-hidden="true" tabindex="-1"></a><span class="co">#  add_legend("bottomright", title = "proportion of cases treated")</span></span>
-<span id="cb99-15"><a href="#cb99-15" aria-hidden="true" tabindex="-1"></a><span class="co">#  </span></span>
-<span id="cb99-16"><a href="#cb99-16" aria-hidden="true" tabindex="-1"></a><span class="co">#  box(bty = "o")</span></span>
-<span id="cb99-17"><a href="#cb99-17" aria-hidden="true" tabindex="-1"></a><span class="co">#}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb99"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb99-1"><a href="#cb99-1" aria-hidden="true" tabindex="-1"></a>plot_treatment_infected_frame <span class="ot">&lt;-</span> <span class="cf">function</span>(data, ...) {</span>
+<span id="cb99-2"><a href="#cb99-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">with</span>(data, <span class="fu">plot</span>(R0, reduction, <span class="at">type =</span> <span class="st">"n"</span>, <span class="at">xaxs =</span> <span class="st">"i"</span>, <span class="at">yaxs =</span> <span class="st">"i"</span>,</span>
+<span id="cb99-3"><a href="#cb99-3" aria-hidden="true" tabindex="-1"></a>                      <span class="at">xlab =</span> <span class="fu">expression</span>(R[<span class="dv">0</span>] <span class="sc">~</span> initial <span class="sc">~</span> value),</span>
+<span id="cb99-4"><a href="#cb99-4" aria-hidden="true" tabindex="-1"></a>                      <span class="at">ylab =</span> <span class="fu">expression</span>(R[<span class="dv">0</span>] <span class="sc">~</span> reduction <span class="sc">~</span> factor), ...))</span>
+<span id="cb99-5"><a href="#cb99-5" aria-hidden="true" tabindex="-1"></a>   </span>
+<span id="cb99-6"><a href="#cb99-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abline</span>(<span class="at">v =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">15</span> <span class="sc">*</span> <span class="dv">10</span>, <span class="at">col =</span> <span class="st">"grey"</span>)</span>
+<span id="cb99-7"><a href="#cb99-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">90</span><span class="sc">:</span><span class="dv">100</span> <span class="sc">/</span> <span class="dv">100</span>, <span class="at">col =</span> <span class="st">"grey"</span>)</span>
+<span id="cb99-8"><a href="#cb99-8" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb99-9"><a href="#cb99-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">box</span>(<span class="at">bty =</span> <span class="st">"o"</span>)</span>
+<span id="cb99-10"><a href="#cb99-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb100"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb100-1"><a href="#cb100-1" aria-hidden="true" tabindex="-1"></a>plot_treatment_infected_frame <span class="ot">&lt;-</span> <span class="cf">function</span>(data, ...) {</span>
-<span id="cb100-2"><a href="#cb100-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">with</span>(data, <span class="fu">plot</span>(R0, reduction, <span class="at">type =</span> <span class="st">"n"</span>, <span class="at">xaxs =</span> <span class="st">"i"</span>, <span class="at">yaxs =</span> <span class="st">"i"</span>,</span>
-<span id="cb100-3"><a href="#cb100-3" aria-hidden="true" tabindex="-1"></a>                      <span class="at">xlab =</span> <span class="fu">expression</span>(R[<span class="dv">0</span>] <span class="sc">~</span> initial <span class="sc">~</span> value),</span>
-<span id="cb100-4"><a href="#cb100-4" aria-hidden="true" tabindex="-1"></a>                      <span class="at">ylab =</span> <span class="fu">expression</span>(R[<span class="dv">0</span>] <span class="sc">~</span> reduction <span class="sc">~</span> factor), ...))</span>
-<span id="cb100-5"><a href="#cb100-5" aria-hidden="true" tabindex="-1"></a>   </span>
-<span id="cb100-6"><a href="#cb100-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abline</span>(<span class="at">v =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">15</span> <span class="sc">*</span> <span class="dv">10</span>, <span class="at">col =</span> <span class="st">"grey"</span>)</span>
-<span id="cb100-7"><a href="#cb100-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">90</span><span class="sc">:</span><span class="dv">100</span> <span class="sc">/</span> <span class="dv">100</span>, <span class="at">col =</span> <span class="st">"grey"</span>)</span>
-<span id="cb100-8"><a href="#cb100-8" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb100-9"><a href="#cb100-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">box</span>(<span class="at">bty =</span> <span class="st">"o"</span>)</span>
-<span id="cb100-10"><a href="#cb100-10" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb100"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb100-1"><a href="#cb100-1" aria-hidden="true" tabindex="-1"></a>plot_treatment_infected <span class="ot">&lt;-</span> <span class="cf">function</span>(data, ...) {</span>
+<span id="cb100-2"><a href="#cb100-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_treatment_infected_frame</span>(data, ...)</span>
+<span id="cb100-3"><a href="#cb100-3" aria-hidden="true" tabindex="-1"></a>  data <span class="sc">|&gt;</span> </span>
+<span id="cb100-4"><a href="#cb100-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">nest</span>(<span class="at">data =</span> <span class="fu">c</span>(R0, reduction)) <span class="sc">|&gt;</span> </span>
+<span id="cb100-5"><a href="#cb100-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">col =</span> YlOrRd10) <span class="sc">|&gt;</span> </span>
+<span id="cb100-6"><a href="#cb100-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">with</span>(<span class="fu">walk2</span>(data, col, <span class="sc">~</span> <span class="fu">with</span>(.x, <span class="fu">lines</span>(R0, reduction, <span class="at">col =</span> .y, <span class="at">lwd =</span> lwd_val))))</span>
+<span id="cb100-7"><a href="#cb100-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_legend</span>(<span class="st">"bottomright"</span>, <span class="at">title =</span> <span class="st">"proportion of cases treated"</span>)</span>
+<span id="cb100-8"><a href="#cb100-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb101"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb101-1"><a href="#cb101-1" aria-hidden="true" tabindex="-1"></a>plot_treatment_infected <span class="ot">&lt;-</span> <span class="cf">function</span>(data, ...) {</span>
-<span id="cb101-2"><a href="#cb101-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_treatment_infected_frame</span>(data, ...)</span>
-<span id="cb101-3"><a href="#cb101-3" aria-hidden="true" tabindex="-1"></a>  data <span class="sc">|&gt;</span> </span>
-<span id="cb101-4"><a href="#cb101-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">nest</span>(<span class="at">data =</span> <span class="fu">c</span>(R0, reduction)) <span class="sc">|&gt;</span> </span>
-<span id="cb101-5"><a href="#cb101-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">col =</span> YlOrRd10) <span class="sc">|&gt;</span> </span>
-<span id="cb101-6"><a href="#cb101-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">with</span>(<span class="fu">walk2</span>(data, col, <span class="sc">~</span> <span class="fu">with</span>(.x, <span class="fu">lines</span>(R0, reduction, <span class="at">col =</span> .y, <span class="at">lwd =</span> lwd_val))))</span>
-<span id="cb101-7"><a href="#cb101-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_legend</span>(<span class="st">"bottomright"</span>, <span class="at">title =</span> <span class="st">"proportion of cases treated"</span>)</span>
-<span id="cb101-8"><a href="#cb101-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb102"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb102-1"><a href="#cb102-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_treatment_infected</span>(treati1, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">100</span>), <span class="at">ylim =</span> <span class="fu">c</span>(.<span class="dv">9</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb101"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb101-1"><a href="#cb101-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_treatment_infected</span>(treati1, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">100</span>), <span class="at">ylim =</span> <span class="fu">c</span>(.<span class="dv">9</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-treatment_infected1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -2405,14 +2386,14 @@ Figure&nbsp;14: <strong>Treatment of infected scenario:</strong> <span class="ma
 <section id="removing-tba-and-tra" class="level2" data-number="8">
 <h2 data-number="8" class="anchored" data-anchor-id="removing-tba-and-tra"><span class="header-section-number">8</span> Removing TBA and TRA</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb103"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb103-1"><a href="#cb103-1" aria-hidden="true" tabindex="-1"></a>no_effect <span class="ot">&lt;-</span> <span class="cf">function</span>(t, tau) <span class="fu">rep</span>(<span class="dv">0</span>, <span class="fu">length</span>(t))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb102"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb102-1"><a href="#cb102-1" aria-hidden="true" tabindex="-1"></a>no_effect <span class="ot">&lt;-</span> <span class="cf">function</span>(t, tau) <span class="fu">rep</span>(<span class="dv">0</span>, <span class="fu">length</span>(t))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Takes 18” on the M2:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb104"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb104-1"><a href="#cb104-1" aria-hidden="true" tabindex="-1"></a>mtreat1_noTBA_noTRA <span class="ot">&lt;-</span> <span class="fu">mass_treatment</span>(<span class="at">alpha =</span> no_effect, <span class="at">beta =</span> no_effect)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb103"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb103-1"><a href="#cb103-1" aria-hidden="true" tabindex="-1"></a>mtreat1_noTBA_noTRA <span class="ot">&lt;-</span> <span class="fu">mass_treatment</span>(<span class="at">alpha =</span> no_effect, <span class="at">beta =</span> no_effect)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb105"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb105-1"><a href="#cb105-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_mass_treatment</span>(mtreat1_noTBA_noTRA)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb104"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb104-1"><a href="#cb104-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_mass_treatment</span>(mtreat1_noTBA_noTRA)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-mass_treatment1_noTBA_noTRA" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -2426,11 +2407,12 @@ Figure&nbsp;15: same as <a href="#fig-mass_treatment1" class="quarto-xref">Figur
 </div>
 </div>
 </div>
+<p>Takes 7’19” on the M2:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb106"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb106-1"><a href="#cb106-1" aria-hidden="true" tabindex="-1"></a><span class="fu">system.time</span>(treati1_noTBA_noTRA <span class="ot">&lt;-</span> <span class="fu">treatment_infected</span>(<span class="at">alpha =</span> no_effect, <span class="at">beta =</span> no_effect)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb105"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb105-1"><a href="#cb105-1" aria-hidden="true" tabindex="-1"></a>treati1_noTBA_noTRA <span class="ot">&lt;-</span> <span class="fu">treatment_infected</span>(<span class="at">alpha =</span> no_effect, <span class="at">beta =</span> no_effect)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb107"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb107-1"><a href="#cb107-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_treatment_infected</span>(treati1_noTBA_noTRA, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">100</span>), <span class="at">ylim =</span> <span class="fu">c</span>(.<span class="dv">9</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb106"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb106-1"><a href="#cb106-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_treatment_infected</span>(treati1_noTBA_noTRA, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">100</span>), <span class="at">ylim =</span> <span class="fu">c</span>(.<span class="dv">9</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-treatment_infected1_noTBA_noTRA" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -2451,52 +2433,108 @@ Figure&nbsp;16: same as <a href="#fig-treatment_infected1" class="quarto-xref">F
 <h3 data-number="9.1" class="anchored" data-anchor-id="oocysts-size-distribution"><span class="header-section-number">9.1</span> Oocysts size distribution</h3>
 <p>Vector of colors:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb108"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb108-1"><a href="#cb108-1" aria-hidden="true" tabindex="-1"></a>tmp1 <span class="ot">&lt;-</span> <span class="fu">unique</span>(oocyst_size<span class="sc">$</span>time_point)</span>
-<span id="cb108-2"><a href="#cb108-2" aria-hidden="true" tabindex="-1"></a>tmp2 <span class="ot">&lt;-</span> <span class="fu">c</span>(tmp1[<span class="fu">str_starts</span>(tmp1, <span class="st">"H"</span>)], tmp1[<span class="fu">str_starts</span>(tmp1, <span class="st">"D"</span>)])</span>
-<span id="cb108-3"><a href="#cb108-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb108-4"><a href="#cb108-4" aria-hidden="true" tabindex="-1"></a>color_dpa <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"black"</span>, <span class="st">"grey"</span>, <span class="fu">rev</span>(<span class="fu">tail</span>(YlOrRd10, <span class="fu">length</span>(tmp2)))) <span class="sc">|&gt;</span> </span>
-<span id="cb108-5"><a href="#cb108-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">setNames</span>(<span class="fu">c</span>(<span class="fu">setdiff</span>(tmp1, tmp2), tmp2))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb107"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb107-1"><a href="#cb107-1" aria-hidden="true" tabindex="-1"></a>tmp1 <span class="ot">&lt;-</span> <span class="fu">unique</span>(oocyst_size<span class="sc">$</span>time_point)</span>
+<span id="cb107-2"><a href="#cb107-2" aria-hidden="true" tabindex="-1"></a>tmp2 <span class="ot">&lt;-</span> <span class="fu">c</span>(tmp1[<span class="fu">str_starts</span>(tmp1, <span class="st">"H"</span>)], tmp1[<span class="fu">str_starts</span>(tmp1, <span class="st">"D"</span>)])</span>
+<span id="cb107-3"><a href="#cb107-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb107-4"><a href="#cb107-4" aria-hidden="true" tabindex="-1"></a>color_dpa <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"black"</span>, <span class="st">"grey"</span>, <span class="fu">rev</span>(<span class="fu">tail</span>(YlOrRd10, <span class="fu">length</span>(tmp2)))) <span class="sc">|&gt;</span> </span>
+<span id="cb107-5"><a href="#cb107-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">setNames</span>(<span class="fu">c</span>(<span class="fu">setdiff</span>(tmp1, tmp2), tmp2))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Adding the vector of colors to <code>oocyst_size</code>:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb109"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb109-1"><a href="#cb109-1" aria-hidden="true" tabindex="-1"></a>oocyst_size <span class="ot">&lt;-</span> oocyst_size <span class="sc">|&gt;</span> </span>
-<span id="cb109-2"><a href="#cb109-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">color =</span> color_dpa[time_point])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb108"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb108-1"><a href="#cb108-1" aria-hidden="true" tabindex="-1"></a>oocyst_size <span class="ot">&lt;-</span> oocyst_size <span class="sc">|&gt;</span> </span>
+<span id="cb108-2"><a href="#cb108-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">color =</span> color_dpa[time_point])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The distribution of the oocyst sizes at 7 dpi:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb110"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb110-1"><a href="#cb110-1" aria-hidden="true" tabindex="-1"></a>densities <span class="ot">&lt;-</span> oocyst_size <span class="sc">|&gt;</span> </span>
-<span id="cb110-2"><a href="#cb110-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(area, log10)) <span class="sc">|&gt;</span> </span>
-<span id="cb110-3"><a href="#cb110-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(time_point, area, color) <span class="sc">|&gt;</span> </span>
-<span id="cb110-4"><a href="#cb110-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">nest</span>(<span class="at">data =</span> area) <span class="sc">|&gt;</span> </span>
-<span id="cb110-5"><a href="#cb110-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">density =</span> <span class="fu">map</span>(data, <span class="sc">~</span> <span class="fu">density</span>(.x<span class="sc">$</span>area)))</span>
-<span id="cb110-6"><a href="#cb110-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb110-7"><a href="#cb110-7" aria-hidden="true" tabindex="-1"></a>densities_plot <span class="ot">&lt;-</span> densities <span class="sc">|&gt;</span></span>
-<span id="cb110-8"><a href="#cb110-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(density, <span class="sc">~</span> <span class="fu">map</span>(.x, <span class="sc">~</span> {.x<span class="sc">$</span>x <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">^</span>.x<span class="sc">$</span>x; .x})))</span>
-<span id="cb110-9"><a href="#cb110-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb110-10"><a href="#cb110-10" aria-hidden="true" tabindex="-1"></a>x_max <span class="ot">&lt;-</span> densities_plot <span class="sc">|&gt;</span> </span>
-<span id="cb110-11"><a href="#cb110-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(density) <span class="sc">|&gt;</span> </span>
-<span id="cb110-12"><a href="#cb110-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">map</span>(<span class="st">"x"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb110-13"><a href="#cb110-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">unlist</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb110-14"><a href="#cb110-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">max</span>()</span>
-<span id="cb110-15"><a href="#cb110-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb110-16"><a href="#cb110-16" aria-hidden="true" tabindex="-1"></a>x_min <span class="ot">&lt;-</span> densities_plot <span class="sc">|&gt;</span> </span>
-<span id="cb110-17"><a href="#cb110-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(density) <span class="sc">|&gt;</span> </span>
-<span id="cb110-18"><a href="#cb110-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">map</span>(<span class="st">"x"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb110-19"><a href="#cb110-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">unlist</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb110-20"><a href="#cb110-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">min</span>()</span>
-<span id="cb110-21"><a href="#cb110-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb110-22"><a href="#cb110-22" aria-hidden="true" tabindex="-1"></a>y_max <span class="ot">&lt;-</span> densities_plot <span class="sc">|&gt;</span> </span>
-<span id="cb110-23"><a href="#cb110-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(density) <span class="sc">|&gt;</span> </span>
-<span id="cb110-24"><a href="#cb110-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">map</span>(<span class="st">"y"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb110-25"><a href="#cb110-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">unlist</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb110-26"><a href="#cb110-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">max</span>()</span>
-<span id="cb110-27"><a href="#cb110-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb110-28"><a href="#cb110-28" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="cn">NA</span>, <span class="at">xlim =</span> <span class="fu">c</span>(x_min, x_max), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, y_max), <span class="at">log =</span> <span class="st">"x"</span>,</span>
-<span id="cb110-29"><a href="#cb110-29" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> axis_label_oocyst_size, <span class="at">ylab =</span> <span class="st">"density"</span>)</span>
-<span id="cb110-30"><a href="#cb110-30" aria-hidden="true" tabindex="-1"></a><span class="fu">with</span>(densities_plot, <span class="fu">walk2</span>(density, color, <span class="sc">~</span> <span class="fu">lines</span>(.x, <span class="at">col =</span> .y, <span class="at">lwd =</span> lwd_val)))</span>
-<span id="cb110-31"><a href="#cb110-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb110-32"><a href="#cb110-32" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topleft"</span>, <span class="at">legend =</span> <span class="fu">names</span>(color_dpa), <span class="at">col =</span> color_dpa, <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">lwd =</span> lwd_val,</span>
-<span id="cb110-33"><a href="#cb110-33" aria-hidden="true" tabindex="-1"></a>       <span class="at">bty =</span> <span class="st">"n"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb109"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb109-1"><a href="#cb109-1" aria-hidden="true" tabindex="-1"></a>densities <span class="ot">&lt;-</span> oocyst_size <span class="sc">|&gt;</span> </span>
+<span id="cb109-2"><a href="#cb109-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(area, log10)) <span class="sc">|&gt;</span> </span>
+<span id="cb109-3"><a href="#cb109-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(time_point, area, color) <span class="sc">|&gt;</span> </span>
+<span id="cb109-4"><a href="#cb109-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">nest</span>(<span class="at">data =</span> area) <span class="sc">|&gt;</span> </span>
+<span id="cb109-5"><a href="#cb109-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">density =</span> <span class="fu">map</span>(data, <span class="sc">~</span> <span class="fu">density</span>(.x<span class="sc">$</span>area)))</span>
+<span id="cb109-6"><a href="#cb109-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb109-7"><a href="#cb109-7" aria-hidden="true" tabindex="-1"></a>densities_plot <span class="ot">&lt;-</span> densities <span class="sc">|&gt;</span></span>
+<span id="cb109-8"><a href="#cb109-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(density, <span class="sc">~</span> <span class="fu">map</span>(.x, <span class="sc">~</span> {.x<span class="sc">$</span>x <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">^</span>.x<span class="sc">$</span>x; .x})))</span>
+<span id="cb109-9"><a href="#cb109-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb109-10"><a href="#cb109-10" aria-hidden="true" tabindex="-1"></a>x_max <span class="ot">&lt;-</span> densities_plot <span class="sc">|&gt;</span> </span>
+<span id="cb109-11"><a href="#cb109-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(density) <span class="sc">|&gt;</span> </span>
+<span id="cb109-12"><a href="#cb109-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">map</span>(<span class="st">"x"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb109-13"><a href="#cb109-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">unlist</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb109-14"><a href="#cb109-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">max</span>()</span>
+<span id="cb109-15"><a href="#cb109-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb109-16"><a href="#cb109-16" aria-hidden="true" tabindex="-1"></a>x_min <span class="ot">&lt;-</span> densities_plot <span class="sc">|&gt;</span> </span>
+<span id="cb109-17"><a href="#cb109-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(density) <span class="sc">|&gt;</span> </span>
+<span id="cb109-18"><a href="#cb109-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">map</span>(<span class="st">"x"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb109-19"><a href="#cb109-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">unlist</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb109-20"><a href="#cb109-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">min</span>()</span>
+<span id="cb109-21"><a href="#cb109-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb109-22"><a href="#cb109-22" aria-hidden="true" tabindex="-1"></a>y_max <span class="ot">&lt;-</span> densities_plot <span class="sc">|&gt;</span> </span>
+<span id="cb109-23"><a href="#cb109-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(density) <span class="sc">|&gt;</span> </span>
+<span id="cb109-24"><a href="#cb109-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">map</span>(<span class="st">"y"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb109-25"><a href="#cb109-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">unlist</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb109-26"><a href="#cb109-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">max</span>()</span>
+<span id="cb109-27"><a href="#cb109-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb109-28"><a href="#cb109-28" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="cn">NA</span>, <span class="at">xlim =</span> <span class="fu">c</span>(x_min, x_max), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, y_max), <span class="at">log =</span> <span class="st">"x"</span>,</span>
+<span id="cb109-29"><a href="#cb109-29" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> axis_label_oocyst_size, <span class="at">ylab =</span> <span class="st">"density"</span>)</span>
+<span id="cb109-30"><a href="#cb109-30" aria-hidden="true" tabindex="-1"></a><span class="fu">with</span>(densities_plot, <span class="fu">walk2</span>(density, color, <span class="sc">~</span> <span class="fu">lines</span>(.x, <span class="at">col =</span> .y, <span class="at">lwd =</span> lwd_val)))</span>
+<span id="cb109-31"><a href="#cb109-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb109-32"><a href="#cb109-32" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topleft"</span>, <span class="at">legend =</span> <span class="fu">names</span>(color_dpa), <span class="at">col =</span> color_dpa, <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">lwd =</span> lwd_val,</span>
+<span id="cb109-33"><a href="#cb109-33" aria-hidden="true" tabindex="-1"></a>       <span class="at">bty =</span> <span class="st">"n"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="theoretical_model_files/figure-html/unnamed-chunk-91-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="537"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>An other vizualization of the distribution of the oocyst sizes at 7 dpi:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb110"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb110-1"><a href="#cb110-1" aria-hidden="true" tabindex="-1"></a>xs <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">1</span>, <span class="fu">log10</span>(<span class="dv">5000</span>), <span class="at">le =</span> <span class="dv">512</span>)</span>
+<span id="cb110-2"><a href="#cb110-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb110-3"><a href="#cb110-3" aria-hidden="true" tabindex="-1"></a>time_points <span class="ot">&lt;-</span> <span class="fu">names</span>(color_dpa) </span>
+<span id="cb110-4"><a href="#cb110-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb110-5"><a href="#cb110-5" aria-hidden="true" tabindex="-1"></a>densities <span class="sc">|&gt;</span> </span>
+<span id="cb110-6"><a href="#cb110-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">match</span>(time_point, time_points)) <span class="sc">|&gt;</span> </span>
+<span id="cb110-7"><a href="#cb110-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">den_val =</span> <span class="fu">map</span>(density, <span class="sc">~</span> <span class="fu">with</span>(.x, <span class="fu">tibble</span>(<span class="fu">approx</span>(x, y, xs)<span class="sc">$</span>y)))) <span class="sc">|&gt;</span> </span>
+<span id="cb110-8"><a href="#cb110-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(den_val) <span class="sc">|&gt;</span> </span>
+<span id="cb110-9"><a href="#cb110-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bind_cols</span>(<span class="at">.name_repair =</span> <span class="st">"unique_quiet"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb110-10"><a href="#cb110-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.matrix</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb110-11"><a href="#cb110-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">t</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb110-12"><a href="#cb110-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">image</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, xs, <span class="at">z =</span> _, <span class="at">xaxt =</span> <span class="st">"n"</span>, <span class="at">yaxt =</span> <span class="st">"n"</span>,</span>
+<span id="cb110-13"><a href="#cb110-13" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="cn">NA</span>, <span class="at">ylab =</span> axis_label_oocyst_size)</span>
+<span id="cb110-14"><a href="#cb110-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb110-15"><a href="#cb110-15" aria-hidden="true" tabindex="-1"></a>labels <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">^</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb110-16"><a href="#cb110-16" aria-hidden="true" tabindex="-1"></a>  (\(x) <span class="fu">sort</span>(<span class="fu">c</span>(x, <span class="dv">5</span> <span class="sc">*</span> x)))()</span>
+<span id="cb110-17"><a href="#cb110-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb110-18"><a href="#cb110-18" aria-hidden="true" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">1</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, time_points)</span>
+<span id="cb110-19"><a href="#cb110-19" aria-hidden="true" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">2</span>, <span class="fu">log10</span>(labels), labels)</span>
+<span id="cb110-20"><a href="#cb110-20" aria-hidden="true" tabindex="-1"></a><span class="fu">box</span>(<span class="at">bty =</span> <span class="st">"o"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="theoretical_model_files/figure-html/unnamed-chunk-92-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="537"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The log-normal fit on the <code>H00</code> time point:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb111"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb111-1"><a href="#cb111-1" aria-hidden="true" tabindex="-1"></a>H00 <span class="ot">&lt;-</span> oocyst_size <span class="sc">|&gt;</span> </span>
+<span id="cb111-2"><a href="#cb111-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(time_point <span class="sc">==</span> <span class="st">"H00"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb111-3"><a href="#cb111-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(area)</span>
+<span id="cb111-4"><a href="#cb111-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb111-5"><a href="#cb111-5" aria-hidden="true" tabindex="-1"></a>dst <span class="ot">&lt;-</span> <span class="fu">density</span>(H00, <span class="at">from =</span> <span class="dv">0</span>)</span>
+<span id="cb111-6"><a href="#cb111-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb111-7"><a href="#cb111-7" aria-hidden="true" tabindex="-1"></a>xs <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="fu">max</span>(H00), <span class="at">le =</span> <span class="dv">512</span>)</span>
+<span id="cb111-8"><a href="#cb111-8" aria-hidden="true" tabindex="-1"></a>fitdstr <span class="ot">&lt;-</span> <span class="fu">as.list</span>(fitdistrplus<span class="sc">::</span><span class="fu">fitdist</span>(H00, <span class="st">"lnorm"</span>)<span class="sc">$</span>estimate)</span>
+<span id="cb111-9"><a href="#cb111-9" aria-hidden="true" tabindex="-1"></a>ys <span class="ot">&lt;-</span> <span class="fu">with</span>(fitdstr, <span class="fu">dlnorm</span>(xs, meanlog, sdlog))</span>
+<span id="cb111-10"><a href="#cb111-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb111-11"><a href="#cb111-11" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(dst, <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> <span class="dv">4</span>, <span class="at">main =</span> <span class="cn">NA</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">max</span>(dst<span class="sc">$</span>y, ys)),</span>
+<span id="cb111-12"><a href="#cb111-12" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> axis_label_oocyst_size_7dpi_0dpt, <span class="at">ylab =</span> <span class="st">"density"</span>)</span>
+<span id="cb111-13"><a href="#cb111-13" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(xs, ys, <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> <span class="dv">2</span>)</span>
+<span id="cb111-14"><a href="#cb111-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb111-15"><a href="#cb111-15" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topright"</span>, <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"kernel density"</span>, <span class="st">"log-normal fit"</span>), <span class="at">lty =</span> <span class="dv">1</span>,</span>
+<span id="cb111-16"><a href="#cb111-16" aria-hidden="true" tabindex="-1"></a>       <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">2</span>), <span class="at">bty =</span> <span class="st">"n"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -2505,81 +2543,25 @@ Figure&nbsp;16: same as <a href="#fig-treatment_infected1" class="quarto-xref">F
 </div>
 </div>
 </div>
-<p>An other vizualization of the distribution of the oocyst sizes at 7 dpi:</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb111"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb111-1"><a href="#cb111-1" aria-hidden="true" tabindex="-1"></a>xs <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">1</span>, <span class="fu">log10</span>(<span class="dv">5000</span>), <span class="at">le =</span> <span class="dv">512</span>)</span>
-<span id="cb111-2"><a href="#cb111-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb111-3"><a href="#cb111-3" aria-hidden="true" tabindex="-1"></a>time_points <span class="ot">&lt;-</span> <span class="fu">names</span>(color_dpa) </span>
-<span id="cb111-4"><a href="#cb111-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb111-5"><a href="#cb111-5" aria-hidden="true" tabindex="-1"></a>densities <span class="sc">|&gt;</span> </span>
-<span id="cb111-6"><a href="#cb111-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">match</span>(time_point, time_points)) <span class="sc">|&gt;</span> </span>
-<span id="cb111-7"><a href="#cb111-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">den_val =</span> <span class="fu">map</span>(density, <span class="sc">~</span> <span class="fu">with</span>(.x, <span class="fu">tibble</span>(<span class="fu">approx</span>(x, y, xs)<span class="sc">$</span>y)))) <span class="sc">|&gt;</span> </span>
-<span id="cb111-8"><a href="#cb111-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(den_val) <span class="sc">|&gt;</span> </span>
-<span id="cb111-9"><a href="#cb111-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bind_cols</span>(<span class="at">.name_repair =</span> <span class="st">"unique_quiet"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb111-10"><a href="#cb111-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.matrix</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb111-11"><a href="#cb111-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">t</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb111-12"><a href="#cb111-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">image</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, xs, <span class="at">z =</span> _, <span class="at">xaxt =</span> <span class="st">"n"</span>, <span class="at">yaxt =</span> <span class="st">"n"</span>,</span>
-<span id="cb111-13"><a href="#cb111-13" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="cn">NA</span>, <span class="at">ylab =</span> axis_label_oocyst_size)</span>
-<span id="cb111-14"><a href="#cb111-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb111-15"><a href="#cb111-15" aria-hidden="true" tabindex="-1"></a>labels <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">^</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb111-16"><a href="#cb111-16" aria-hidden="true" tabindex="-1"></a>  (\(x) <span class="fu">sort</span>(<span class="fu">c</span>(x, <span class="dv">5</span> <span class="sc">*</span> x)))()</span>
-<span id="cb111-17"><a href="#cb111-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb111-18"><a href="#cb111-18" aria-hidden="true" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">1</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, time_points)</span>
-<span id="cb111-19"><a href="#cb111-19" aria-hidden="true" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">2</span>, <span class="fu">log10</span>(labels), labels)</span>
-<span id="cb111-20"><a href="#cb111-20" aria-hidden="true" tabindex="-1"></a><span class="fu">box</span>(<span class="at">bty =</span> <span class="st">"o"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="theoretical_model_files/figure-html/unnamed-chunk-94-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="537"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>The log-normal fit on the <code>H00</code> time point:</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb112"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb112-1"><a href="#cb112-1" aria-hidden="true" tabindex="-1"></a>H00 <span class="ot">&lt;-</span> oocyst_size <span class="sc">|&gt;</span> </span>
-<span id="cb112-2"><a href="#cb112-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(time_point <span class="sc">==</span> <span class="st">"H00"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb112-3"><a href="#cb112-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(area)</span>
-<span id="cb112-4"><a href="#cb112-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb112-5"><a href="#cb112-5" aria-hidden="true" tabindex="-1"></a>dst <span class="ot">&lt;-</span> <span class="fu">density</span>(H00, <span class="at">from =</span> <span class="dv">0</span>)</span>
-<span id="cb112-6"><a href="#cb112-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb112-7"><a href="#cb112-7" aria-hidden="true" tabindex="-1"></a>xs <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="fu">max</span>(H00), <span class="at">le =</span> <span class="dv">512</span>)</span>
-<span id="cb112-8"><a href="#cb112-8" aria-hidden="true" tabindex="-1"></a>fitdstr <span class="ot">&lt;-</span> <span class="fu">as.list</span>(fitdistrplus<span class="sc">::</span><span class="fu">fitdist</span>(H00, <span class="st">"lnorm"</span>)<span class="sc">$</span>estimate)</span>
-<span id="cb112-9"><a href="#cb112-9" aria-hidden="true" tabindex="-1"></a>ys <span class="ot">&lt;-</span> <span class="fu">with</span>(fitdstr, <span class="fu">dlnorm</span>(xs, meanlog, sdlog))</span>
-<span id="cb112-10"><a href="#cb112-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb112-11"><a href="#cb112-11" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(dst, <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> <span class="dv">4</span>, <span class="at">main =</span> <span class="cn">NA</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">max</span>(dst<span class="sc">$</span>y, ys)),</span>
-<span id="cb112-12"><a href="#cb112-12" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> axis_label_oocyst_size_7dpi_0dpt, <span class="at">ylab =</span> <span class="st">"density"</span>)</span>
-<span id="cb112-13"><a href="#cb112-13" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(xs, ys, <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> <span class="dv">2</span>)</span>
-<span id="cb112-14"><a href="#cb112-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb112-15"><a href="#cb112-15" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topright"</span>, <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"kernel density"</span>, <span class="st">"log-normal fit"</span>), <span class="at">lty =</span> <span class="dv">1</span>,</span>
-<span id="cb112-16"><a href="#cb112-16" aria-hidden="true" tabindex="-1"></a>       <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">2</span>), <span class="at">bty =</span> <span class="st">"n"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="theoretical_model_files/figure-html/unnamed-chunk-95-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="537"></p>
-</figure>
-</div>
-</div>
-</div>
 <p>The quality of the log-normal fit as compared to the kernel density estimate:</p>
 <div class="cell" data-layout-align="center" data-margin2="true">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb113"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb113-1"><a href="#cb113-1" aria-hidden="true" tabindex="-1"></a>ys2 <span class="ot">&lt;-</span> <span class="fu">with</span>(fitdstr, <span class="fu">dlnorm</span>(dst<span class="sc">$</span>x, meanlog, sdlog))</span>
-<span id="cb113-2"><a href="#cb113-2" aria-hidden="true" tabindex="-1"></a>opar <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">pty =</span> <span class="st">"s"</span>, <span class="at">xpd =</span> <span class="cn">TRUE</span>, <span class="at">plt =</span> <span class="fu">c</span>(.<span class="dv">15</span>, .<span class="dv">95</span>, .<span class="dv">15</span>, .<span class="dv">95</span>))</span>
-<span id="cb113-3"><a href="#cb113-3" aria-hidden="true" tabindex="-1"></a>xylim <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">max</span>(dst<span class="sc">$</span>y, ys2))</span>
-<span id="cb113-4"><a href="#cb113-4" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(dst<span class="sc">$</span>y, ys2, <span class="at">xlab =</span> <span class="st">"kernel density"</span>, <span class="at">ylab =</span> <span class="st">"log-normal fit"</span>, <span class="at">col =</span> <span class="dv">4</span>,</span>
-<span id="cb113-5"><a href="#cb113-5" aria-hidden="true" tabindex="-1"></a>     <span class="at">xaxs =</span> <span class="st">"i"</span>, <span class="at">yaxs =</span> <span class="st">"i"</span>, <span class="at">xlim =</span> xylim, <span class="at">ylim =</span> xylim, <span class="at">axes =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb113-6"><a href="#cb113-6" aria-hidden="true" tabindex="-1"></a>xylim <span class="sc">|&gt;</span> </span>
-<span id="cb113-7"><a href="#cb113-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rep</span>(<span class="at">each =</span> <span class="dv">2</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb113-8"><a href="#cb113-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.list</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb113-9"><a href="#cb113-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(segments, <span class="at">args =</span> _)</span>
-<span id="cb113-10"><a href="#cb113-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb113-11"><a href="#cb113-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>) {</span>
-<span id="cb113-12"><a href="#cb113-12" aria-hidden="true" tabindex="-1"></a>  at <span class="ot">&lt;-</span> <span class="fu">axTicks</span>(i)</span>
-<span id="cb113-13"><a href="#cb113-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">axis</span>(i, <span class="at">at =</span> at, <span class="at">labels =</span> <span class="fu">ifelse</span>(at <span class="sc">==</span> <span class="dv">0</span>, <span class="st">"0"</span>, <span class="fu">format</span>(at)))</span>
-<span id="cb113-14"><a href="#cb113-14" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb113-15"><a href="#cb113-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb113-16"><a href="#cb113-16" aria-hidden="true" tabindex="-1"></a><span class="fu">box</span>(<span class="at">bty =</span> <span class="st">"o"</span>)</span>
-<span id="cb113-17"><a href="#cb113-17" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(opar)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb112"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb112-1"><a href="#cb112-1" aria-hidden="true" tabindex="-1"></a>ys2 <span class="ot">&lt;-</span> <span class="fu">with</span>(fitdstr, <span class="fu">dlnorm</span>(dst<span class="sc">$</span>x, meanlog, sdlog))</span>
+<span id="cb112-2"><a href="#cb112-2" aria-hidden="true" tabindex="-1"></a>opar <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">pty =</span> <span class="st">"s"</span>, <span class="at">xpd =</span> <span class="cn">TRUE</span>, <span class="at">plt =</span> <span class="fu">c</span>(.<span class="dv">15</span>, .<span class="dv">95</span>, .<span class="dv">15</span>, .<span class="dv">95</span>))</span>
+<span id="cb112-3"><a href="#cb112-3" aria-hidden="true" tabindex="-1"></a>xylim <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">max</span>(dst<span class="sc">$</span>y, ys2))</span>
+<span id="cb112-4"><a href="#cb112-4" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(dst<span class="sc">$</span>y, ys2, <span class="at">xlab =</span> <span class="st">"kernel density"</span>, <span class="at">ylab =</span> <span class="st">"log-normal fit"</span>, <span class="at">col =</span> <span class="dv">4</span>,</span>
+<span id="cb112-5"><a href="#cb112-5" aria-hidden="true" tabindex="-1"></a>     <span class="at">xaxs =</span> <span class="st">"i"</span>, <span class="at">yaxs =</span> <span class="st">"i"</span>, <span class="at">xlim =</span> xylim, <span class="at">ylim =</span> xylim, <span class="at">axes =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb112-6"><a href="#cb112-6" aria-hidden="true" tabindex="-1"></a>xylim <span class="sc">|&gt;</span> </span>
+<span id="cb112-7"><a href="#cb112-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rep</span>(<span class="at">each =</span> <span class="dv">2</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb112-8"><a href="#cb112-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as.list</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb112-9"><a href="#cb112-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">do.call</span>(segments, <span class="at">args =</span> _)</span>
+<span id="cb112-10"><a href="#cb112-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb112-11"><a href="#cb112-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>) {</span>
+<span id="cb112-12"><a href="#cb112-12" aria-hidden="true" tabindex="-1"></a>  at <span class="ot">&lt;-</span> <span class="fu">axTicks</span>(i)</span>
+<span id="cb112-13"><a href="#cb112-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">axis</span>(i, <span class="at">at =</span> at, <span class="at">labels =</span> <span class="fu">ifelse</span>(at <span class="sc">==</span> <span class="dv">0</span>, <span class="st">"0"</span>, <span class="fu">format</span>(at)))</span>
+<span id="cb112-14"><a href="#cb112-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb112-15"><a href="#cb112-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb112-16"><a href="#cb112-16" aria-hidden="true" tabindex="-1"></a><span class="fu">box</span>(<span class="at">bty =</span> <span class="st">"o"</span>)</span>
+<span id="cb112-17"><a href="#cb112-17" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(opar)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-log_normal_fit_quality" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -2595,65 +2577,65 @@ Figure&nbsp;17: blablabla.
 </div>
 <p>The between-mosquito variability of the distribution of oocyst size at 7 dpi and time point <code>H00</code>:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb114"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb114-1"><a href="#cb114-1" aria-hidden="true" tabindex="-1"></a>densities <span class="ot">&lt;-</span> oocyst_size <span class="sc">|&gt;</span> </span>
-<span id="cb114-2"><a href="#cb114-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(time_point <span class="sc">==</span> <span class="st">"H00"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb114-3"><a href="#cb114-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(patient_id, mosquito_id, area) <span class="sc">|&gt;</span> </span>
-<span id="cb114-4"><a href="#cb114-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">nest</span>(<span class="at">data =</span> area) <span class="sc">|&gt;</span> </span>
-<span id="cb114-5"><a href="#cb114-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">map_int</span>(data, nrow) <span class="sc">&gt;</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb114-6"><a href="#cb114-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">density =</span> <span class="fu">map</span>(data, <span class="sc">~</span> <span class="fu">density</span>(.x<span class="sc">$</span>area, <span class="at">from =</span> <span class="dv">0</span>))) <span class="sc">|&gt;</span> </span>
-<span id="cb114-7"><a href="#cb114-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(density)</span>
-<span id="cb114-8"><a href="#cb114-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb114-9"><a href="#cb114-9" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="cn">NA</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">max</span>(<span class="fu">unlist</span>(<span class="fu">map</span>(densities, <span class="st">"x"</span>)))), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, .<span class="dv">01</span>),</span>
-<span id="cb114-10"><a href="#cb114-10" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> axis_label_oocyst_size_7dpi_0dpt, <span class="at">ylab =</span> <span class="st">"density"</span>)</span>
-<span id="cb114-11"><a href="#cb114-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb114-12"><a href="#cb114-12" aria-hidden="true" tabindex="-1"></a><span class="fu">walk</span>(densities, <span class="sc">~</span> <span class="fu">lines</span>(.x, <span class="at">col =</span> <span class="fu">adjustcolor</span>(<span class="dv">1</span>, .<span class="dv">2</span>)))</span>
-<span id="cb114-13"><a href="#cb114-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb114-14"><a href="#cb114-14" aria-hidden="true" tabindex="-1"></a>oocyst_size <span class="sc">|&gt;</span> </span>
-<span id="cb114-15"><a href="#cb114-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(time_point <span class="sc">==</span> <span class="st">"H00"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb114-16"><a href="#cb114-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(area) <span class="sc">|&gt;</span> </span>
-<span id="cb114-17"><a href="#cb114-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">density</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb114-18"><a href="#cb114-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">lines</span>(<span class="at">col =</span> <span class="dv">2</span>, <span class="at">lwd =</span> lwd_val)</span>
-<span id="cb114-19"><a href="#cb114-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb114-20"><a href="#cb114-20" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="dv">50</span>, <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb113"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb113-1"><a href="#cb113-1" aria-hidden="true" tabindex="-1"></a>densities <span class="ot">&lt;-</span> oocyst_size <span class="sc">|&gt;</span> </span>
+<span id="cb113-2"><a href="#cb113-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(time_point <span class="sc">==</span> <span class="st">"H00"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb113-3"><a href="#cb113-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(patient_id, mosquito_id, area) <span class="sc">|&gt;</span> </span>
+<span id="cb113-4"><a href="#cb113-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">nest</span>(<span class="at">data =</span> area) <span class="sc">|&gt;</span> </span>
+<span id="cb113-5"><a href="#cb113-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">map_int</span>(data, nrow) <span class="sc">&gt;</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb113-6"><a href="#cb113-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">density =</span> <span class="fu">map</span>(data, <span class="sc">~</span> <span class="fu">density</span>(.x<span class="sc">$</span>area, <span class="at">from =</span> <span class="dv">0</span>))) <span class="sc">|&gt;</span> </span>
+<span id="cb113-7"><a href="#cb113-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(density)</span>
+<span id="cb113-8"><a href="#cb113-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb113-9"><a href="#cb113-9" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="cn">NA</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">max</span>(<span class="fu">unlist</span>(<span class="fu">map</span>(densities, <span class="st">"x"</span>)))), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, .<span class="dv">01</span>),</span>
+<span id="cb113-10"><a href="#cb113-10" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> axis_label_oocyst_size_7dpi_0dpt, <span class="at">ylab =</span> <span class="st">"density"</span>)</span>
+<span id="cb113-11"><a href="#cb113-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb113-12"><a href="#cb113-12" aria-hidden="true" tabindex="-1"></a><span class="fu">walk</span>(densities, <span class="sc">~</span> <span class="fu">lines</span>(.x, <span class="at">col =</span> <span class="fu">adjustcolor</span>(<span class="dv">1</span>, .<span class="dv">2</span>)))</span>
+<span id="cb113-13"><a href="#cb113-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb113-14"><a href="#cb113-14" aria-hidden="true" tabindex="-1"></a>oocyst_size <span class="sc">|&gt;</span> </span>
+<span id="cb113-15"><a href="#cb113-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(time_point <span class="sc">==</span> <span class="st">"H00"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb113-16"><a href="#cb113-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(area) <span class="sc">|&gt;</span> </span>
+<span id="cb113-17"><a href="#cb113-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">density</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb113-18"><a href="#cb113-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">lines</span>(<span class="at">col =</span> <span class="dv">2</span>, <span class="at">lwd =</span> lwd_val)</span>
+<span id="cb113-19"><a href="#cb113-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb113-20"><a href="#cb113-20" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">v =</span> <span class="dv">50</span>, <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="theoretical_model_files/figure-html/unnamed-chunk-96-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="537"></p>
+<p><img src="theoretical_model_files/figure-html/unnamed-chunk-94-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="537"></p>
 </figure>
 </div>
 </div>
 </div>
 <p>The relationship between the mean and standard deviation of the oocyst sizes at <span class="math inline">\(t = 7\)</span> dpi and <span class="math inline">\(\tau = 0\)</span> dpt:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb115"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb115-1"><a href="#cb115-1" aria-hidden="true" tabindex="-1"></a>oo_size_mu_sd <span class="ot">&lt;-</span> oocyst_size <span class="sc">|&gt;</span> </span>
-<span id="cb115-2"><a href="#cb115-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(time_point <span class="sc">==</span> <span class="st">"H00"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb115-3"><a href="#cb115-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(patient_id, mosquito_id, area) <span class="sc">|&gt;</span> </span>
-<span id="cb115-4"><a href="#cb115-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mu   =</span> <span class="fu">mean</span>(area),</span>
-<span id="cb115-5"><a href="#cb115-5" aria-hidden="true" tabindex="-1"></a>            <span class="at">sd   =</span> <span class="fu">sd</span>(area),</span>
-<span id="cb115-6"><a href="#cb115-6" aria-hidden="true" tabindex="-1"></a>            <span class="at">n    =</span> <span class="fu">n</span>(), <span class="at">.by =</span> <span class="fu">c</span>(patient_id, mosquito_id))</span>
-<span id="cb115-7"><a href="#cb115-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb115-8"><a href="#cb115-8" aria-hidden="true" tabindex="-1"></a><span class="fu">with</span>(oo_size_mu_sd, <span class="fu">plot</span>(mu, sd, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">max</span>(mu)), <span class="at">cex =</span> <span class="fu">sqrt</span>(n), <span class="at">col =</span> <span class="dv">4</span>,</span>
-<span id="cb115-9"><a href="#cb115-9" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="fu">expression</span>(<span class="st">"mean oocyst size"</span> <span class="sc">~</span> (µm<span class="sc">^</span><span class="dv">2</span>)),</span>
-<span id="cb115-10"><a href="#cb115-10" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="fu">expression</span>(<span class="st">"standard deviation of oocyst size"</span> <span class="sc">~</span> (µm<span class="sc">^</span><span class="dv">2</span>))))</span>
-<span id="cb115-11"><a href="#cb115-11" aria-hidden="true" tabindex="-1"></a>mod <span class="ot">&lt;-</span> <span class="fu">lm</span>(sd <span class="sc">~</span> <span class="sc">-</span><span class="dv">1</span> <span class="sc">+</span> mu, oo_size_mu_sd, <span class="at">weights =</span> n)</span>
-<span id="cb115-12"><a href="#cb115-12" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(mod)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb114"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb114-1"><a href="#cb114-1" aria-hidden="true" tabindex="-1"></a>oo_size_mu_sd <span class="ot">&lt;-</span> oocyst_size <span class="sc">|&gt;</span> </span>
+<span id="cb114-2"><a href="#cb114-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(time_point <span class="sc">==</span> <span class="st">"H00"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb114-3"><a href="#cb114-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(patient_id, mosquito_id, area) <span class="sc">|&gt;</span> </span>
+<span id="cb114-4"><a href="#cb114-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mu   =</span> <span class="fu">mean</span>(area),</span>
+<span id="cb114-5"><a href="#cb114-5" aria-hidden="true" tabindex="-1"></a>            <span class="at">sd   =</span> <span class="fu">sd</span>(area),</span>
+<span id="cb114-6"><a href="#cb114-6" aria-hidden="true" tabindex="-1"></a>            <span class="at">n    =</span> <span class="fu">n</span>(), <span class="at">.by =</span> <span class="fu">c</span>(patient_id, mosquito_id))</span>
+<span id="cb114-7"><a href="#cb114-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb114-8"><a href="#cb114-8" aria-hidden="true" tabindex="-1"></a><span class="fu">with</span>(oo_size_mu_sd, <span class="fu">plot</span>(mu, sd, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">max</span>(mu)), <span class="at">cex =</span> <span class="fu">sqrt</span>(n), <span class="at">col =</span> <span class="dv">4</span>,</span>
+<span id="cb114-9"><a href="#cb114-9" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="fu">expression</span>(<span class="st">"mean oocyst size"</span> <span class="sc">~</span> (µm<span class="sc">^</span><span class="dv">2</span>)),</span>
+<span id="cb114-10"><a href="#cb114-10" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="fu">expression</span>(<span class="st">"standard deviation of oocyst size"</span> <span class="sc">~</span> (µm<span class="sc">^</span><span class="dv">2</span>))))</span>
+<span id="cb114-11"><a href="#cb114-11" aria-hidden="true" tabindex="-1"></a>mod <span class="ot">&lt;-</span> <span class="fu">lm</span>(sd <span class="sc">~</span> <span class="sc">-</span><span class="dv">1</span> <span class="sc">+</span> mu, oo_size_mu_sd, <span class="at">weights =</span> n)</span>
+<span id="cb114-12"><a href="#cb114-12" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(mod)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="theoretical_model_files/figure-html/unnamed-chunk-97-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="537"></p>
+<p><img src="theoretical_model_files/figure-html/unnamed-chunk-95-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="537"></p>
 </figure>
 </div>
 </div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb116"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb116-1"><a href="#cb116-1" aria-hidden="true" tabindex="-1"></a>(gamma_shape <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> <span class="fu">coef</span>(mod)<span class="sc">^</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb115"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb115-1"><a href="#cb115-1" aria-hidden="true" tabindex="-1"></a>(gamma_shape <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> <span class="fu">coef</span>(mod)<span class="sc">^</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>      mu 
 15.01037 </code></pre>
 </div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb118"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb118-1"><a href="#cb118-1" aria-hidden="true" tabindex="-1"></a>(log_sd <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">log</span>(<span class="dv">1</span> <span class="sc">+</span> <span class="fu">coef</span>(mod)<span class="sc">^</span><span class="dv">2</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb117"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb117-1"><a href="#cb117-1" aria-hidden="true" tabindex="-1"></a>(log_sd <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">log</span>(<span class="dv">1</span> <span class="sc">+</span> <span class="fu">coef</span>(mod)<span class="sc">^</span><span class="dv">2</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>       mu 
 0.2539593 </code></pre>
@@ -2661,35 +2643,35 @@ Figure&nbsp;17: blablabla.
 </div>
 <p>The same across all the time points:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb120"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb120-1"><a href="#cb120-1" aria-hidden="true" tabindex="-1"></a>oo_size_mu_sd <span class="ot">&lt;-</span> oocyst_size <span class="sc">|&gt;</span> </span>
-<span id="cb120-2"><a href="#cb120-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(time_point, patient_id, mosquito_id, area) <span class="sc">|&gt;</span> </span>
-<span id="cb120-3"><a href="#cb120-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mu =</span> <span class="fu">mean</span>(area),</span>
-<span id="cb120-4"><a href="#cb120-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">sd   =</span> <span class="fu">sd</span>(area),</span>
-<span id="cb120-5"><a href="#cb120-5" aria-hidden="true" tabindex="-1"></a>            <span class="at">n    =</span> <span class="fu">n</span>(), <span class="at">.by =</span> <span class="fu">c</span>(time_point, patient_id, mosquito_id))</span>
-<span id="cb120-6"><a href="#cb120-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb120-7"><a href="#cb120-7" aria-hidden="true" tabindex="-1"></a><span class="fu">with</span>(oo_size_mu_sd, <span class="fu">plot</span>(mu, sd, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">max</span>(mu)), <span class="at">cex =</span> <span class="fu">sqrt</span>(n),</span>
-<span id="cb120-8"><a href="#cb120-8" aria-hidden="true" tabindex="-1"></a>                         <span class="at">col =</span> <span class="fu">adjustcolor</span>(<span class="dv">4</span>, .<span class="dv">15</span>),</span>
-<span id="cb120-9"><a href="#cb120-9" aria-hidden="true" tabindex="-1"></a>                         <span class="at">xlab =</span> <span class="st">"mean oocyst size"</span>,</span>
-<span id="cb120-10"><a href="#cb120-10" aria-hidden="true" tabindex="-1"></a>                         <span class="at">ylab =</span> <span class="st">"standard deviation of oocyst size"</span>))</span>
-<span id="cb120-11"><a href="#cb120-11" aria-hidden="true" tabindex="-1"></a>mod <span class="ot">&lt;-</span> <span class="fu">lm</span>(sd <span class="sc">~</span> <span class="sc">-</span><span class="dv">1</span> <span class="sc">+</span> mu, oo_size_mu_sd, <span class="at">weights =</span> n)</span>
-<span id="cb120-12"><a href="#cb120-12" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(mod)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb119"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb119-1"><a href="#cb119-1" aria-hidden="true" tabindex="-1"></a>oo_size_mu_sd <span class="ot">&lt;-</span> oocyst_size <span class="sc">|&gt;</span> </span>
+<span id="cb119-2"><a href="#cb119-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(time_point, patient_id, mosquito_id, area) <span class="sc">|&gt;</span> </span>
+<span id="cb119-3"><a href="#cb119-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mu =</span> <span class="fu">mean</span>(area),</span>
+<span id="cb119-4"><a href="#cb119-4" aria-hidden="true" tabindex="-1"></a>            <span class="at">sd   =</span> <span class="fu">sd</span>(area),</span>
+<span id="cb119-5"><a href="#cb119-5" aria-hidden="true" tabindex="-1"></a>            <span class="at">n    =</span> <span class="fu">n</span>(), <span class="at">.by =</span> <span class="fu">c</span>(time_point, patient_id, mosquito_id))</span>
+<span id="cb119-6"><a href="#cb119-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb119-7"><a href="#cb119-7" aria-hidden="true" tabindex="-1"></a><span class="fu">with</span>(oo_size_mu_sd, <span class="fu">plot</span>(mu, sd, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">max</span>(mu)), <span class="at">cex =</span> <span class="fu">sqrt</span>(n),</span>
+<span id="cb119-8"><a href="#cb119-8" aria-hidden="true" tabindex="-1"></a>                         <span class="at">col =</span> <span class="fu">adjustcolor</span>(<span class="dv">4</span>, .<span class="dv">15</span>),</span>
+<span id="cb119-9"><a href="#cb119-9" aria-hidden="true" tabindex="-1"></a>                         <span class="at">xlab =</span> <span class="st">"mean oocyst size"</span>,</span>
+<span id="cb119-10"><a href="#cb119-10" aria-hidden="true" tabindex="-1"></a>                         <span class="at">ylab =</span> <span class="st">"standard deviation of oocyst size"</span>))</span>
+<span id="cb119-11"><a href="#cb119-11" aria-hidden="true" tabindex="-1"></a>mod <span class="ot">&lt;-</span> <span class="fu">lm</span>(sd <span class="sc">~</span> <span class="sc">-</span><span class="dv">1</span> <span class="sc">+</span> mu, oo_size_mu_sd, <span class="at">weights =</span> n)</span>
+<span id="cb119-12"><a href="#cb119-12" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(mod)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="theoretical_model_files/figure-html/unnamed-chunk-100-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="537"></p>
+<p><img src="theoretical_model_files/figure-html/unnamed-chunk-98-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="537"></p>
 </figure>
 </div>
 </div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb121"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb121-1"><a href="#cb121-1" aria-hidden="true" tabindex="-1"></a>(gamma_shape <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> <span class="fu">coef</span>(mod)<span class="sc">^</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb120"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb120-1"><a href="#cb120-1" aria-hidden="true" tabindex="-1"></a>(gamma_shape <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> <span class="fu">coef</span>(mod)<span class="sc">^</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>      mu 
 15.04312 </code></pre>
 </div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb123"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb123-1"><a href="#cb123-1" aria-hidden="true" tabindex="-1"></a>(log_sd <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">log</span>(<span class="dv">1</span> <span class="sc">+</span> <span class="fu">coef</span>(mod)<span class="sc">^</span><span class="dv">2</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb122"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb122-1"><a href="#cb122-1" aria-hidden="true" tabindex="-1"></a>(log_sd <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">log</span>(<span class="dv">1</span> <span class="sc">+</span> <span class="fu">coef</span>(mod)<span class="sc">^</span><span class="dv">2</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>       mu 
 0.2536914 </code></pre>
@@ -2699,64 +2681,81 @@ Figure&nbsp;17: blablabla.
 <section id="fitting-a-eip-only-model" class="level3" data-number="9.2">
 <h3 data-number="9.2" class="anchored" data-anchor-id="fitting-a-eip-only-model"><span class="header-section-number">9.2</span> Fitting a EIP-only model</h3>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb125"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb125-1"><a href="#cb125-1" aria-hidden="true" tabindex="-1"></a>oocyst_size2 <span class="ot">&lt;-</span> oocyst_size <span class="sc">|&gt;</span> </span>
-<span id="cb125-2"><a href="#cb125-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter_out</span>(time_point <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Unfed"</span>, <span class="st">"Control"</span>)) <span class="sc">|&gt;</span> </span>
-<span id="cb125-3"><a href="#cb125-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(treatment <span class="sc">==</span> <span class="st">"AL+AP"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb125-4"><a href="#cb125-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(patient_id, mosquito_id, time_point, area) <span class="sc">|&gt;</span> </span>
-<span id="cb125-5"><a href="#cb125-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">na.exclude</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb124"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb124-1"><a href="#cb124-1" aria-hidden="true" tabindex="-1"></a>oocyst_size2 <span class="ot">&lt;-</span> oocyst_size <span class="sc">|&gt;</span> </span>
+<span id="cb124-2"><a href="#cb124-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter_out</span>(time_point <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Unfed"</span>, <span class="st">"Control"</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb124-3"><a href="#cb124-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(treatment <span class="sc">==</span> <span class="st">"AL+AP"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb124-4"><a href="#cb124-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(patient_id, mosquito_id, time_point, area) <span class="sc">|&gt;</span> </span>
+<span id="cb124-5"><a href="#cb124-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">na.exclude</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb126"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb126-1"><a href="#cb126-1" aria-hidden="true" tabindex="-1"></a>oocyst_count <span class="ot">&lt;-</span> <span class="st">"ASAAP4b_oocyst2.txt"</span> <span class="sc">|&gt;</span></span>
-<span id="cb126-2"><a href="#cb126-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">read_table2</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb126-3"><a href="#cb126-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">time_point =</span> time_points,</span>
-<span id="cb126-4"><a href="#cb126-4" aria-hidden="true" tabindex="-1"></a>         <span class="at">count      =</span> total_oocysts) <span class="sc">|&gt;</span> </span>
-<span id="cb126-5"><a href="#cb126-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(time_point, <span class="sc">~</span> <span class="fu">case_when</span>(.x <span class="sc">==</span> <span class="st">"H0"</span> <span class="sc">~</span> <span class="st">"H00"</span>,</span>
-<span id="cb126-6"><a href="#cb126-6" aria-hidden="true" tabindex="-1"></a>                                        .x <span class="sc">==</span> <span class="st">"H5"</span> <span class="sc">~</span> <span class="st">"H05"</span>,</span>
-<span id="cb126-7"><a href="#cb126-7" aria-hidden="true" tabindex="-1"></a>                                        .x <span class="sc">==</span> <span class="st">"D5"</span> <span class="sc">~</span> <span class="st">"D05"</span>,</span>
-<span id="cb126-8"><a href="#cb126-8" aria-hidden="true" tabindex="-1"></a>                                        .x <span class="sc">==</span> <span class="st">"D7"</span> <span class="sc">~</span> <span class="st">"D07"</span>, <span class="at">.default =</span> .x)),</span>
-<span id="cb126-9"><a href="#cb126-9" aria-hidden="true" tabindex="-1"></a>         <span class="at">treatment =</span> <span class="fu">case_when</span>(patient_id <span class="sc">%in%</span> placebo <span class="sc">~</span> <span class="st">"AL+Placebo"</span>,</span>
-<span id="cb126-10"><a href="#cb126-10" aria-hidden="true" tabindex="-1"></a>                               <span class="at">.default =</span> <span class="st">"AL+AP"</span>)) <span class="sc">|&gt;</span> </span>
-<span id="cb126-11"><a href="#cb126-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(treatment, patient_id, time_point, day_of_dissection, count)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb125"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb125-1"><a href="#cb125-1" aria-hidden="true" tabindex="-1"></a>oocyst_count <span class="ot">&lt;-</span> <span class="st">"ASAAP4b_oocyst2.txt"</span> <span class="sc">|&gt;</span></span>
+<span id="cb125-2"><a href="#cb125-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">read_table2</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb125-3"><a href="#cb125-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">time_point =</span> time_points,</span>
+<span id="cb125-4"><a href="#cb125-4" aria-hidden="true" tabindex="-1"></a>         <span class="at">count      =</span> total_oocysts) <span class="sc">|&gt;</span> </span>
+<span id="cb125-5"><a href="#cb125-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="fu">across</span>(time_point, <span class="sc">~</span> <span class="fu">case_when</span>(.x <span class="sc">==</span> <span class="st">"H0"</span> <span class="sc">~</span> <span class="st">"H00"</span>,</span>
+<span id="cb125-6"><a href="#cb125-6" aria-hidden="true" tabindex="-1"></a>                                        .x <span class="sc">==</span> <span class="st">"H5"</span> <span class="sc">~</span> <span class="st">"H05"</span>,</span>
+<span id="cb125-7"><a href="#cb125-7" aria-hidden="true" tabindex="-1"></a>                                        .x <span class="sc">==</span> <span class="st">"D5"</span> <span class="sc">~</span> <span class="st">"D05"</span>,</span>
+<span id="cb125-8"><a href="#cb125-8" aria-hidden="true" tabindex="-1"></a>                                        .x <span class="sc">==</span> <span class="st">"D7"</span> <span class="sc">~</span> <span class="st">"D07"</span>, <span class="at">.default =</span> .x)),</span>
+<span id="cb125-9"><a href="#cb125-9" aria-hidden="true" tabindex="-1"></a>         <span class="at">treatment =</span> <span class="fu">case_when</span>(patient_id <span class="sc">%in%</span> placebo <span class="sc">~</span> <span class="st">"AL+Placebo"</span>,</span>
+<span id="cb125-10"><a href="#cb125-10" aria-hidden="true" tabindex="-1"></a>                               <span class="at">.default =</span> <span class="st">"AL+AP"</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb125-11"><a href="#cb125-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(treatment, patient_id, time_point, day_of_dissection, count)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb127"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb127-1"><a href="#cb127-1" aria-hidden="true" tabindex="-1"></a>oocyst_count2 <span class="ot">&lt;-</span> oocyst_count <span class="sc">|&gt;</span> </span>
-<span id="cb127-2"><a href="#cb127-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter_out</span>(time_point <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Unfed"</span>, <span class="st">"Control"</span>)) <span class="sc">|&gt;</span> </span>
-<span id="cb127-3"><a href="#cb127-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(day_of_dissection <span class="sc">==</span> <span class="st">"7dpi"</span>, treatment <span class="sc">==</span> <span class="st">"AL+AP"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb127-4"><a href="#cb127-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(patient_id, time_point, count) <span class="sc">|&gt;</span> </span>
-<span id="cb127-5"><a href="#cb127-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">na.exclude</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb126"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb126-1"><a href="#cb126-1" aria-hidden="true" tabindex="-1"></a>oocyst_count2 <span class="ot">&lt;-</span> oocyst_count <span class="sc">|&gt;</span> </span>
+<span id="cb126-2"><a href="#cb126-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter_out</span>(time_point <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Unfed"</span>, <span class="st">"Control"</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb126-3"><a href="#cb126-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(day_of_dissection <span class="sc">==</span> <span class="st">"7dpi"</span>, treatment <span class="sc">==</span> <span class="st">"AL+AP"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb126-4"><a href="#cb126-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(patient_id, time_point, count) <span class="sc">|&gt;</span> </span>
+<span id="cb126-5"><a href="#cb126-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">na.exclude</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Fitting a model with patient and timepoint as fixed effects:</p>
 <p>Takes 3h36’40” on the M2:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb128"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb128-1"><a href="#cb128-1" aria-hidden="true" tabindex="-1"></a>fit_patient_x_timepoint_fixed <span class="ot">&lt;-</span> <span class="fu">readRDScache</span>(<span class="st">"fit_patient_x_timepoint_fixed.rds"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb127"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb127-1"><a href="#cb127-1" aria-hidden="true" tabindex="-1"></a>fit_patient_x_timepoint_fixed <span class="ot">&lt;-</span> <span class="fu">readRDScache</span>(<span class="st">"fit_patient_x_timepoint_fixed.rds"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>A hash table:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb129"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb129-1"><a href="#cb129-1" aria-hidden="true" tabindex="-1"></a>hours <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">5</span>, <span class="dv">48</span>, <span class="dv">72</span>)</span>
-<span id="cb129-2"><a href="#cb129-2" aria-hidden="true" tabindex="-1"></a>days <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">14</span>, <span class="dv">28</span>)</span>
-<span id="cb129-3"><a href="#cb129-3" aria-hidden="true" tabindex="-1"></a>hash <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">setNames</span>(hours, <span class="fu">sprintf</span>(<span class="st">"H%02d"</span>, hours)),</span>
-<span id="cb129-4"><a href="#cb129-4" aria-hidden="true" tabindex="-1"></a>          <span class="fu">setNames</span>(<span class="dv">24</span> <span class="sc">*</span> days, <span class="fu">sprintf</span>(<span class="st">"D%02d"</span>, days)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb128"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb128-1"><a href="#cb128-1" aria-hidden="true" tabindex="-1"></a>hours <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">5</span>, <span class="dv">48</span>, <span class="dv">72</span>)</span>
+<span id="cb128-2"><a href="#cb128-2" aria-hidden="true" tabindex="-1"></a>days <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">7</span>, <span class="dv">14</span>, <span class="dv">28</span>)</span>
+<span id="cb128-3"><a href="#cb128-3" aria-hidden="true" tabindex="-1"></a>hash <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">setNames</span>(hours, <span class="fu">sprintf</span>(<span class="st">"H%02d"</span>, hours)),</span>
+<span id="cb128-4"><a href="#cb128-4" aria-hidden="true" tabindex="-1"></a>          <span class="fu">setNames</span>(<span class="dv">24</span> <span class="sc">*</span> days, <span class="fu">sprintf</span>(<span class="st">"D%02d"</span>, days)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>The new <span class="math inline">\(\gamma\)</span> data:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb130"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb130-1"><a href="#cb130-1" aria-hidden="true" tabindex="-1"></a>gamma_data2 <span class="ot">&lt;-</span> fit_patient_x_timepoint_fixed <span class="sc">|&gt;</span> </span>
-<span id="cb130-2"><a href="#cb130-2" aria-hidden="true" tabindex="-1"></a>  magrittr<span class="sc">::</span><span class="fu">use_series</span>(patient_effects) <span class="sc">|&gt;</span> </span>
-<span id="cb130-3"><a href="#cb130-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">t =</span> hash[<span class="fu">as.character</span>(time_point)]) <span class="sc">|&gt;</span> </span>
-<span id="cb130-4"><a href="#cb130-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(t, size_reduction) <span class="sc">|&gt;</span> </span>
-<span id="cb130-5"><a href="#cb130-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(t <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb130-6"><a href="#cb130-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">value =</span> size_reduction) <span class="sc">|&gt;</span> </span>
-<span id="cb130-7"><a href="#cb130-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(t)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb129"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb129-1"><a href="#cb129-1" aria-hidden="true" tabindex="-1"></a>gamma_data2 <span class="ot">&lt;-</span> fit_patient_x_timepoint_fixed <span class="sc">|&gt;</span> </span>
+<span id="cb129-2"><a href="#cb129-2" aria-hidden="true" tabindex="-1"></a>  magrittr<span class="sc">::</span><span class="fu">use_series</span>(patient_effects) <span class="sc">|&gt;</span> </span>
+<span id="cb129-3"><a href="#cb129-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">t =</span> hash[<span class="fu">as.character</span>(time_point)]) <span class="sc">|&gt;</span> </span>
+<span id="cb129-4"><a href="#cb129-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(t, size_reduction) <span class="sc">|&gt;</span> </span>
+<span id="cb129-5"><a href="#cb129-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(t <span class="sc">&gt;</span> <span class="dv">0</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb129-6"><a href="#cb129-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">value =</span> size_reduction) <span class="sc">|&gt;</span> </span>
+<span id="cb129-7"><a href="#cb129-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(t)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Takes 12” on the M2:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb131"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb131-1"><a href="#cb131-1" aria-hidden="true" tabindex="-1"></a>gamma_fit4dpi2 <span class="ot">&lt;-</span> <span class="fu">with</span>(gamma_data2, <span class="fu">calibrate4dpi</span>(t, value))</span>
-<span id="cb131-2"><a href="#cb131-2" aria-hidden="true" tabindex="-1"></a>gamma3 <span class="ot">&lt;-</span> <span class="fu">with</span>(<span class="fu">as.list</span>(gamma_fit4dpi2), <span class="fu">make_effect</span>(A, k, d, d <span class="sc">/</span> <span class="dv">3</span>))</span>
-<span id="cb131-3"><a href="#cb131-3" aria-hidden="true" tabindex="-1"></a>gamma_model_4dpi2 <span class="ot">&lt;-</span> <span class="fu">boot_calibration_4dpi</span>(gamma_data2)</span>
-<span id="cb131-4"><a href="#cb131-4" aria-hidden="true" tabindex="-1"></a>gamma_trajectories2 <span class="ot">&lt;-</span> <span class="fu">trajectories</span>(gamma_model_4dpi2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb130"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb130-1"><a href="#cb130-1" aria-hidden="true" tabindex="-1"></a>gamma_fit4dpi2 <span class="ot">&lt;-</span> <span class="fu">with</span>(gamma_data2, <span class="fu">calibrate4dpi</span>(t, value))</span>
+<span id="cb130-2"><a href="#cb130-2" aria-hidden="true" tabindex="-1"></a>gamma3 <span class="ot">&lt;-</span> <span class="fu">with</span>(<span class="fu">as.list</span>(gamma_fit4dpi2), <span class="fu">make_effect</span>(A, k, d, d <span class="sc">/</span> <span class="dv">3</span>))</span>
+<span id="cb130-3"><a href="#cb130-3" aria-hidden="true" tabindex="-1"></a>gamma_model_4dpi2 <span class="ot">&lt;-</span> <span class="fu">boot_calibration_4dpi</span>(gamma_data2)</span>
+<span id="cb130-4"><a href="#cb130-4" aria-hidden="true" tabindex="-1"></a>gamma_trajectories2 <span class="ot">&lt;-</span> <span class="fu">trajectories</span>(gamma_model_4dpi2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb132"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb132-1"><a href="#cb132-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_data_model</span>(gamma_data2, gamma3, gamma_trajectories2,</span>
-<span id="cb132-2"><a href="#cb132-2" aria-hidden="true" tabindex="-1"></a>                <span class="fu">expression</span>(<span class="st">"reduction"</span> <span class="sc">~</span> gamma <span class="sc">~</span> <span class="st">"of the oocyst size at 7 dpi"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb131"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb131-1"><a href="#cb131-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_data_model</span>(gamma_data2, gamma3, gamma_trajectories2,</span>
+<span id="cb131-2"><a href="#cb131-2" aria-hidden="true" tabindex="-1"></a>                <span class="fu">expression</span>(<span class="st">"reduction"</span> <span class="sc">~</span> gamma <span class="sc">~</span> <span class="st">"of the oocyst size at 7 dpi"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="theoretical_model_files/figure-html/unnamed-chunk-109-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="537"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Detection curve:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb132"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb132-1"><a href="#cb132-1" aria-hidden="true" tabindex="-1"></a>detection <span class="ot">&lt;-</span> <span class="cf">function</span>(x, d50, b) <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> <span class="fu">exp</span>(<span class="sc">-</span>b <span class="sc">*</span> (<span class="fu">log</span>(x) <span class="sc">-</span> <span class="fu">log</span>(d50))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb133"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb133-1"><a href="#cb133-1" aria-hidden="true" tabindex="-1"></a>xs <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1000</span>, <span class="at">le =</span> <span class="dv">512</span>)</span>
+<span id="cb133-2"><a href="#cb133-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(xs, <span class="fu">with</span>(fit_patient_x_timepoint_fixed, <span class="fu">detection</span>(xs, d50, b)),</span>
+<span id="cb133-3"><a href="#cb133-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">ylim =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>, <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> <span class="dv">4</span>,</span>
+<span id="cb133-4"><a href="#cb133-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"oocyst size"</span>, <span class="at">ylab =</span> <span class="st">"probability of detection"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -2765,61 +2764,44 @@ Figure&nbsp;17: blablabla.
 </div>
 </div>
 </div>
-<p>Detection curve:</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb133"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb133-1"><a href="#cb133-1" aria-hidden="true" tabindex="-1"></a>detection <span class="ot">&lt;-</span> <span class="cf">function</span>(x, d50, b) <span class="dv">1</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> <span class="fu">exp</span>(<span class="sc">-</span>b <span class="sc">*</span> (<span class="fu">log</span>(x) <span class="sc">-</span> <span class="fu">log</span>(d50))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb134"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb134-1"><a href="#cb134-1" aria-hidden="true" tabindex="-1"></a>xs <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1000</span>, <span class="at">le =</span> <span class="dv">512</span>)</span>
-<span id="cb134-2"><a href="#cb134-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(xs, <span class="fu">with</span>(fit_patient_x_timepoint_fixed, <span class="fu">detection</span>(xs, d50, b)),</span>
-<span id="cb134-3"><a href="#cb134-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">ylim =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>, <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> <span class="dv">4</span>,</span>
-<span id="cb134-4"><a href="#cb134-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"oocyst size"</span>, <span class="at">ylab =</span> <span class="st">"probability of detection"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="theoretical_model_files/figure-html/unnamed-chunk-113-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="537"></p>
-</figure>
-</div>
-</div>
-</div>
 </section>
 <section id="new-figures" class="level3" data-number="9.3">
 <h3 data-number="9.3" class="anchored" data-anchor-id="new-figures"><span class="header-section-number">9.3</span> New figures</h3>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb135"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb135-1"><a href="#cb135-1" aria-hidden="true" tabindex="-1"></a>make_it_EIP_only <span class="ot">&lt;-</span> <span class="cf">function</span>(f, <span class="at">new_gamma =</span> gamma3) {</span>
-<span id="cb135-2"><a href="#cb135-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">function</span>(...) <span class="fu">f</span>(..., <span class="at">alpha =</span> no_effect, <span class="at">beta =</span> no_effect, <span class="at">gamma =</span> new_gamma)</span>
-<span id="cb135-3"><a href="#cb135-3" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb134"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb134-1"><a href="#cb134-1" aria-hidden="true" tabindex="-1"></a>make_it_EIP_only <span class="ot">&lt;-</span> <span class="cf">function</span>(f, <span class="at">new_gamma =</span> gamma3) {</span>
+<span id="cb134-2"><a href="#cb134-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">function</span>(...) <span class="fu">f</span>(..., <span class="at">alpha =</span> no_effect, <span class="at">beta =</span> no_effect, <span class="at">gamma =</span> new_gamma)</span>
+<span id="cb134-3"><a href="#cb134-3" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb136"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb136-1"><a href="#cb136-1" aria-hidden="true" tabindex="-1"></a>mass_treatment_EIP_only <span class="ot">&lt;-</span> <span class="fu">make_it_EIP_only</span>(mass_treatment)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb135"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb135-1"><a href="#cb135-1" aria-hidden="true" tabindex="-1"></a>mass_treatment_EIP_only <span class="ot">&lt;-</span> <span class="fu">make_it_EIP_only</span>(mass_treatment)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Takes 23” on the M2:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb137"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb137-1"><a href="#cb137-1" aria-hidden="true" tabindex="-1"></a>mtreat1_EIP_only <span class="ot">&lt;-</span> <span class="fu">mass_treatment_EIP_only</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb136"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb136-1"><a href="#cb136-1" aria-hidden="true" tabindex="-1"></a>mtreat1_EIP_only <span class="ot">&lt;-</span> <span class="fu">mass_treatment_EIP_only</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb138"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb138-1"><a href="#cb138-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_mass_treatment</span>(mtreat1_EIP_only)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb137"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb137-1"><a href="#cb137-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_mass_treatment</span>(mtreat1_EIP_only)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="theoretical_model_files/figure-html/unnamed-chunk-118-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="537"></p>
+<p><img src="theoretical_model_files/figure-html/unnamed-chunk-116-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="537"></p>
 </figure>
 </div>
 </div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb139"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb139-1"><a href="#cb139-1" aria-hidden="true" tabindex="-1"></a>treatment_infected_EIP_only <span class="ot">&lt;-</span> <span class="fu">make_it_EIP_only</span>(treatment_infected)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb138"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb138-1"><a href="#cb138-1" aria-hidden="true" tabindex="-1"></a>treatment_infected_EIP_only <span class="ot">&lt;-</span> <span class="fu">make_it_EIP_only</span>(treatment_infected)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Takes 7’30” on the M2:</p>
+<p>Takes 7’14” on the M2:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb140"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb140-1"><a href="#cb140-1" aria-hidden="true" tabindex="-1"></a>treati1_EIP_only <span class="ot">&lt;-</span> <span class="fu">treatment_infected_EIP_only</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb139"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb139-1"><a href="#cb139-1" aria-hidden="true" tabindex="-1"></a>treati1_EIP_only <span class="ot">&lt;-</span> <span class="fu">treatment_infected_EIP_only</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb141"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb141-1"><a href="#cb141-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_treatment_infected</span>(treati1_EIP_only, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">100</span>), <span class="at">ylim =</span> <span class="fu">c</span>(.<span class="dv">9</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb140"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb140-1"><a href="#cb140-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_treatment_infected</span>(treati1_EIP_only, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">100</span>), <span class="at">ylim =</span> <span class="fu">c</span>(.<span class="dv">9</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="theoretical_model_files/figure-html/unnamed-chunk-122-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="537"></p>
+<p><img src="theoretical_model_files/figure-html/unnamed-chunk-120-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="537"></p>
 </figure>
 </div>
 </div>
@@ -2832,65 +2814,65 @@ Figure&nbsp;17: blablabla.
 <h3 data-number="10.1" class="anchored" data-anchor-id="mass-treatment-2"><span class="header-section-number">10.1</span> Mass treatment</h3>
 <p>Preparing the data for the plots:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb142"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb142-1"><a href="#cb142-1" aria-hidden="true" tabindex="-1"></a>data_preparation <span class="ot">&lt;-</span> <span class="cf">function</span>(original, n14, a05, mu10, mu18) {</span>
-<span id="cb142-2"><a href="#cb142-2" aria-hidden="true" tabindex="-1"></a>  original <span class="ot">&lt;-</span> <span class="fu">filter_out</span>(original, p <span class="sc">&lt;</span> <span class="dv">1</span>)</span>
-<span id="cb142-3"><a href="#cb142-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">n_effect  =</span> <span class="fu">bind_rows</span>(<span class="fu">mutate</span>(original, <span class="at">n =</span> <span class="dv">10</span>),  <span class="fu">mutate</span>(n14, <span class="at">n =</span> <span class="dv">14</span>)),</span>
-<span id="cb142-4"><a href="#cb142-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">a_effect  =</span> <span class="fu">bind_rows</span>(<span class="fu">mutate</span>(original, <span class="at">a =</span> <span class="fl">0.3</span>), <span class="fu">mutate</span>(a05, <span class="at">a =</span> <span class="fl">0.5</span>)),</span>
-<span id="cb142-5"><a href="#cb142-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">mu_effect =</span> <span class="fu">bind_rows</span>(<span class="fu">mutate</span>(original, <span class="at">mu =</span> <span class="dv">14</span>), <span class="fu">mutate</span>(mu10, <span class="at">mu =</span> <span class="dv">10</span>),</span>
-<span id="cb142-6"><a href="#cb142-6" aria-hidden="true" tabindex="-1"></a>                                                        <span class="fu">mutate</span>(mu18, <span class="at">mu =</span> <span class="dv">18</span>)))</span>
-<span id="cb142-7"><a href="#cb142-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb141"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb141-1"><a href="#cb141-1" aria-hidden="true" tabindex="-1"></a>data_preparation <span class="ot">&lt;-</span> <span class="cf">function</span>(original, n14, a05, mu10, mu18) {</span>
+<span id="cb141-2"><a href="#cb141-2" aria-hidden="true" tabindex="-1"></a>  original <span class="ot">&lt;-</span> <span class="fu">filter_out</span>(original, p <span class="sc">&lt;</span> <span class="dv">1</span>)</span>
+<span id="cb141-3"><a href="#cb141-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">n_effect  =</span> <span class="fu">bind_rows</span>(<span class="fu">mutate</span>(original, <span class="at">n =</span> <span class="dv">10</span>),  <span class="fu">mutate</span>(n14, <span class="at">n =</span> <span class="dv">14</span>)),</span>
+<span id="cb141-4"><a href="#cb141-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">a_effect  =</span> <span class="fu">bind_rows</span>(<span class="fu">mutate</span>(original, <span class="at">a =</span> <span class="fl">0.3</span>), <span class="fu">mutate</span>(a05, <span class="at">a =</span> <span class="fl">0.5</span>)),</span>
+<span id="cb141-5"><a href="#cb141-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">mu_effect =</span> <span class="fu">bind_rows</span>(<span class="fu">mutate</span>(original, <span class="at">mu =</span> <span class="dv">14</span>), <span class="fu">mutate</span>(mu10, <span class="at">mu =</span> <span class="dv">10</span>),</span>
+<span id="cb141-6"><a href="#cb141-6" aria-hidden="true" tabindex="-1"></a>                                                        <span class="fu">mutate</span>(mu18, <span class="at">mu =</span> <span class="dv">18</span>)))</span>
+<span id="cb141-7"><a href="#cb141-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb143"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb143-1"><a href="#cb143-1" aria-hidden="true" tabindex="-1"></a>plot_treatment_sensitivity <span class="ot">&lt;-</span> <span class="cf">function</span>(plot_treatment_frame, <span class="at">y =</span> m,</span>
-<span id="cb143-2"><a href="#cb143-2" aria-hidden="true" tabindex="-1"></a>                                            n_effect, a_effect, mu_effect,</span>
-<span id="cb143-3"><a href="#cb143-3" aria-hidden="true" tabindex="-1"></a>                                            <span class="at">location =</span> <span class="st">"bottomleft"</span>) {</span>
-<span id="cb143-4"><a href="#cb143-4" aria-hidden="true" tabindex="-1"></a>  cols <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>)</span>
-<span id="cb143-5"><a href="#cb143-5" aria-hidden="true" tabindex="-1"></a>  add_lines <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
-<span id="cb143-6"><a href="#cb143-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">walk2</span>(x, cols, <span class="sc">~</span> <span class="fu">lines</span>(<span class="fu">pull</span>(.x, {{ y }}), .x<span class="sc">$</span>reduction, <span class="at">col =</span> .y, <span class="at">lwd =</span> lwd_val))</span>
-<span id="cb143-7"><a href="#cb143-7" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb143-8"><a href="#cb143-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb143-9"><a href="#cb143-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_treatment_frame</span>(n_effect)</span>
-<span id="cb143-10"><a href="#cb143-10" aria-hidden="true" tabindex="-1"></a>  n_effect <span class="sc">|&gt;</span> </span>
-<span id="cb143-11"><a href="#cb143-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_split</span>(n) <span class="sc">|&gt;</span> </span>
-<span id="cb143-12"><a href="#cb143-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">add_lines</span>()</span>
-<span id="cb143-13"><a href="#cb143-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">legend</span>(location, <span class="at">legend =</span> <span class="fu">paste</span>(<span class="st">"n ="</span>, <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">14</span>), <span class="st">"days"</span>),</span>
-<span id="cb143-14"><a href="#cb143-14" aria-hidden="true" tabindex="-1"></a>         <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> cols)</span>
-<span id="cb143-15"><a href="#cb143-15" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb143-16"><a href="#cb143-16" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb143-17"><a href="#cb143-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_treatment_frame</span>(a_effect)</span>
-<span id="cb143-18"><a href="#cb143-18" aria-hidden="true" tabindex="-1"></a>  a_effect <span class="sc">|&gt;</span> </span>
-<span id="cb143-19"><a href="#cb143-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_split</span>(a) <span class="sc">|&gt;</span> </span>
-<span id="cb143-20"><a href="#cb143-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">add_lines</span>()</span>
-<span id="cb143-21"><a href="#cb143-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">legend</span>(location, <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> cols,</span>
-<span id="cb143-22"><a href="#cb143-22" aria-hidden="true" tabindex="-1"></a>         <span class="at">legend =</span> <span class="fu">as.expression</span>(<span class="fu">map</span>(<span class="dv">3</span><span class="sc">:</span><span class="dv">2</span>,</span>
-<span id="cb143-23"><a href="#cb143-23" aria-hidden="true" tabindex="-1"></a>                                    <span class="sc">~</span> <span class="fu">bquote</span>(a <span class="sc">==</span> <span class="dv">1</span><span class="sc">/</span>.(.x) <span class="sc">~</span> <span class="fu">plain</span>(day)<span class="sc">^</span>{<span class="sc">-</span><span class="dv">1</span>}))))</span>
-<span id="cb143-24"><a href="#cb143-24" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb143-25"><a href="#cb143-25" aria-hidden="true" tabindex="-1"></a>  cols <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">4</span>)</span>
-<span id="cb143-26"><a href="#cb143-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_treatment_frame</span>(mu_effect)</span>
-<span id="cb143-27"><a href="#cb143-27" aria-hidden="true" tabindex="-1"></a>  mu_effect <span class="sc">|&gt;</span> </span>
-<span id="cb143-28"><a href="#cb143-28" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(mu) <span class="sc">|&gt;</span> </span>
-<span id="cb143-29"><a href="#cb143-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_split</span>(mu) <span class="sc">|&gt;</span> </span>
-<span id="cb143-30"><a href="#cb143-30" aria-hidden="true" tabindex="-1"></a>    <span class="fu">add_lines</span>()</span>
-<span id="cb143-31"><a href="#cb143-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">legend</span>(location, <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> cols,</span>
-<span id="cb143-32"><a href="#cb143-32" aria-hidden="true" tabindex="-1"></a>         <span class="at">legend =</span> <span class="fu">as.expression</span>(<span class="fu">map</span>(<span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">14</span>, <span class="dv">18</span>),</span>
-<span id="cb143-33"><a href="#cb143-33" aria-hidden="true" tabindex="-1"></a>                                    <span class="sc">~</span> <span class="fu">bquote</span>(mu <span class="sc">==</span> <span class="dv">1</span><span class="sc">/</span>.(.x) <span class="sc">~</span> <span class="fu">plain</span>(day)<span class="sc">^</span>{<span class="sc">-</span><span class="dv">1</span>}))))</span>
-<span id="cb143-34"><a href="#cb143-34" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb142"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb142-1"><a href="#cb142-1" aria-hidden="true" tabindex="-1"></a>plot_treatment_sensitivity <span class="ot">&lt;-</span> <span class="cf">function</span>(plot_treatment_frame, <span class="at">y =</span> m,</span>
+<span id="cb142-2"><a href="#cb142-2" aria-hidden="true" tabindex="-1"></a>                                            n_effect, a_effect, mu_effect,</span>
+<span id="cb142-3"><a href="#cb142-3" aria-hidden="true" tabindex="-1"></a>                                            <span class="at">location =</span> <span class="st">"bottomleft"</span>) {</span>
+<span id="cb142-4"><a href="#cb142-4" aria-hidden="true" tabindex="-1"></a>  cols <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>)</span>
+<span id="cb142-5"><a href="#cb142-5" aria-hidden="true" tabindex="-1"></a>  add_lines <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb142-6"><a href="#cb142-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">walk2</span>(x, cols, <span class="sc">~</span> <span class="fu">lines</span>(<span class="fu">pull</span>(.x, {{ y }}), .x<span class="sc">$</span>reduction, <span class="at">col =</span> .y, <span class="at">lwd =</span> lwd_val))</span>
+<span id="cb142-7"><a href="#cb142-7" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb142-8"><a href="#cb142-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb142-9"><a href="#cb142-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_treatment_frame</span>(n_effect)</span>
+<span id="cb142-10"><a href="#cb142-10" aria-hidden="true" tabindex="-1"></a>  n_effect <span class="sc">|&gt;</span> </span>
+<span id="cb142-11"><a href="#cb142-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_split</span>(n) <span class="sc">|&gt;</span> </span>
+<span id="cb142-12"><a href="#cb142-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">add_lines</span>()</span>
+<span id="cb142-13"><a href="#cb142-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">legend</span>(location, <span class="at">legend =</span> <span class="fu">paste</span>(<span class="st">"n ="</span>, <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">14</span>), <span class="st">"days"</span>),</span>
+<span id="cb142-14"><a href="#cb142-14" aria-hidden="true" tabindex="-1"></a>         <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> cols)</span>
+<span id="cb142-15"><a href="#cb142-15" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb142-16"><a href="#cb142-16" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb142-17"><a href="#cb142-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_treatment_frame</span>(a_effect)</span>
+<span id="cb142-18"><a href="#cb142-18" aria-hidden="true" tabindex="-1"></a>  a_effect <span class="sc">|&gt;</span> </span>
+<span id="cb142-19"><a href="#cb142-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_split</span>(a) <span class="sc">|&gt;</span> </span>
+<span id="cb142-20"><a href="#cb142-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">add_lines</span>()</span>
+<span id="cb142-21"><a href="#cb142-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">legend</span>(location, <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> cols,</span>
+<span id="cb142-22"><a href="#cb142-22" aria-hidden="true" tabindex="-1"></a>         <span class="at">legend =</span> <span class="fu">as.expression</span>(<span class="fu">map</span>(<span class="dv">3</span><span class="sc">:</span><span class="dv">2</span>,</span>
+<span id="cb142-23"><a href="#cb142-23" aria-hidden="true" tabindex="-1"></a>                                    <span class="sc">~</span> <span class="fu">bquote</span>(a <span class="sc">==</span> <span class="dv">1</span><span class="sc">/</span>.(.x) <span class="sc">~</span> <span class="fu">plain</span>(day)<span class="sc">^</span>{<span class="sc">-</span><span class="dv">1</span>}))))</span>
+<span id="cb142-24"><a href="#cb142-24" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb142-25"><a href="#cb142-25" aria-hidden="true" tabindex="-1"></a>  cols <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">4</span>)</span>
+<span id="cb142-26"><a href="#cb142-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_treatment_frame</span>(mu_effect)</span>
+<span id="cb142-27"><a href="#cb142-27" aria-hidden="true" tabindex="-1"></a>  mu_effect <span class="sc">|&gt;</span> </span>
+<span id="cb142-28"><a href="#cb142-28" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(mu) <span class="sc">|&gt;</span> </span>
+<span id="cb142-29"><a href="#cb142-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_split</span>(mu) <span class="sc">|&gt;</span> </span>
+<span id="cb142-30"><a href="#cb142-30" aria-hidden="true" tabindex="-1"></a>    <span class="fu">add_lines</span>()</span>
+<span id="cb142-31"><a href="#cb142-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">legend</span>(location, <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> cols,</span>
+<span id="cb142-32"><a href="#cb142-32" aria-hidden="true" tabindex="-1"></a>         <span class="at">legend =</span> <span class="fu">as.expression</span>(<span class="fu">map</span>(<span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">14</span>, <span class="dv">18</span>),</span>
+<span id="cb142-33"><a href="#cb142-33" aria-hidden="true" tabindex="-1"></a>                                    <span class="sc">~</span> <span class="fu">bquote</span>(mu <span class="sc">==</span> <span class="dv">1</span><span class="sc">/</span>.(.x) <span class="sc">~</span> <span class="fu">plain</span>(day)<span class="sc">^</span>{<span class="sc">-</span><span class="dv">1</span>}))))</span>
+<span id="cb142-34"><a href="#cb142-34" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Takes 2’16” on the M2:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb144"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb144-1"><a href="#cb144-1" aria-hidden="true" tabindex="-1"></a>mtreat1n14 <span class="ot">&lt;-</span> <span class="fu">mass_treatment</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">n =</span> <span class="dv">14</span>)</span>
-<span id="cb144-2"><a href="#cb144-2" aria-hidden="true" tabindex="-1"></a>mtreat1a05 <span class="ot">&lt;-</span> <span class="fu">mass_treatment</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">a =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
-<span id="cb144-3"><a href="#cb144-3" aria-hidden="true" tabindex="-1"></a>mtreat1mu10 <span class="ot">&lt;-</span> <span class="fu">mass_treatment</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">mu =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">10</span>)</span>
-<span id="cb144-4"><a href="#cb144-4" aria-hidden="true" tabindex="-1"></a>mtreat1mu18 <span class="ot">&lt;-</span> <span class="fu">mass_treatment</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">mu =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">18</span>)</span>
-<span id="cb144-5"><a href="#cb144-5" aria-hidden="true" tabindex="-1"></a>mtreat1_EIP_only_n14 <span class="ot">&lt;-</span> <span class="fu">mass_treatment_EIP_only</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">n =</span> <span class="dv">14</span>)</span>
-<span id="cb144-6"><a href="#cb144-6" aria-hidden="true" tabindex="-1"></a>mtreat1_EIP_only_a05 <span class="ot">&lt;-</span> <span class="fu">mass_treatment_EIP_only</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">a =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
-<span id="cb144-7"><a href="#cb144-7" aria-hidden="true" tabindex="-1"></a>mtreat1_EIP_only_mu10 <span class="ot">&lt;-</span> <span class="fu">mass_treatment_EIP_only</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">mu =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">10</span>)</span>
-<span id="cb144-8"><a href="#cb144-8" aria-hidden="true" tabindex="-1"></a>mtreat1_EIP_only_mu18 <span class="ot">&lt;-</span> <span class="fu">mass_treatment_EIP_only</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">mu =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">18</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb143"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb143-1"><a href="#cb143-1" aria-hidden="true" tabindex="-1"></a>mtreat1n14 <span class="ot">&lt;-</span> <span class="fu">mass_treatment</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">n =</span> <span class="dv">14</span>)</span>
+<span id="cb143-2"><a href="#cb143-2" aria-hidden="true" tabindex="-1"></a>mtreat1a05 <span class="ot">&lt;-</span> <span class="fu">mass_treatment</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">a =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb143-3"><a href="#cb143-3" aria-hidden="true" tabindex="-1"></a>mtreat1mu10 <span class="ot">&lt;-</span> <span class="fu">mass_treatment</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">mu =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">10</span>)</span>
+<span id="cb143-4"><a href="#cb143-4" aria-hidden="true" tabindex="-1"></a>mtreat1mu18 <span class="ot">&lt;-</span> <span class="fu">mass_treatment</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">mu =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">18</span>)</span>
+<span id="cb143-5"><a href="#cb143-5" aria-hidden="true" tabindex="-1"></a>mtreat1_EIP_only_n14 <span class="ot">&lt;-</span> <span class="fu">mass_treatment_EIP_only</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">n =</span> <span class="dv">14</span>)</span>
+<span id="cb143-6"><a href="#cb143-6" aria-hidden="true" tabindex="-1"></a>mtreat1_EIP_only_a05 <span class="ot">&lt;-</span> <span class="fu">mass_treatment_EIP_only</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">a =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb143-7"><a href="#cb143-7" aria-hidden="true" tabindex="-1"></a>mtreat1_EIP_only_mu10 <span class="ot">&lt;-</span> <span class="fu">mass_treatment_EIP_only</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">mu =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">10</span>)</span>
+<span id="cb143-8"><a href="#cb143-8" aria-hidden="true" tabindex="-1"></a>mtreat1_EIP_only_mu18 <span class="ot">&lt;-</span> <span class="fu">mass_treatment_EIP_only</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">mu =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">18</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb145"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb145-1"><a href="#cb145-1" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="fu">data_preparation</span>(mtreat1, mtreat1n14, mtreat1a05, mtreat1mu10, mtreat1mu18),</span>
-<span id="cb145-2"><a href="#cb145-2" aria-hidden="true" tabindex="-1"></a>     <span class="fu">data_preparation</span>(mtreat1_EIP_only, mtreat1_EIP_only_n14, mtreat1_EIP_only_a05,</span>
-<span id="cb145-3"><a href="#cb145-3" aria-hidden="true" tabindex="-1"></a>                      mtreat1_EIP_only_mu10, mtreat1_EIP_only_mu18)) <span class="sc">|&gt;</span> </span>
-<span id="cb145-4"><a href="#cb145-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">walk</span>(<span class="sc">~</span> <span class="fu">with</span>(.x, <span class="fu">plot_treatment_sensitivity</span>(plot_mass_treatment_frame, m, n_effect, a_effect, mu_effect)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb144"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb144-1"><a href="#cb144-1" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="fu">data_preparation</span>(mtreat1, mtreat1n14, mtreat1a05, mtreat1mu10, mtreat1mu18),</span>
+<span id="cb144-2"><a href="#cb144-2" aria-hidden="true" tabindex="-1"></a>     <span class="fu">data_preparation</span>(mtreat1_EIP_only, mtreat1_EIP_only_n14, mtreat1_EIP_only_a05,</span>
+<span id="cb144-3"><a href="#cb144-3" aria-hidden="true" tabindex="-1"></a>                      mtreat1_EIP_only_mu10, mtreat1_EIP_only_mu18)) <span class="sc">|&gt;</span> </span>
+<span id="cb144-4"><a href="#cb144-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">walk</span>(<span class="sc">~</span> <span class="fu">with</span>(.x, <span class="fu">plot_treatment_sensitivity</span>(plot_mass_treatment_frame, m, n_effect, a_effect, mu_effect)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="fig-mass_treatment_sensitivity" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-mass_treatment_sensitivity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2980,66 +2962,66 @@ Figure&nbsp;18: Sensitivity analysis for the mass treatment.
 <section id="treatment-of-infected-2" class="level3" data-number="10.2">
 <h3 data-number="10.2" class="anchored" data-anchor-id="treatment-of-infected-2"><span class="header-section-number">10.2</span> Treatment of infected</h3>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb146"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb146-1"><a href="#cb146-1" aria-hidden="true" tabindex="-1"></a>data_preparation_infected <span class="ot">&lt;-</span> <span class="cf">function</span>(original, n14, a05, mu10, mu18, c05) {</span>
-<span id="cb146-2"><a href="#cb146-2" aria-hidden="true" tabindex="-1"></a>  tmp <span class="ot">&lt;-</span> <span class="fu">data_preparation</span>(original, n14, a05, mu10, mu18)</span>
-<span id="cb146-3"><a href="#cb146-3" aria-hidden="true" tabindex="-1"></a>  tmp<span class="sc">$</span>c_effect <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(original <span class="sc">|&gt;</span> <span class="fu">filter_out</span>(p <span class="sc">&lt;</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">c =</span> .<span class="dv">3</span>),</span>
-<span id="cb146-4"><a href="#cb146-4" aria-hidden="true" tabindex="-1"></a>                            <span class="fu">mutate</span>(c05, <span class="at">c =</span> .<span class="dv">5</span>))</span>
-<span id="cb146-5"><a href="#cb146-5" aria-hidden="true" tabindex="-1"></a>  tmp</span>
-<span id="cb146-6"><a href="#cb146-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb145"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb145-1"><a href="#cb145-1" aria-hidden="true" tabindex="-1"></a>data_preparation_infected <span class="ot">&lt;-</span> <span class="cf">function</span>(original, n14, a05, mu10, mu18, c05) {</span>
+<span id="cb145-2"><a href="#cb145-2" aria-hidden="true" tabindex="-1"></a>  tmp <span class="ot">&lt;-</span> <span class="fu">data_preparation</span>(original, n14, a05, mu10, mu18)</span>
+<span id="cb145-3"><a href="#cb145-3" aria-hidden="true" tabindex="-1"></a>  tmp<span class="sc">$</span>c_effect <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(original <span class="sc">|&gt;</span> <span class="fu">filter_out</span>(p <span class="sc">&lt;</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">c =</span> .<span class="dv">3</span>),</span>
+<span id="cb145-4"><a href="#cb145-4" aria-hidden="true" tabindex="-1"></a>                            <span class="fu">mutate</span>(c05, <span class="at">c =</span> .<span class="dv">5</span>))</span>
+<span id="cb145-5"><a href="#cb145-5" aria-hidden="true" tabindex="-1"></a>  tmp</span>
+<span id="cb145-6"><a href="#cb145-6" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb147"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb147-1"><a href="#cb147-1" aria-hidden="true" tabindex="-1"></a>plot_treatment_infected_sensitivity <span class="ot">&lt;-</span> <span class="cf">function</span>(n_effect, a_effect, mu_effect, c_effect,</span>
-<span id="cb147-2"><a href="#cb147-2" aria-hidden="true" tabindex="-1"></a>                                                <span class="at">location =</span> <span class="st">"bottomleft"</span>) {</span>
-<span id="cb147-3"><a href="#cb147-3" aria-hidden="true" tabindex="-1"></a>  cols <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>)</span>
-<span id="cb147-4"><a href="#cb147-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_treatment_infected_frame</span>(c_effect)</span>
-<span id="cb147-5"><a href="#cb147-5" aria-hidden="true" tabindex="-1"></a>  c_effect <span class="sc">|&gt;</span> </span>
-<span id="cb147-6"><a href="#cb147-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_split</span>(c) <span class="sc">|&gt;</span> </span>
-<span id="cb147-7"><a href="#cb147-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">walk2</span>(cols, <span class="sc">~</span> <span class="fu">with</span>(.x, <span class="fu">lines</span>(R0, reduction, <span class="at">col =</span> .y, <span class="at">lwd =</span> lwd_val)))</span>
-<span id="cb147-8"><a href="#cb147-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">legend</span>(location, <span class="at">legend =</span> <span class="fu">paste</span>(<span class="st">"n ="</span>, <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">14</span>), <span class="st">"days"</span>),</span>
-<span id="cb147-9"><a href="#cb147-9" aria-hidden="true" tabindex="-1"></a>         <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> cols)</span>
-<span id="cb147-10"><a href="#cb147-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb147-11"><a href="#cb147-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_treatment_sensitivity</span>(plot_treatment_infected_frame,</span>
-<span id="cb147-12"><a href="#cb147-12" aria-hidden="true" tabindex="-1"></a>                             n_effect, a_effect, mu_effect, location)</span>
-<span id="cb147-13"><a href="#cb147-13" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb146"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb146-1"><a href="#cb146-1" aria-hidden="true" tabindex="-1"></a>plot_treatment_infected_sensitivity <span class="ot">&lt;-</span> <span class="cf">function</span>(n_effect, a_effect, mu_effect, c_effect,</span>
+<span id="cb146-2"><a href="#cb146-2" aria-hidden="true" tabindex="-1"></a>                                                <span class="at">location =</span> <span class="st">"bottomleft"</span>) {</span>
+<span id="cb146-3"><a href="#cb146-3" aria-hidden="true" tabindex="-1"></a>  cols <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>)</span>
+<span id="cb146-4"><a href="#cb146-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_treatment_infected_frame</span>(c_effect)</span>
+<span id="cb146-5"><a href="#cb146-5" aria-hidden="true" tabindex="-1"></a>  c_effect <span class="sc">|&gt;</span> </span>
+<span id="cb146-6"><a href="#cb146-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_split</span>(c) <span class="sc">|&gt;</span> </span>
+<span id="cb146-7"><a href="#cb146-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">walk2</span>(cols, <span class="sc">~</span> <span class="fu">with</span>(.x, <span class="fu">lines</span>(R0, reduction, <span class="at">col =</span> .y, <span class="at">lwd =</span> lwd_val)))</span>
+<span id="cb146-8"><a href="#cb146-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">legend</span>(location, <span class="at">legend =</span> <span class="fu">paste</span>(<span class="st">"n ="</span>, <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">14</span>), <span class="st">"days"</span>),</span>
+<span id="cb146-9"><a href="#cb146-9" aria-hidden="true" tabindex="-1"></a>         <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> cols)</span>
+<span id="cb146-10"><a href="#cb146-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb146-11"><a href="#cb146-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_treatment_sensitivity</span>(plot_treatment_infected_frame,</span>
+<span id="cb146-12"><a href="#cb146-12" aria-hidden="true" tabindex="-1"></a>                             n_effect, a_effect, mu_effect, location)</span>
+<span id="cb146-13"><a href="#cb146-13" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Takes 29’17” on the M2:</p>
+<p>Takes 30’12” on the M2:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb148"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb148-1"><a href="#cb148-1" aria-hidden="true" tabindex="-1"></a>treati1n14 <span class="ot">&lt;-</span> <span class="fu">treatment_infected</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">n =</span> <span class="dv">14</span>)</span>
-<span id="cb148-2"><a href="#cb148-2" aria-hidden="true" tabindex="-1"></a>treati1a05 <span class="ot">&lt;-</span> <span class="fu">treatment_infected</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">a =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
-<span id="cb148-3"><a href="#cb148-3" aria-hidden="true" tabindex="-1"></a>treati1mu10 <span class="ot">&lt;-</span> <span class="fu">treatment_infected</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">mu =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">10</span>)</span>
-<span id="cb148-4"><a href="#cb148-4" aria-hidden="true" tabindex="-1"></a>treati1mu18 <span class="ot">&lt;-</span> <span class="fu">treatment_infected</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">mu =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">18</span>)</span>
-<span id="cb148-5"><a href="#cb148-5" aria-hidden="true" tabindex="-1"></a>treati1c05 <span class="ot">&lt;-</span> <span class="fu">treatment_infected</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">c =</span> .<span class="dv">5</span>)</span>
-<span id="cb148-6"><a href="#cb148-6" aria-hidden="true" tabindex="-1"></a>treati1_EIP_only_n14 <span class="ot">&lt;-</span> <span class="fu">treatment_infected_EIP_only</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">n =</span> <span class="dv">14</span>)</span>
-<span id="cb148-7"><a href="#cb148-7" aria-hidden="true" tabindex="-1"></a>treati1_EIP_only_a05 <span class="ot">&lt;-</span> <span class="fu">treatment_infected_EIP_only</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">a =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
-<span id="cb148-8"><a href="#cb148-8" aria-hidden="true" tabindex="-1"></a>treati1_EIP_only_mu10 <span class="ot">&lt;-</span> <span class="fu">treatment_infected_EIP_only</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">mu =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">10</span>)</span>
-<span id="cb148-9"><a href="#cb148-9" aria-hidden="true" tabindex="-1"></a>treati1_EIP_only_mu18 <span class="ot">&lt;-</span> <span class="fu">treatment_infected_EIP_only</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">mu =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">18</span>)</span>
-<span id="cb148-10"><a href="#cb148-10" aria-hidden="true" tabindex="-1"></a>treati1_EIP_only_c05 <span class="ot">&lt;-</span> <span class="fu">treatment_infected_EIP_only</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">c =</span> .<span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb147"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb147-1"><a href="#cb147-1" aria-hidden="true" tabindex="-1"></a>treati1n14 <span class="ot">&lt;-</span> <span class="fu">treatment_infected</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">n =</span> <span class="dv">14</span>)</span>
+<span id="cb147-2"><a href="#cb147-2" aria-hidden="true" tabindex="-1"></a>treati1a05 <span class="ot">&lt;-</span> <span class="fu">treatment_infected</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">a =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb147-3"><a href="#cb147-3" aria-hidden="true" tabindex="-1"></a>treati1mu10 <span class="ot">&lt;-</span> <span class="fu">treatment_infected</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">mu =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">10</span>)</span>
+<span id="cb147-4"><a href="#cb147-4" aria-hidden="true" tabindex="-1"></a>treati1mu18 <span class="ot">&lt;-</span> <span class="fu">treatment_infected</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">mu =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">18</span>)</span>
+<span id="cb147-5"><a href="#cb147-5" aria-hidden="true" tabindex="-1"></a>treati1c05 <span class="ot">&lt;-</span> <span class="fu">treatment_infected</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">c =</span> .<span class="dv">5</span>)</span>
+<span id="cb147-6"><a href="#cb147-6" aria-hidden="true" tabindex="-1"></a>treati1_EIP_only_n14 <span class="ot">&lt;-</span> <span class="fu">treatment_infected_EIP_only</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">n =</span> <span class="dv">14</span>)</span>
+<span id="cb147-7"><a href="#cb147-7" aria-hidden="true" tabindex="-1"></a>treati1_EIP_only_a05 <span class="ot">&lt;-</span> <span class="fu">treatment_infected_EIP_only</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">a =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
+<span id="cb147-8"><a href="#cb147-8" aria-hidden="true" tabindex="-1"></a>treati1_EIP_only_mu10 <span class="ot">&lt;-</span> <span class="fu">treatment_infected_EIP_only</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">mu =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">10</span>)</span>
+<span id="cb147-9"><a href="#cb147-9" aria-hidden="true" tabindex="-1"></a>treati1_EIP_only_mu18 <span class="ot">&lt;-</span> <span class="fu">treatment_infected_EIP_only</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">mu =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">18</span>)</span>
+<span id="cb147-10"><a href="#cb147-10" aria-hidden="true" tabindex="-1"></a>treati1_EIP_only_c05 <span class="ot">&lt;-</span> <span class="fu">treatment_infected_EIP_only</span>(<span class="at">p =</span> <span class="dv">1</span>, <span class="at">c =</span> .<span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb149"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb149-1"><a href="#cb149-1" aria-hidden="true" tabindex="-1"></a>plot_treatment_infected_sensitivity <span class="ot">&lt;-</span> <span class="cf">function</span>(n_effect, a_effect, mu_effect, c_effect,</span>
-<span id="cb149-2"><a href="#cb149-2" aria-hidden="true" tabindex="-1"></a>                                                <span class="at">location =</span> <span class="st">"bottomleft"</span>) {</span>
-<span id="cb149-3"><a href="#cb149-3" aria-hidden="true" tabindex="-1"></a>  cols <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>)</span>
-<span id="cb149-4"><a href="#cb149-4" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb149-5"><a href="#cb149-5" aria-hidden="true" tabindex="-1"></a>  plot_frame <span class="ot">&lt;-</span> <span class="cf">function</span>(...) <span class="fu">plot_treatment_infected_frame</span>(..., <span class="at">ylim =</span> <span class="fu">c</span>(.<span class="dv">9</span>, <span class="dv">1</span>))</span>
-<span id="cb149-6"><a href="#cb149-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_frame</span>(c_effect)</span>
-<span id="cb149-7"><a href="#cb149-7" aria-hidden="true" tabindex="-1"></a>  c_effect <span class="sc">|&gt;</span> </span>
-<span id="cb149-8"><a href="#cb149-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_split</span>(c) <span class="sc">|&gt;</span> </span>
-<span id="cb149-9"><a href="#cb149-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">walk2</span>(cols, <span class="sc">~</span> <span class="fu">with</span>(.x, <span class="fu">lines</span>(R0, reduction, <span class="at">col =</span> .y, <span class="at">lwd =</span> lwd_val)))</span>
-<span id="cb149-10"><a href="#cb149-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">legend</span>(location, <span class="at">legend =</span> <span class="fu">paste</span>(<span class="st">"c ="</span>, <span class="fu">c</span>(<span class="fl">0.3</span>, <span class="fl">0.5</span>)),</span>
-<span id="cb149-11"><a href="#cb149-11" aria-hidden="true" tabindex="-1"></a>         <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> cols)</span>
-<span id="cb149-12"><a href="#cb149-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb149-13"><a href="#cb149-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_treatment_sensitivity</span>(plot_frame, R0,</span>
-<span id="cb149-14"><a href="#cb149-14" aria-hidden="true" tabindex="-1"></a>                             n_effect, a_effect, mu_effect, location)</span>
-<span id="cb149-15"><a href="#cb149-15" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb148"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb148-1"><a href="#cb148-1" aria-hidden="true" tabindex="-1"></a>plot_treatment_infected_sensitivity <span class="ot">&lt;-</span> <span class="cf">function</span>(n_effect, a_effect, mu_effect, c_effect,</span>
+<span id="cb148-2"><a href="#cb148-2" aria-hidden="true" tabindex="-1"></a>                                                <span class="at">location =</span> <span class="st">"bottomleft"</span>) {</span>
+<span id="cb148-3"><a href="#cb148-3" aria-hidden="true" tabindex="-1"></a>  cols <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>)</span>
+<span id="cb148-4"><a href="#cb148-4" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb148-5"><a href="#cb148-5" aria-hidden="true" tabindex="-1"></a>  plot_frame <span class="ot">&lt;-</span> <span class="cf">function</span>(...) <span class="fu">plot_treatment_infected_frame</span>(..., <span class="at">ylim =</span> <span class="fu">c</span>(.<span class="dv">9</span>, <span class="dv">1</span>))</span>
+<span id="cb148-6"><a href="#cb148-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_frame</span>(c_effect)</span>
+<span id="cb148-7"><a href="#cb148-7" aria-hidden="true" tabindex="-1"></a>  c_effect <span class="sc">|&gt;</span> </span>
+<span id="cb148-8"><a href="#cb148-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_split</span>(c) <span class="sc">|&gt;</span> </span>
+<span id="cb148-9"><a href="#cb148-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">walk2</span>(cols, <span class="sc">~</span> <span class="fu">with</span>(.x, <span class="fu">lines</span>(R0, reduction, <span class="at">col =</span> .y, <span class="at">lwd =</span> lwd_val)))</span>
+<span id="cb148-10"><a href="#cb148-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">legend</span>(location, <span class="at">legend =</span> <span class="fu">paste</span>(<span class="st">"c ="</span>, <span class="fu">c</span>(<span class="fl">0.3</span>, <span class="fl">0.5</span>)),</span>
+<span id="cb148-11"><a href="#cb148-11" aria-hidden="true" tabindex="-1"></a>         <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> cols)</span>
+<span id="cb148-12"><a href="#cb148-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb148-13"><a href="#cb148-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_treatment_sensitivity</span>(plot_frame, R0,</span>
+<span id="cb148-14"><a href="#cb148-14" aria-hidden="true" tabindex="-1"></a>                             n_effect, a_effect, mu_effect, location)</span>
+<span id="cb148-15"><a href="#cb148-15" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb150"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb150-1"><a href="#cb150-1" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="fu">data_preparation_infected</span>(treati1, treati1n14, treati1a05, treati1mu10,</span>
-<span id="cb150-2"><a href="#cb150-2" aria-hidden="true" tabindex="-1"></a>                               treati1mu18, treati1c05),</span>
-<span id="cb150-3"><a href="#cb150-3" aria-hidden="true" tabindex="-1"></a>     <span class="fu">data_preparation_infected</span>(treati1_EIP_only, treati1_EIP_only_n14,</span>
-<span id="cb150-4"><a href="#cb150-4" aria-hidden="true" tabindex="-1"></a>                               treati1_EIP_only_a05, treati1_EIP_only_mu10,</span>
-<span id="cb150-5"><a href="#cb150-5" aria-hidden="true" tabindex="-1"></a>                               treati1_EIP_only_mu18, treati1_EIP_only_c05)) <span class="sc">|&gt;</span> </span>
-<span id="cb150-6"><a href="#cb150-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">walk</span>(<span class="sc">~</span> <span class="fu">with</span>(.x, <span class="fu">plot_treatment_infected_sensitivity</span>(n_effect,</span>
-<span id="cb150-7"><a href="#cb150-7" aria-hidden="true" tabindex="-1"></a>                                                      a_effect, mu_effect, c_effect,</span>
-<span id="cb150-8"><a href="#cb150-8" aria-hidden="true" tabindex="-1"></a>                                                      <span class="at">location =</span> <span class="st">"bottomright"</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb149"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb149-1"><a href="#cb149-1" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="fu">data_preparation_infected</span>(treati1, treati1n14, treati1a05, treati1mu10,</span>
+<span id="cb149-2"><a href="#cb149-2" aria-hidden="true" tabindex="-1"></a>                               treati1mu18, treati1c05),</span>
+<span id="cb149-3"><a href="#cb149-3" aria-hidden="true" tabindex="-1"></a>     <span class="fu">data_preparation_infected</span>(treati1_EIP_only, treati1_EIP_only_n14,</span>
+<span id="cb149-4"><a href="#cb149-4" aria-hidden="true" tabindex="-1"></a>                               treati1_EIP_only_a05, treati1_EIP_only_mu10,</span>
+<span id="cb149-5"><a href="#cb149-5" aria-hidden="true" tabindex="-1"></a>                               treati1_EIP_only_mu18, treati1_EIP_only_c05)) <span class="sc">|&gt;</span> </span>
+<span id="cb149-6"><a href="#cb149-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">walk</span>(<span class="sc">~</span> <span class="fu">with</span>(.x, <span class="fu">plot_treatment_infected_sensitivity</span>(n_effect,</span>
+<span id="cb149-7"><a href="#cb149-7" aria-hidden="true" tabindex="-1"></a>                                                      a_effect, mu_effect, c_effect,</span>
+<span id="cb149-8"><a href="#cb149-8" aria-hidden="true" tabindex="-1"></a>                                                      <span class="at">location =</span> <span class="st">"bottomright"</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="fig-treatment_infected_sensitivity" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-treatment_infected_sensitivity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -3172,8 +3154,11 @@ Figure&nbsp;19: Sensitivity analysis for the treatment of infected.
 <div id="ref-lefevre2018" class="csl-entry" role="listitem">
 <div class="csl-left-margin">6 </div><div class="csl-right-inline">Lefèvre T, Ohm J, Dabiré KR, <em>et al.</em> <a href="https://doi.org/10.1111/eva.12571">Transmission traits of malaria parasites within the mosquito: <span>Genetic</span> variation, phenotypic plasticity, and consequences for control</a>. <em>Evol Appl</em> 2018; <strong>11</strong>: 456–69.</div>
 </div>
+<div id="ref-smith2005a" class="csl-entry" role="listitem">
+<div class="csl-left-margin">7 </div><div class="csl-right-inline">Smith DL, Dushoff J, Snow RW, Hay SI. <a href="https://doi.org/10.1038/nature04024">The entomological inoculation rate and <span>Plasmodium</span> falciparum infection in <span>African</span> children</a>. <em>Nature</em> 2005; <strong>438</strong>: 492–5.</div>
+</div>
 <div id="ref-miura2019" class="csl-entry" role="listitem">
-<div class="csl-left-margin">7 </div><div class="csl-right-inline">Miura K, Swihart BJ, Deng B, <em>et al.</em> <a href="https://doi.org/10.1186/s13071-019-3470-3">Strong concordance between percent inhibition in oocyst and sporozoite intensities in a <span>Plasmodium</span> falciparum standard membrane-feeding assay</a>. <em>Parasites Vectors</em> 2019; <strong>12</strong>: 206.</div>
+<div class="csl-left-margin">8 </div><div class="csl-right-inline">Miura K, Swihart BJ, Deng B, <em>et al.</em> <a href="https://doi.org/10.1186/s13071-019-3470-3">Strong concordance between percent inhibition in oocyst and sporozoite intensities in a <span>Plasmodium</span> falciparum standard membrane-feeding assay</a>. <em>Parasites Vectors</em> 2019; <strong>12</strong>: 206.</div>
 </div>
 </div></section></div></main>
 <!-- /main column -->
