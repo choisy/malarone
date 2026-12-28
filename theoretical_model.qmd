@@ -2496,15 +2496,14 @@ plot_treatment_infected_sensitivity <- function(n_effect, a_effect, mu_effect,
   plot_frame(c_effect)
   c_effect |> 
     group_split(c) |> 
-    walk2(cols, ~ with(.x, lines(R0, reduction, col = .y, lwd = lwd_val)))
+    walk2(rev(cols), ~ with(.x, lines(R0, reduction, col = .y, lwd = lwd_val)))
   legend(location, legend = paste("c =", c(0.2, 0.5)),
          lty = 1, lwd = lwd_val, col = cols)
   
   plot_frame(c_effect)
   r_effect |> 
-    arrange(r) |> 
     group_split(r) |> 
-    walk2(cols, ~ with(.x, lines(R0, reduction, col = .y, lwd = lwd_val)))
+    walk2(rev(cols), ~ with(.x, lines(R0, reduction, col = .y, lwd = lwd_val)))
   legend(location, legend = paste("r =", c("1/6", "1/30")),
          lty = 1, lwd = lwd_val, col = cols)
 }

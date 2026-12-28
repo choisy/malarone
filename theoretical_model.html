@@ -1327,7 +1327,7 @@ Table&nbsp;1: Model parameters, definitions, units, ranges, default values and r
 <div class="cell-output cell-output-stdout">
 <pre><code>function (t, tau) 
 pmin(1, A * (1 - exp(-k * t)) * exp(-d * t - r * tau))
-&lt;environment: 0xcc1dd41c8&gt;</code></pre>
+&lt;environment: 0x953d14970&gt;</code></pre>
 </div>
 </div>
 <p>Plotting the data with the model and its confidence interval:</p>
@@ -3020,18 +3020,17 @@ Figure&nbsp;18: Sensitivity analysis for the mass treatment.
 <span id="cb149-11"><a href="#cb149-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_frame</span>(c_effect)</span>
 <span id="cb149-12"><a href="#cb149-12" aria-hidden="true" tabindex="-1"></a>  c_effect <span class="sc">|&gt;</span> </span>
 <span id="cb149-13"><a href="#cb149-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_split</span>(c) <span class="sc">|&gt;</span> </span>
-<span id="cb149-14"><a href="#cb149-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">walk2</span>(cols, <span class="sc">~</span> <span class="fu">with</span>(.x, <span class="fu">lines</span>(R0, reduction, <span class="at">col =</span> .y, <span class="at">lwd =</span> lwd_val)))</span>
+<span id="cb149-14"><a href="#cb149-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">walk2</span>(<span class="fu">rev</span>(cols), <span class="sc">~</span> <span class="fu">with</span>(.x, <span class="fu">lines</span>(R0, reduction, <span class="at">col =</span> .y, <span class="at">lwd =</span> lwd_val)))</span>
 <span id="cb149-15"><a href="#cb149-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">legend</span>(location, <span class="at">legend =</span> <span class="fu">paste</span>(<span class="st">"c ="</span>, <span class="fu">c</span>(<span class="fl">0.2</span>, <span class="fl">0.5</span>)),</span>
 <span id="cb149-16"><a href="#cb149-16" aria-hidden="true" tabindex="-1"></a>         <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> cols)</span>
 <span id="cb149-17"><a href="#cb149-17" aria-hidden="true" tabindex="-1"></a>  </span>
 <span id="cb149-18"><a href="#cb149-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot_frame</span>(c_effect)</span>
 <span id="cb149-19"><a href="#cb149-19" aria-hidden="true" tabindex="-1"></a>  r_effect <span class="sc">|&gt;</span> </span>
-<span id="cb149-20"><a href="#cb149-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">arrange</span>(r) <span class="sc">|&gt;</span> </span>
-<span id="cb149-21"><a href="#cb149-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_split</span>(r) <span class="sc">|&gt;</span> </span>
-<span id="cb149-22"><a href="#cb149-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">walk2</span>(cols, <span class="sc">~</span> <span class="fu">with</span>(.x, <span class="fu">lines</span>(R0, reduction, <span class="at">col =</span> .y, <span class="at">lwd =</span> lwd_val)))</span>
-<span id="cb149-23"><a href="#cb149-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">legend</span>(location, <span class="at">legend =</span> <span class="fu">paste</span>(<span class="st">"r ="</span>, <span class="fu">c</span>(<span class="st">"1/6"</span>, <span class="st">"1/30"</span>)),</span>
-<span id="cb149-24"><a href="#cb149-24" aria-hidden="true" tabindex="-1"></a>         <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> cols)</span>
-<span id="cb149-25"><a href="#cb149-25" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb149-20"><a href="#cb149-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_split</span>(r) <span class="sc">|&gt;</span> </span>
+<span id="cb149-21"><a href="#cb149-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">walk2</span>(<span class="fu">rev</span>(cols), <span class="sc">~</span> <span class="fu">with</span>(.x, <span class="fu">lines</span>(R0, reduction, <span class="at">col =</span> .y, <span class="at">lwd =</span> lwd_val)))</span>
+<span id="cb149-22"><a href="#cb149-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">legend</span>(location, <span class="at">legend =</span> <span class="fu">paste</span>(<span class="st">"r ="</span>, <span class="fu">c</span>(<span class="st">"1/6"</span>, <span class="st">"1/30"</span>)),</span>
+<span id="cb149-23"><a href="#cb149-23" aria-hidden="true" tabindex="-1"></a>         <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> cols)</span>
+<span id="cb149-24"><a href="#cb149-24" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb150"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb150-1"><a href="#cb150-1" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="fu">data_preparation_infected</span>(treati1, treati1n14, treati1a05, treati1mu7,</span>
 <span id="cb150-2"><a href="#cb150-2" aria-hidden="true" tabindex="-1"></a>                               treati1c02, treati1r30),</span>
