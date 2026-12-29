@@ -2235,6 +2235,17 @@ plot_treatment_infected(treati1_EIP_only, xlim = c(0, 100), ylim = c(.9, 1))
 
 ## Sensitivity
 
+Setting `p = 1` into the treatment scenario functions:
+
+```{r}
+set_p_to_1 <- function(f) function(...) f(..., p = 1)
+mass_treatment_p1 <- set_p_to_1(mass_treatment)
+mass_treatment_EIP_only_p1 <- set_p_to_1(mass_treatment_EIP_only)
+treatment_infected_p1 <- set_p_to_1(treatment_infected)
+treatment_infected_EIP_only_p1 <- set_p_to_1(treatment_infected_EIP_only)
+```
+
+
 ### Mass treatment
 
 Preparing the data for the plots:
@@ -2287,33 +2298,33 @@ plot_treatment_sensitivity <- function(plot_treatment_frame, y = m,
 Takes 44" on the M2:
 
 ```{r eval = FALSE, purl = FALSE}
-mtreat1n14 <- mass_treatment(p = 1, n = 14)
-mtreat1a05 <- mass_treatment(p = 1, a = 1 / 2)
-mtreat1mu7 <- mass_treatment(p = 1, mu = 1 / 7)
-mtreat1_EIP_only_n14 <- mass_treatment_EIP_only(p = 1, n = 14)
-mtreat1_EIP_only_a05 <- mass_treatment_EIP_only(p = 1, a = 1 / 2)
-mtreat1_EIP_only_mu7 <- mass_treatment_EIP_only(p = 1, mu = 1 / 7)
+mtreat1n14 <- mass_treatment_p1(n = 14)
+mtreat1a05 <- mass_treatment_p1(a = 1 / 2)
+mtreat1mu7 <- mass_treatment_p1(mu = 1 / 7)
+mtreat1_EIP_only_n14 <- mass_treatment_EIP_only_p1(n = 14)
+mtreat1_EIP_only_a05 <- mass_treatment_EIP_only_p1(a = 1 / 2)
+mtreat1_EIP_only_mu7 <- mass_treatment_EIP_only_p1(mu = 1 / 7)
 ```
 
 ```{r include = FALSE}
 if (file_exists("mtreat1n14.rds")) {
   mtreat1n14 <- readRDScache("mtreat1n14.rds")
 } else {
-  system.time(mtreat1n14 <- mass_treatment(p = 1, n = 14))
+  system.time(mtreat1n14 <- mass_treatment_p1(n = 14))
   saveRDScache(mtreat1n14, "mtreat1n14.rds")
 }
 
 if (file_exists("mtreat1a05.rds")) {
   mtreat1a05 <- readRDScache("mtreat1a05.rds")
 } else {
-  system.time(mtreat1a05 <- mass_treatment(p = 1, a = 1 / 2))
+  system.time(mtreat1a05 <- mass_treatment_p1(a = 1 / 2))
   saveRDScache(mtreat1a05, "mtreat1a05.rds")
 }
 
 if (file_exists("mtreat1mu7.rds")) {
   mtreat1mu7 <- readRDScache("mtreat1mu7.rds")
 } else {
-  system.time(mtreat1mu7 <- mass_treatment(p = 1, mu = 1 / 7))
+  system.time(mtreat1mu7 <- mass_treatment_p1(mu = 1 / 7))
   saveRDScache(mtreat1mu7, "mtreat1mu7.rds")
 }
 
@@ -2322,21 +2333,21 @@ if (file_exists("mtreat1mu7.rds")) {
 if (file_exists("mtreat1_EIP_only_n14.rds")) {
   mtreat1_EIP_only_n14 <- readRDScache("mtreat1_EIP_only_n14.rds")
 } else {
-  system.time(mtreat1_EIP_only_n14 <- mass_treatment_EIP_only(p = 1, n = 14))
+  system.time(mtreat1_EIP_only_n14 <- mass_treatment_EIP_only_p1(n = 14))
   saveRDScache(mtreat1_EIP_only_n14, "mtreat1_EIP_only_n14.rds")
 }
 
 if (file_exists("mtreat1_EIP_only_a05.rds")) {
   mtreat1_EIP_only_a05 <- readRDScache("mtreat1_EIP_only_a05.rds")
 } else {
-  system.time(mtreat1_EIP_only_a05 <- mass_treatment_EIP_only(p = 1, a = 1 / 2))
+  system.time(mtreat1_EIP_only_a05 <- mass_treatment_EIP_only_p1(a = 1 / 2))
   saveRDScache(mtreat1_EIP_only_a05, "mtreat1_EIP_only_a05.rds")
 }
 
 if (file_exists("mtreat1_EIP_only_mu7.rds")) {
   mtreat1_EIP_only_mu7 <- readRDScache("mtreat1_EIP_only_mu7.rds")
 } else {
-  system.time(mtreat1_EIP_only_mu7 <- mass_treatment_EIP_only(p = 1, mu = 1 / 7))
+  system.time(mtreat1_EIP_only_mu7 <- mass_treatment_EIP_only_p1(mu = 1 / 7))
   saveRDScache(mtreat1_EIP_only_mu7, "mtreat1_EIP_only_mu7.rds")
 }
 
@@ -2402,51 +2413,51 @@ plot_treatment_sensitivity2 <- function(c_effect, r_effect, location = "bottomle
 Takes 25'30" on the M2:
 
 ```{r eval = FALSE, purl = FALSE}
-treati1n14 <- treatment_infected(p = 1, n = 14)
-treati1a05 <- treatment_infected(p = 1, a = 1 / 2)
-treati1mu7 <- treatment_infected(p = 1, mu = 1 / 7)
-treati1c02 <- treatment_infected(p = 1, c = .2)
-treati1r30 <- treatment_infected(p = 1, r = 1 / 30 / 30)
-treati1_EIP_only_n14 <- treatment_infected_EIP_only(p = 1, n = 14)
-treati1_EIP_only_a05 <- treatment_infected_EIP_only(p = 1, a = 1 / 2)
-treati1_EIP_only_mu7 <- treatment_infected_EIP_only(p = 1, mu = 1 / 7)
-treati1_EIP_only_c02 <- treatment_infected_EIP_only(p = 1, c = .2)
-treati1_EIP_only_r30 <- treatment_infected_EIP_only(p = 1, r = 1 / 30 / 30)
+treati1n14 <- treatment_infected_p1(n = 14)
+treati1a05 <- treatment_infected_p1(a = 1 / 2)
+treati1mu7 <- treatment_infected_p1(mu = 1 / 7)
+treati1c02 <- treatment_infected_p1(c = .2)
+treati1r30 <- treatment_infected_p1(r = 1 / 30 / 30)
+treati1_EIP_only_n14 <- treatment_infected_EIP_only_p1(n = 14)
+treati1_EIP_only_a05 <- treatment_infected_EIP_only_p1(a = 1 / 2)
+treati1_EIP_only_mu7 <- treatment_infected_EIP_only_p1(mu = 1 / 7)
+treati1_EIP_only_c02 <- treatment_infected_EIP_only_p1(c = .2)
+treati1_EIP_only_r30 <- treatment_infected_EIP_only_p1(r = 1 / 30 / 30)
 ```
 
 ```{r include = FALSE}
 if (file_exists("treati1n14.rds")) {
   treati1n14 <- readRDScache("treati1n14.rds")
 } else {
-  system.time(treati1n14 <- treatment_infected(p = 1, n = 14))
+  system.time(treati1n14 <- treatment_infected_p1(n = 14))
   saveRDScache(treati1n14, "treati1n14.rds")
 }
 
 if (file_exists("treati1a05.rds")) {
   treati1a05 <- readRDScache("treati1a05.rds")
 } else {
-  system.time(treati1a05 <- treatment_infected(p = 1, a = 1 / 2))
+  system.time(treati1a05 <- treatment_infected_p1(a = 1 / 2))
   saveRDScache(treati1a05, "treati1a05.rds")
 }
 
 if (file_exists("treati1mu7.rds")) {
   treati1mu7 <- readRDScache("treati1mu7.rds")
 } else {
-  system.time(treati1mu7 <- treatment_infected(p = 1, mu = 1 / 7))
+  system.time(treati1mu7 <- treatment_infected_p1(mu = 1 / 7))
   saveRDScache(treati1mu7, "treati1mu7.rds")
 }
 
 if (file_exists("treati1c02.rds")) {
   treati1c02 <- readRDScache("treati1c02.rds")
 } else {
-  system.time(treati1c02 <- treatment_infected(p = 1, c = .2))
+  system.time(treati1c02 <- treatment_infected_p1(c = .2))
   saveRDScache(treati1c02, "treati1c02.rds")
 }
 
 if (file_exists("treati1r30.rds")) {
   treati1r30 <- readRDScache("treati1r30.rds")
 } else {
-  system.time(treati1r30 <- treatment_infected(p = 1, r = 1 / 30 / 30))
+  system.time(treati1r30 <- treatment_infected_p1(r = 1 / 30 / 30))
   saveRDScache(treati1r30, "treati1r30.rds")
 }
 
@@ -2455,35 +2466,35 @@ if (file_exists("treati1r30.rds")) {
 if (file_exists("treati1_EIP_only_n14.rds")) {
   treati1_EIP_only_n14 <- readRDScache("treati1_EIP_only_n14.rds")
 } else {
-  system.time(treati1_EIP_only_n14 <- treatment_infected_EIP_only(p = 1, n = 14))
+  system.time(treati1_EIP_only_n14 <- treatment_infected_EIP_only_p1(n = 14))
   saveRDScache(treati1_EIP_only_n14, "treati1_EIP_only_n14.rds")
 }
 
 if (file_exists("treati1_EIP_only_a05.rds")) {
   treati1_EIP_only_a05 <- readRDScache("treati1_EIP_only_a05.rds")
 } else {
-  system.time(treati1_EIP_only_a05 <- treatment_infected_EIP_only(p = 1, a = 1 / 2))
+  system.time(treati1_EIP_only_a05 <- treatment_infected_EIP_only_p1(a = 1 / 2))
   saveRDScache(treati1_EIP_only_a05, "treati1_EIP_only_a05.rds")
 }
 
 if (file_exists("treati1_EIP_only_mu7.rds")) {
   treati1_EIP_only_mu7 <- readRDScache("treati1_EIP_only_mu7.rds")
 } else {
-  system.time(treati1_EIP_only_mu7 <- treatment_infected_EIP_only(p = 1, mu = 1 / 7))
+  system.time(treati1_EIP_only_mu7 <- treatment_infected_EIP_only_p1(mu = 1 / 7))
   saveRDScache(treati1_EIP_only_mu7, "treati1_EIP_only_mu7.rds")
 }
 
 if (file_exists("treati1_EIP_only_c02.rds")) {
   treati1_EIP_only_c02 <- readRDScache("treati1_EIP_only_c02.rds")
 } else {
-  system.time(treati1_EIP_only_c02 <- treatment_infected_EIP_only(p = 1, c = .2))
+  system.time(treati1_EIP_only_c02 <- treatment_infected_EIP_only_p1(c = .2))
   saveRDScache(treati1_EIP_only_c02, "treati1_EIP_only_c02.rds")
 }
 
 if (file_exists("treati1_EIP_only_r30.rds")) {
   treati1_EIP_only_r30 <- readRDScache("treati1_EIP_only_r30.rds")
 } else {
-  system.time(treati1_EIP_only_r30 <- treatment_infected_EIP_only(p = 1, r = 1 / 30 / 30))
+  system.time(treati1_EIP_only_r30 <- treatment_infected_EIP_only_p1(r = 1 / 30 / 30))
   saveRDScache(treati1_EIP_only_r30, "treati1_EIP_only_r30.rds")
 }
 ```
