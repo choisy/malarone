@@ -1233,32 +1233,33 @@ Table&nbsp;1: Model parameters, definitions, units, ranges, default values and r
 </div>
 <p>A function that plots the data together with the model predictions and its confidence interval:</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>plot_data_model <span class="ot">&lt;-</span> <span class="cf">function</span>(data, model, simulations, ylabel, <span class="at">col_data =</span> <span class="dv">4</span>, <span class="at">col_model =</span> <span class="dv">2</span>) {</span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">with</span>(data, <span class="fu">plot</span>(t, value, <span class="at">type =</span> <span class="st">"n"</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="fu">min</span>(data<span class="sc">$</span>value), <span class="dv">1</span>),</span>
-<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>                  <span class="at">xlab =</span> axis_label_t, <span class="at">ylab =</span> ylabel))</span>
-<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>)</span>
-<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>  t <span class="ot">&lt;-</span> simulations<span class="sc">$</span>t</span>
-<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>  simulations <span class="sc">|&gt;</span> </span>
-<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="sc">-</span>t) <span class="sc">|&gt;</span> </span>
-<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">t</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">as.data.frame</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">map_dfr</span>(quantile, <span class="fu">c</span>(.<span class="dv">025</span>, .<span class="dv">5</span>, .<span class="dv">975</span>)) <span class="sc">|&gt;</span> </span>
-<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">with</span>({</span>
-<span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a>      <span class="fu">polygon2</span>(t, <span class="st">`</span><span class="at">2.5%</span><span class="st">`</span>, <span class="st">`</span><span class="at">97.5%</span><span class="st">`</span>, <span class="at">col =</span> <span class="fu">adjustcolor</span>(col_model, .<span class="dv">1</span>))</span>
-<span id="cb32-14"><a href="#cb32-14" aria-hidden="true" tabindex="-1"></a>      <span class="fu">lines</span>(t, <span class="st">`</span><span class="at">50%</span><span class="st">`</span>, <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> col_model)</span>
-<span id="cb32-15"><a href="#cb32-15" aria-hidden="true" tabindex="-1"></a>    })</span>
-<span id="cb32-16"><a href="#cb32-16" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb32-17"><a href="#cb32-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">with</span>(data, <span class="fu">points</span>(<span class="fu">jitter</span>(t), value, <span class="at">col =</span> col_data, <span class="at">lwd =</span> lwd_val, <span class="at">pch =</span> <span class="dv">3</span>))</span>
-<span id="cb32-18"><a href="#cb32-18" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb32-19"><a href="#cb32-19" aria-hidden="true" tabindex="-1"></a>  data <span class="sc">|&gt;</span> </span>
-<span id="cb32-20"><a href="#cb32-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pull</span>(t) <span class="sc">|&gt;</span> </span>
-<span id="cb32-21"><a href="#cb32-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">range</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb32-22"><a href="#cb32-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">set_names</span>(<span class="st">"from"</span>, <span class="st">"to"</span>) <span class="sc">|&gt;</span> </span>
-<span id="cb32-23"><a href="#cb32-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">as.list</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb32-24"><a href="#cb32-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">with</span>(<span class="fu">seq</span>(from, to, <span class="at">le =</span> <span class="dv">512</span>)) <span class="sc">|&gt;</span> </span>
-<span id="cb32-25"><a href="#cb32-25" aria-hidden="true" tabindex="-1"></a>    (\(x) <span class="fu">lines</span>(x, <span class="fu">model</span>(x, dpi_ref_hours)))()</span>
-<span id="cb32-26"><a href="#cb32-26" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>plot_data_model <span class="ot">&lt;-</span> <span class="cf">function</span>(data, model, simulations, ylabel,</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>                            <span class="at">col_data =</span> <span class="dv">4</span>, <span class="at">col_model =</span> <span class="dv">2</span>) {</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">with</span>(data, <span class="fu">plot</span>(t, value, <span class="at">type =</span> <span class="st">"n"</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="fu">min</span>(data<span class="sc">$</span>value), <span class="dv">1</span>),</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>                  <span class="at">xlab =</span> axis_label_t, <span class="at">ylab =</span> ylabel))</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>)</span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>  t <span class="ot">&lt;-</span> simulations<span class="sc">$</span>t</span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>  simulations <span class="sc">|&gt;</span> </span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">select</span>(<span class="sc">-</span>t) <span class="sc">|&gt;</span> </span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">t</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">as.data.frame</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">map_dfr</span>(quantile, <span class="fu">c</span>(.<span class="dv">025</span>, .<span class="dv">5</span>, .<span class="dv">975</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">with</span>({</span>
+<span id="cb32-14"><a href="#cb32-14" aria-hidden="true" tabindex="-1"></a>      <span class="fu">polygon2</span>(t, <span class="st">`</span><span class="at">2.5%</span><span class="st">`</span>, <span class="st">`</span><span class="at">97.5%</span><span class="st">`</span>, <span class="at">col =</span> <span class="fu">adjustcolor</span>(col_model, .<span class="dv">1</span>))</span>
+<span id="cb32-15"><a href="#cb32-15" aria-hidden="true" tabindex="-1"></a>      <span class="fu">lines</span>(t, <span class="st">`</span><span class="at">50%</span><span class="st">`</span>, <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> col_model)</span>
+<span id="cb32-16"><a href="#cb32-16" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb32-17"><a href="#cb32-17" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb32-18"><a href="#cb32-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">with</span>(data, <span class="fu">points</span>(<span class="fu">jitter</span>(t), value, <span class="at">col =</span> col_data, <span class="at">lwd =</span> lwd_val, <span class="at">pch =</span> <span class="dv">3</span>))</span>
+<span id="cb32-19"><a href="#cb32-19" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb32-20"><a href="#cb32-20" aria-hidden="true" tabindex="-1"></a>  data <span class="sc">|&gt;</span> </span>
+<span id="cb32-21"><a href="#cb32-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pull</span>(t) <span class="sc">|&gt;</span> </span>
+<span id="cb32-22"><a href="#cb32-22" aria-hidden="true" tabindex="-1"></a>    <span class="fu">range</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb32-23"><a href="#cb32-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">set_names</span>(<span class="st">"from"</span>, <span class="st">"to"</span>) <span class="sc">|&gt;</span> </span>
+<span id="cb32-24"><a href="#cb32-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">as.list</span>() <span class="sc">|&gt;</span> </span>
+<span id="cb32-25"><a href="#cb32-25" aria-hidden="true" tabindex="-1"></a>    <span class="fu">with</span>(<span class="fu">seq</span>(from, to, <span class="at">le =</span> <span class="dv">512</span>)) <span class="sc">|&gt;</span> </span>
+<span id="cb32-26"><a href="#cb32-26" aria-hidden="true" tabindex="-1"></a>    (\(x) <span class="fu">lines</span>(x, <span class="fu">model</span>(x, dpi_ref_hours)))()</span>
+<span id="cb32-27"><a href="#cb32-27" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="alphat-tau" class="level3" data-number="5.2">
@@ -1327,7 +1328,7 @@ Table&nbsp;1: Model parameters, definitions, units, ranges, default values and r
 <div class="cell-output cell-output-stdout">
 <pre><code>function (t, tau) 
 pmin(1, A * (1 - exp(-k * t)) * exp(-d * t - r * tau))
-&lt;environment: 0xad0418078&gt;</code></pre>
+&lt;environment: 0xc2c4580e8&gt;</code></pre>
 </div>
 </div>
 <p>Plotting the data with the model and its confidence interval:</p>
@@ -2869,7 +2870,7 @@ Figure&nbsp;17: blablabla.
 <span id="cb144-28"><a href="#cb144-28" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_split</span>(mu) <span class="sc">|&gt;</span> </span>
 <span id="cb144-29"><a href="#cb144-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">add_lines</span>()</span>
 <span id="cb144-30"><a href="#cb144-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">legend</span>(location, <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> cols,</span>
-<span id="cb144-31"><a href="#cb144-31" aria-hidden="true" tabindex="-1"></a>         <span class="at">legend =</span> <span class="fu">as.expression</span>(<span class="fu">map</span>(<span class="fu">c</span>(<span class="dv">7</span>, <span class="dv">14</span>),</span>
+<span id="cb144-31"><a href="#cb144-31" aria-hidden="true" tabindex="-1"></a>         <span class="at">legend =</span> <span class="fu">as.expression</span>(<span class="fu">map</span>(<span class="fu">c</span>(<span class="dv">14</span>, <span class="dv">7</span>),</span>
 <span id="cb144-32"><a href="#cb144-32" aria-hidden="true" tabindex="-1"></a>                                    <span class="sc">~</span> <span class="fu">bquote</span>(mu <span class="sc">==</span> <span class="dv">1</span><span class="sc">/</span>.(.x) <span class="sc">~</span> <span class="fu">plain</span>(day)<span class="sc">^</span>{<span class="sc">-</span><span class="dv">1</span>}))))</span>
 <span id="cb144-33"><a href="#cb144-33" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -3002,11 +3003,12 @@ Figure&nbsp;18: Sensitivity analysis for the mass treatment.
 <span id="cb148-15"><a href="#cb148-15" aria-hidden="true" tabindex="-1"></a>  r_effect <span class="sc">|&gt;</span> </span>
 <span id="cb148-16"><a href="#cb148-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_split</span>(r) <span class="sc">|&gt;</span> </span>
 <span id="cb148-17"><a href="#cb148-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">walk2</span>(cols, <span class="sc">~</span> <span class="fu">with</span>(.x, <span class="fu">lines</span>(R0, reduction, <span class="at">col =</span> .y, <span class="at">lwd =</span> lwd_val)))</span>
-<span id="cb148-18"><a href="#cb148-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">legend</span>(location, <span class="at">legend =</span> <span class="fu">paste</span>(<span class="st">"r ="</span>, <span class="fu">c</span>(<span class="st">"1/30"</span>, <span class="st">"1/6"</span>)),</span>
-<span id="cb148-19"><a href="#cb148-19" aria-hidden="true" tabindex="-1"></a>         <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> cols)</span>
-<span id="cb148-20"><a href="#cb148-20" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb148-21"><a href="#cb148-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>(<span class="dv">1</span>, <span class="at">type =</span> <span class="st">"n"</span>, <span class="at">ann =</span> <span class="cn">FALSE</span>, <span class="at">axes =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb148-22"><a href="#cb148-22" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb148-18"><a href="#cb148-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">legend</span>(location, <span class="at">lty =</span> <span class="dv">1</span>, <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> cols,</span>
+<span id="cb148-19"><a href="#cb148-19" aria-hidden="true" tabindex="-1"></a>         <span class="at">legend =</span> <span class="fu">as.expression</span>(<span class="fu">map</span>(<span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">6</span>),</span>
+<span id="cb148-20"><a href="#cb148-20" aria-hidden="true" tabindex="-1"></a>                                    <span class="sc">~</span> <span class="fu">bquote</span>(r <span class="sc">==</span> <span class="dv">1</span><span class="sc">/</span>.(.x) <span class="sc">~</span> <span class="fu">plain</span>(month)<span class="sc">^</span>{<span class="sc">-</span><span class="dv">1</span>}))))</span>
+<span id="cb148-21"><a href="#cb148-21" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb148-22"><a href="#cb148-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>(<span class="dv">1</span>, <span class="at">type =</span> <span class="st">"n"</span>, <span class="at">ann =</span> <span class="cn">FALSE</span>, <span class="at">axes =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb148-23"><a href="#cb148-23" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Takes 25’30” on the M2:</p>
 <div class="cell" data-layout-align="center">
@@ -3026,7 +3028,7 @@ Figure&nbsp;18: Sensitivity analysis for the mass treatment.
 <span id="cb150-3"><a href="#cb150-3" aria-hidden="true" tabindex="-1"></a>                      treati1_EIP_only_a05, treati1_EIP_only_mu7)) <span class="sc">|&gt;</span> </span>
 <span id="cb150-4"><a href="#cb150-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">walk</span>(<span class="sc">~</span> <span class="fu">with</span>(.x, <span class="fu">plot_treatment_sensitivity</span>(</span>
 <span id="cb150-5"><a href="#cb150-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">function</span>(...) <span class="fu">plot_treatment_infected_frame</span>(..., <span class="at">ylim =</span> <span class="fu">c</span>(.<span class="dv">9</span>, <span class="dv">1</span>)), R0,</span>
-<span id="cb150-6"><a href="#cb150-6" aria-hidden="true" tabindex="-1"></a>    n_effect, a_effect, mu_effect, <span class="at">location =</span> <span class="st">"bottomright"</span>)))</span>
+<span id="cb150-6"><a href="#cb150-6" aria-hidden="true" tabindex="-1"></a>    n_effect, a_effect, mu_effect)))</span>
 <span id="cb150-7"><a href="#cb150-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb150-8"><a href="#cb150-8" aria-hidden="true" tabindex="-1"></a><span class="fu">list</span>(<span class="fu">data_preparation2</span>(treati1, treati1c02, treati1r30),</span>
 <span id="cb150-9"><a href="#cb150-9" aria-hidden="true" tabindex="-1"></a>     <span class="fu">data_preparation2</span>(treati1, treati1_EIP_only_c02, treati1_EIP_only_r30)) <span class="sc">|&gt;</span> </span>
