@@ -1292,7 +1292,7 @@ Table&nbsp;1: Model parameters, definitions, units, ranges, default values and r
 0.994920171 0.065559643 0.009522786 </code></pre>
 </div>
 </div>
-<p>Fitting the model to the boostrap samples of the data (it takes 12” on the M2 and 83” on the i7):</p>
+<p>Fitting the model to the boostrap samples of the data (it takes <mark>12” on the M2</mark> and 83” on the i7):</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>(alpha_model_4dpi <span class="ot">&lt;-</span> <span class="fu">boot_calibration_4dpi</span>(alpha_data))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -1328,7 +1328,7 @@ Table&nbsp;1: Model parameters, definitions, units, ranges, default values and r
 <div class="cell-output cell-output-stdout">
 <pre><code>function (t, tau) 
 pmin(1, A * (1 - exp(-k * t)) * exp(-d * t - r * tau))
-&lt;environment: 0xc2c4580e8&gt;</code></pre>
+&lt;environment: 0x78289b038&gt;</code></pre>
 </div>
 </div>
 <p>Plotting the data with the model and its confidence interval:</p>
@@ -1364,7 +1364,7 @@ Figure&nbsp;1: <strong>Transmission blocking activity</strong> <span class="math
 <div aria-describedby="fig-dpi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-dpi" style="flex-basis: 50.0%;justify-content: center;">
-<div id="fig-dpi-1" class="quarto-float quarto-figure quarto-figure-center anchored" width="384" data-fig-align="center">
+<div id="fig-dpi-1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="384">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-dpi-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-dpi-1.png" id="fig-dpi-1" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-dpi" width="384">
@@ -1376,7 +1376,7 @@ Figure&nbsp;1: <strong>Transmission blocking activity</strong> <span class="math
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-dpi" style="flex-basis: 50.0%;justify-content: center;">
-<div id="fig-dpi-2" class="quarto-float quarto-figure quarto-figure-center anchored" width="384" data-fig-align="center">
+<div id="fig-dpi-2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="384">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-dpi-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-dpi-2.png" id="fig-dpi-2" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-dpi" width="384">
@@ -1390,7 +1390,7 @@ Figure&nbsp;1: <strong>Transmission blocking activity</strong> <span class="math
 </div>
 <div class="quarto-layout-row">
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-dpi" style="flex-basis: 50.0%;justify-content: center;">
-<div id="fig-dpi-3" class="quarto-float quarto-figure quarto-figure-center anchored" width="384" data-fig-align="center">
+<div id="fig-dpi-3" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="384">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-dpi-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-dpi-3.png" id="fig-dpi-3" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-dpi" width="384">
@@ -1402,7 +1402,7 @@ Figure&nbsp;1: <strong>Transmission blocking activity</strong> <span class="math
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-dpi" style="flex-basis: 50.0%;justify-content: center;">
-<div id="fig-dpi-4" class="quarto-float quarto-figure quarto-figure-center anchored" width="384" data-fig-align="center">
+<div id="fig-dpi-4" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="384">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-dpi-4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-dpi-4.png" id="fig-dpi-4" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-dpi" width="384">
@@ -1599,7 +1599,7 @@ Figure&nbsp;5: Relationship between oocyst load <span class="math inline">\(L\)<
 <div aria-describedby="fig-oocyst_load_distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-oocyst_load_distribution" style="flex-basis: 50.0%;justify-content: center;">
-<div id="fig-oocyst_load_distribution-1" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-oocyst_load_distribution-1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-oocyst_load_distribution-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-oocyst_load_distribution-1.png" id="fig-oocyst_load_distribution-1" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-oocyst_load_distribution" width="537">
@@ -1611,7 +1611,7 @@ Figure&nbsp;5: Relationship between oocyst load <span class="math inline">\(L\)<
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-oocyst_load_distribution" style="flex-basis: 50.0%;justify-content: center;">
-<div id="fig-oocyst_load_distribution-2" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-oocyst_load_distribution-2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-oocyst_load_distribution-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-oocyst_load_distribution-2.png" id="fig-oocyst_load_distribution-2" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-oocyst_load_distribution" width="537">
@@ -2110,10 +2110,10 @@ Figure&nbsp;11: The oocyst maturation rate as a function of the oocyst size at 7
 <span id="cb85-4"><a href="#cb85-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_split</span>(p) <span class="sc">|&gt;</span> </span>
 <span id="cb85-5"><a href="#cb85-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">walk2</span>(YlOrRd10, <span class="sc">~</span> <span class="fu">with</span>(.x, <span class="fu">lines</span>(m, reduction, <span class="at">col =</span> .y, <span class="at">lwd =</span> lwd_val)))</span>
 <span id="cb85-6"><a href="#cb85-6" aria-hidden="true" tabindex="-1"></a>  </span>
-<span id="cb85-7"><a href="#cb85-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_legend</span>(<span class="st">"bottomright"</span>, <span class="at">title =</span> <span class="st">"proportion of population treated"</span>)</span>
+<span id="cb85-7"><a href="#cb85-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_legend</span>(<span class="st">"bottomleft"</span>, <span class="at">title =</span> <span class="st">"proportion of population treated"</span>)</span>
 <span id="cb85-8"><a href="#cb85-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Takes 1’39” on the M2:</p>
+<p>Takes <mark>1’39” on the M2</mark>:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb86-1"><a href="#cb86-1" aria-hidden="true" tabindex="-1"></a>mtreat1 <span class="ot">&lt;-</span> <span class="fu">mass_treatment</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -2351,7 +2351,7 @@ Figure&nbsp;13: Equilibrium per capita daily case incidence rate as a function o
 <span id="cb98-15"><a href="#cb98-15" aria-hidden="true" tabindex="-1"></a>                                                       EIPmax)))</span>
 <span id="cb98-16"><a href="#cb98-16" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Takes 57’32” on the M2:</p>
+<p>Takes <mark>57’32” on the M2</mark>:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb99"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb99-1"><a href="#cb99-1" aria-hidden="true" tabindex="-1"></a>treati1 <span class="ot">&lt;-</span> <span class="fu">treatment_infected</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -2374,7 +2374,7 @@ Figure&nbsp;13: Equilibrium per capita daily case incidence rate as a function o
 <span id="cb101-4"><a href="#cb101-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">nest</span>(<span class="at">data =</span> <span class="fu">c</span>(R0, reduction)) <span class="sc">|&gt;</span> </span>
 <span id="cb101-5"><a href="#cb101-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">col =</span> YlOrRd10) <span class="sc">|&gt;</span> </span>
 <span id="cb101-6"><a href="#cb101-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">with</span>(<span class="fu">walk2</span>(data, col, <span class="sc">~</span> <span class="fu">with</span>(.x, <span class="fu">lines</span>(R0, reduction, <span class="at">col =</span> .y, <span class="at">lwd =</span> lwd_val))))</span>
-<span id="cb101-7"><a href="#cb101-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_legend</span>(<span class="st">"bottomright"</span>, <span class="at">title =</span> <span class="st">"proportion of cases treated"</span>)</span>
+<span id="cb101-7"><a href="#cb101-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">add_legend</span>(<span class="st">"bottomleft"</span>, <span class="at">title =</span> <span class="st">"proportion of cases treated"</span>)</span>
 <span id="cb101-8"><a href="#cb101-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="cell" data-layout-align="center">
@@ -2398,7 +2398,7 @@ Figure&nbsp;14: <strong>Treatment of infected scenario:</strong> <span class="ma
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb103"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb103-1"><a href="#cb103-1" aria-hidden="true" tabindex="-1"></a>no_effect <span class="ot">&lt;-</span> <span class="cf">function</span>(t, tau) <span class="fu">rep</span>(<span class="dv">0</span>, <span class="fu">length</span>(t))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Takes 18” on the M2:</p>
+<p>Takes <mark>18” on the M2</mark>:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb104"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb104-1"><a href="#cb104-1" aria-hidden="true" tabindex="-1"></a>mtreat1_noTBA_noTRA <span class="ot">&lt;-</span> <span class="fu">mass_treatment</span>(<span class="at">alpha =</span> no_effect, <span class="at">beta =</span> no_effect)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -2417,7 +2417,7 @@ Figure&nbsp;15: same as <a href="#fig-mass_treatment1" class="quarto-xref">Figur
 </div>
 </div>
 </div>
-<p>Takes 7’37” on the M2:</p>
+<p>Takes <mark>7’37” on the M2</mark>:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb106"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb106-1"><a href="#cb106-1" aria-hidden="true" tabindex="-1"></a>treati1_noTBA_noTRA <span class="ot">&lt;-</span> <span class="fu">treatment_infected</span>(<span class="at">alpha =</span> no_effect, <span class="at">beta =</span> no_effect)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -2718,7 +2718,7 @@ Figure&nbsp;17: blablabla.
 <span id="cb127-5"><a href="#cb127-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">na.exclude</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Fitting a model with patient and timepoint as fixed effects:</p>
-<p>Takes 3h36’40” on the M2:</p>
+<p>Takes <mark>3h36’40” on the M2</mark>:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb128"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb128-1"><a href="#cb128-1" aria-hidden="true" tabindex="-1"></a>fit_patient_x_timepoint_fixed <span class="ot">&lt;-</span> <span class="fu">readRDScache</span>(<span class="st">"fit_patient_x_timepoint_fixed.rds"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -2739,7 +2739,7 @@ Figure&nbsp;17: blablabla.
 <span id="cb130-6"><a href="#cb130-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rename</span>(<span class="at">value =</span> size_reduction) <span class="sc">|&gt;</span> </span>
 <span id="cb130-7"><a href="#cb130-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(t)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Takes 12” on the M2:</p>
+<p>Takes <mark>12” on the M2</mark>:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb131"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb131-1"><a href="#cb131-1" aria-hidden="true" tabindex="-1"></a>gamma_fit4dpi2 <span class="ot">&lt;-</span> <span class="fu">with</span>(gamma_data2, <span class="fu">calibrate4dpi</span>(t, value))</span>
 <span id="cb131-2"><a href="#cb131-2" aria-hidden="true" tabindex="-1"></a>gamma3 <span class="ot">&lt;-</span> <span class="fu">with</span>(<span class="fu">as.list</span>(gamma_fit4dpi2), <span class="fu">make_effect</span>(A, k, d, d <span class="sc">/</span> <span class="dv">3</span>))</span>
@@ -2785,7 +2785,7 @@ Figure&nbsp;17: blablabla.
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb136"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb136-1"><a href="#cb136-1" aria-hidden="true" tabindex="-1"></a>mass_treatment_EIP_only <span class="ot">&lt;-</span> <span class="fu">make_it_EIP_only</span>(mass_treatment)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Takes 23” on the M2:</p>
+<p>Takes <mark>23” on the M2</mark>:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb137"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb137-1"><a href="#cb137-1" aria-hidden="true" tabindex="-1"></a>mtreat1_EIP_only <span class="ot">&lt;-</span> <span class="fu">mass_treatment_EIP_only</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -2802,7 +2802,7 @@ Figure&nbsp;17: blablabla.
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb139"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb139-1"><a href="#cb139-1" aria-hidden="true" tabindex="-1"></a>treatment_infected_EIP_only <span class="ot">&lt;-</span> <span class="fu">make_it_EIP_only</span>(treatment_infected)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Takes 7’14” on the M2:</p>
+<p>Takes <mark>7’14” on the M2</mark>:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb140"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb140-1"><a href="#cb140-1" aria-hidden="true" tabindex="-1"></a>treati1_EIP_only <span class="ot">&lt;-</span> <span class="fu">treatment_infected_EIP_only</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -2874,7 +2874,7 @@ Figure&nbsp;17: blablabla.
 <span id="cb144-32"><a href="#cb144-32" aria-hidden="true" tabindex="-1"></a>                                    <span class="sc">~</span> <span class="fu">bquote</span>(mu <span class="sc">==</span> <span class="dv">1</span><span class="sc">/</span>.(.x) <span class="sc">~</span> <span class="fu">plain</span>(day)<span class="sc">^</span>{<span class="sc">-</span><span class="dv">1</span>}))))</span>
 <span id="cb144-33"><a href="#cb144-33" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Takes 44” on the M2:</p>
+<p>Takes <mark>44” on the M2</mark>:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb145"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb145-1"><a href="#cb145-1" aria-hidden="true" tabindex="-1"></a>mtreat1n14 <span class="ot">&lt;-</span> <span class="fu">mass_treatment_p1</span>(<span class="at">n =</span> <span class="dv">14</span>)</span>
 <span id="cb145-2"><a href="#cb145-2" aria-hidden="true" tabindex="-1"></a>mtreat1a05 <span class="ot">&lt;-</span> <span class="fu">mass_treatment_p1</span>(<span class="at">a =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
@@ -2893,7 +2893,7 @@ Figure&nbsp;17: blablabla.
 <div aria-describedby="fig-mass_treatment_sensitivity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-mass_treatment_sensitivity" style="flex-basis: 33.3%;justify-content: center;">
-<div id="fig-mass_treatment_sensitivity-1" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-mass_treatment_sensitivity-1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-mass_treatment_sensitivity-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-mass_treatment_sensitivity-1.png" id="fig-mass_treatment_sensitivity-1" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-mass_treatment_sensitivity" width="537">
@@ -2905,7 +2905,7 @@ Figure&nbsp;17: blablabla.
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-mass_treatment_sensitivity" style="flex-basis: 33.3%;justify-content: center;">
-<div id="fig-mass_treatment_sensitivity-2" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-mass_treatment_sensitivity-2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-mass_treatment_sensitivity-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-mass_treatment_sensitivity-2.png" id="fig-mass_treatment_sensitivity-2" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-mass_treatment_sensitivity" width="537">
@@ -2917,7 +2917,7 @@ Figure&nbsp;17: blablabla.
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-mass_treatment_sensitivity" style="flex-basis: 33.3%;justify-content: center;">
-<div id="fig-mass_treatment_sensitivity-3" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-mass_treatment_sensitivity-3" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-mass_treatment_sensitivity-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-mass_treatment_sensitivity-3.png" id="fig-mass_treatment_sensitivity-3" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-mass_treatment_sensitivity" width="537">
@@ -2931,7 +2931,7 @@ Figure&nbsp;17: blablabla.
 </div>
 <div class="quarto-layout-row">
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-mass_treatment_sensitivity" style="flex-basis: 33.3%;justify-content: center;">
-<div id="fig-mass_treatment_sensitivity-4" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-mass_treatment_sensitivity-4" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-mass_treatment_sensitivity-4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-mass_treatment_sensitivity-4.png" id="fig-mass_treatment_sensitivity-4" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-mass_treatment_sensitivity" width="537">
@@ -2943,7 +2943,7 @@ Figure&nbsp;17: blablabla.
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-mass_treatment_sensitivity" style="flex-basis: 33.3%;justify-content: center;">
-<div id="fig-mass_treatment_sensitivity-5" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-mass_treatment_sensitivity-5" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-mass_treatment_sensitivity-5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-mass_treatment_sensitivity-5.png" id="fig-mass_treatment_sensitivity-5" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-mass_treatment_sensitivity" width="537">
@@ -2955,7 +2955,7 @@ Figure&nbsp;17: blablabla.
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-mass_treatment_sensitivity" style="flex-basis: 33.3%;justify-content: center;">
-<div id="fig-mass_treatment_sensitivity-6" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-mass_treatment_sensitivity-6" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-mass_treatment_sensitivity-6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-mass_treatment_sensitivity-6.png" id="fig-mass_treatment_sensitivity-6" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-mass_treatment_sensitivity" width="537">
@@ -3010,7 +3010,7 @@ Figure&nbsp;18: Sensitivity analysis for the mass treatment.
 <span id="cb148-22"><a href="#cb148-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>(<span class="dv">1</span>, <span class="at">type =</span> <span class="st">"n"</span>, <span class="at">ann =</span> <span class="cn">FALSE</span>, <span class="at">axes =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb148-23"><a href="#cb148-23" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Takes 25’30” on the M2:</p>
+<p>Takes <mark>25’30” on the M2</mark>:</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb149"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb149-1"><a href="#cb149-1" aria-hidden="true" tabindex="-1"></a>treati1n14 <span class="ot">&lt;-</span> <span class="fu">treatment_infected_p1</span>(<span class="at">n =</span> <span class="dv">14</span>)</span>
 <span id="cb149-2"><a href="#cb149-2" aria-hidden="true" tabindex="-1"></a>treati1a05 <span class="ot">&lt;-</span> <span class="fu">treatment_infected_p1</span>(<span class="at">a =</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">2</span>)</span>
@@ -3038,7 +3038,7 @@ Figure&nbsp;18: Sensitivity analysis for the mass treatment.
 <div aria-describedby="fig-treatment_infected_sensitivity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-treatment_infected_sensitivity" style="flex-basis: 33.3%;justify-content: center;">
-<div id="fig-treatment_infected_sensitivity-1" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-treatment_infected_sensitivity-1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-treatment_infected_sensitivity-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-1.png" id="fig-treatment_infected_sensitivity-1" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-treatment_infected_sensitivity" width="537">
@@ -3050,7 +3050,7 @@ Figure&nbsp;18: Sensitivity analysis for the mass treatment.
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-treatment_infected_sensitivity" style="flex-basis: 33.3%;justify-content: center;">
-<div id="fig-treatment_infected_sensitivity-2" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-treatment_infected_sensitivity-2" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-treatment_infected_sensitivity-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-2.png" id="fig-treatment_infected_sensitivity-2" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-treatment_infected_sensitivity" width="537">
@@ -3062,7 +3062,7 @@ Figure&nbsp;18: Sensitivity analysis for the mass treatment.
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-treatment_infected_sensitivity" style="flex-basis: 33.3%;justify-content: center;">
-<div id="fig-treatment_infected_sensitivity-3" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-treatment_infected_sensitivity-3" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-treatment_infected_sensitivity-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-3.png" id="fig-treatment_infected_sensitivity-3" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-treatment_infected_sensitivity" width="537">
@@ -3076,7 +3076,7 @@ Figure&nbsp;18: Sensitivity analysis for the mass treatment.
 </div>
 <div class="quarto-layout-row">
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-treatment_infected_sensitivity" style="flex-basis: 33.3%;justify-content: center;">
-<div id="fig-treatment_infected_sensitivity-4" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-treatment_infected_sensitivity-4" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-treatment_infected_sensitivity-4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-4.png" id="fig-treatment_infected_sensitivity-4" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-treatment_infected_sensitivity" width="537">
@@ -3088,7 +3088,7 @@ Figure&nbsp;18: Sensitivity analysis for the mass treatment.
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-treatment_infected_sensitivity" style="flex-basis: 33.3%;justify-content: center;">
-<div id="fig-treatment_infected_sensitivity-5" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-treatment_infected_sensitivity-5" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-treatment_infected_sensitivity-5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-5.png" id="fig-treatment_infected_sensitivity-5" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-treatment_infected_sensitivity" width="537">
@@ -3100,7 +3100,7 @@ Figure&nbsp;18: Sensitivity analysis for the mass treatment.
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-treatment_infected_sensitivity" style="flex-basis: 33.3%;justify-content: center;">
-<div id="fig-treatment_infected_sensitivity-6" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-treatment_infected_sensitivity-6" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-treatment_infected_sensitivity-6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-6.png" id="fig-treatment_infected_sensitivity-6" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-treatment_infected_sensitivity" width="537">
@@ -3114,7 +3114,7 @@ Figure&nbsp;18: Sensitivity analysis for the mass treatment.
 </div>
 <div class="quarto-layout-row">
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-treatment_infected_sensitivity" style="flex-basis: 33.3%;justify-content: center;">
-<div id="fig-treatment_infected_sensitivity-7" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-treatment_infected_sensitivity-7" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-treatment_infected_sensitivity-7-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-7.png" id="fig-treatment_infected_sensitivity-7" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-treatment_infected_sensitivity" width="537">
@@ -3126,7 +3126,7 @@ Figure&nbsp;18: Sensitivity analysis for the mass treatment.
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-treatment_infected_sensitivity" style="flex-basis: 33.3%;justify-content: center;">
-<div id="fig-treatment_infected_sensitivity-8" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-treatment_infected_sensitivity-8" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-treatment_infected_sensitivity-8-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-8.png" id="fig-treatment_infected_sensitivity-8" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-treatment_infected_sensitivity" width="537">
@@ -3138,7 +3138,7 @@ Figure&nbsp;18: Sensitivity analysis for the mass treatment.
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-treatment_infected_sensitivity" style="flex-basis: 33.3%;justify-content: center;">
-<div id="fig-treatment_infected_sensitivity-9" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-treatment_infected_sensitivity-9" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-treatment_infected_sensitivity-9-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-9.png" id="fig-treatment_infected_sensitivity-9" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-treatment_infected_sensitivity" width="537">
@@ -3152,7 +3152,7 @@ Figure&nbsp;18: Sensitivity analysis for the mass treatment.
 </div>
 <div class="quarto-layout-row">
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-treatment_infected_sensitivity" style="flex-basis: 33.3%;justify-content: center;">
-<div id="fig-treatment_infected_sensitivity-10" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-treatment_infected_sensitivity-10" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-treatment_infected_sensitivity-10-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-10.png" id="fig-treatment_infected_sensitivity-10" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-treatment_infected_sensitivity" width="537">
@@ -3164,7 +3164,7 @@ Figure&nbsp;18: Sensitivity analysis for the mass treatment.
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-treatment_infected_sensitivity" style="flex-basis: 33.3%;justify-content: center;">
-<div id="fig-treatment_infected_sensitivity-11" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-treatment_infected_sensitivity-11" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-treatment_infected_sensitivity-11-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-11.png" id="fig-treatment_infected_sensitivity-11" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-treatment_infected_sensitivity" width="537">
@@ -3176,7 +3176,7 @@ Figure&nbsp;18: Sensitivity analysis for the mass treatment.
 </div>
 </div>
 <div class="cell-output-display quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-treatment_infected_sensitivity" style="flex-basis: 33.3%;justify-content: center;">
-<div id="fig-treatment_infected_sensitivity-12" class="quarto-float quarto-figure quarto-figure-center anchored" width="537.6" data-fig-align="center">
+<div id="fig-treatment_infected_sensitivity-12" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center" width="537.6">
 <figure class="quarto-float quarto-subfloat-fig figure">
 <div aria-describedby="fig-treatment_infected_sensitivity-12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-12.png" id="fig-treatment_infected_sensitivity-12" class="img-fluid quarto-figure quarto-figure-center anchored figure-img" data-ref-parent="fig-treatment_infected_sensitivity" width="537">

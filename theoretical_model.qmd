@@ -825,7 +825,7 @@ Fitting the model to the data at 4 dpi:
 (alpha_fit4dpi <- with(alpha_data, calibrate4dpi(t, value)))
 ```
 
-Fitting the model to the boostrap samples of the data (it takes 12" on the M2 and 83"
+Fitting the model to the boostrap samples of the data (it takes <mark>12" on the M2</mark> and 83"
 on the i7):
 
 ```{r eval = FALSE, purl = FALSE}
@@ -1557,11 +1557,11 @@ plot_mass_treatment <- function(data) {
     group_split(p) |> 
     walk2(YlOrRd10, ~ with(.x, lines(m, reduction, col = .y, lwd = lwd_val)))
   
-  add_legend("bottomright", title = "proportion of population treated")
+  add_legend("bottomleft", title = "proportion of population treated")
 }
 ```
 
-Takes 1'39" on the M2:
+Takes <mark>1'39" on the M2</mark>:
 
 ```{r eval = FALSE, purl = FALSE}
 mtreat1 <- mass_treatment()
@@ -1777,7 +1777,7 @@ treatment_infected <- function(p = 1:10 / 10, R0 = seq(1.1, 100, le = 100),
 }
 ```
 
-Takes 57'32" on the M2:
+Takes <mark>57'32" on the M2</mark>:
 
 ```{r eval = FALSE, purl = FALSE}
 treati1 <- treatment_infected()
@@ -1812,7 +1812,7 @@ plot_treatment_infected <- function(data, ...) {
     nest(data = c(R0, reduction)) |> 
     mutate(col = YlOrRd10) |> 
     with(walk2(data, col, ~ with(.x, lines(R0, reduction, col = .y, lwd = lwd_val))))
-  add_legend("bottomright", title = "proportion of cases treated")
+  add_legend("bottomleft", title = "proportion of cases treated")
 }
 ```
 
@@ -1831,7 +1831,7 @@ plot_treatment_infected(treati1, xlim = c(0, 100), ylim = c(.9, 1))
 no_effect <- function(t, tau) rep(0, length(t))
 ```
 
-Takes 18" on the M2:
+Takes <mark>18" on the M2</mark>:
 
 ```{r eval = FALSE, purl = FALSE}
 mtreat1_noTBA_noTRA <- mass_treatment(alpha = no_effect, beta = no_effect)
@@ -1853,7 +1853,7 @@ if (file_exists("mtreat1_noTBA_noTRA.rds")) {
 plot_mass_treatment(mtreat1_noTBA_noTRA)
 ```
 
-Takes 7'37" on the M2:
+Takes <mark>7'37" on the M2</mark>:
 
 ```{r eval = FALSE, purl = FALSE}
 treati1_noTBA_noTRA <- treatment_infected(alpha = no_effect, beta = no_effect)
@@ -2118,7 +2118,7 @@ oocyst_count2 <- oocyst_count |>
 
 Fitting a model with patient and timepoint as fixed effects:
 
-Takes 3h36'40" on the M2:
+Takes <mark>3h36'40" on the M2</mark>:
 
 ```{r}
 fit_patient_x_timepoint_fixed <- readRDScache("fit_patient_x_timepoint_fixed.rds")
@@ -2145,7 +2145,7 @@ gamma_data2 <- fit_patient_x_timepoint_fixed |>
   arrange(t)
 ```
 
-Takes 12" on the M2:
+Takes <mark>12" on the M2</mark>:
 
 ```{r eval = FALSE, purl = FALSE}
 gamma_fit4dpi2 <- with(gamma_data2, calibrate4dpi(t, value))
@@ -2196,7 +2196,7 @@ make_it_EIP_only <- function(f, new_gamma = gamma3) {
 mass_treatment_EIP_only <- make_it_EIP_only(mass_treatment)
 ```
 
-Takes 23" on the M2:
+Takes <mark>23" on the M2</mark>:
 
 ```{r eval = FALSE, purl = FALSE}
 mtreat1_EIP_only <- mass_treatment_EIP_only()
@@ -2219,7 +2219,7 @@ plot_mass_treatment(mtreat1_EIP_only)
 treatment_infected_EIP_only <- make_it_EIP_only(treatment_infected)
 ```
 
-Takes 7'14" on the M2:
+Takes <mark>7'14" on the M2</mark>:
 
 ```{r eval = FALSE, purl = FALSE}
 treati1_EIP_only <- treatment_infected_EIP_only()
@@ -2300,7 +2300,7 @@ plot_treatment_sensitivity <- function(plot_treatment_frame, y = m,
 }
 ```
 
-Takes 44" on the M2:
+Takes <mark>44" on the M2</mark>:
 
 ```{r eval = FALSE, purl = FALSE}
 mtreat1n14 <- mass_treatment_p1(n = 14)
@@ -2416,7 +2416,7 @@ plot_treatment_sensitivity2 <- function(c_effect, r_effect, location = "bottomle
 }
 ```
 
-Takes 25'30" on the M2:
+Takes <mark>25'30" on the M2</mark>:
 
 ```{r eval = FALSE, purl = FALSE}
 treati1n14 <- treatment_infected_p1(n = 14)
