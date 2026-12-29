@@ -2274,7 +2274,6 @@ plot_treatment_sensitivity <- function(plot_treatment_frame, y = m,
          legend = as.expression(map(3:2,
                                     ~ bquote(a == 1/.(.x) ~ plain(day)^{-1}))))
   
-#  cols <- c(3, 2, 4)
   plot_treatment_frame(mu_effect)
   mu_effect |> 
     arrange(mu) |> 
@@ -2367,29 +2366,37 @@ list(data_preparation(mtreat1, mtreat1n14, mtreat1a05, mtreat1mu7),
 ### Treatment of infected
 
 ```{r}
-data_preparation_infected <- function(original, n14, a05, mu7, c02, r30) {
-  tmp <- data_preparation(original, n14, a05, mu7)
-  tmp$c_effect <- bind_rows(original |> filter_out(p < 1) |> mutate(c = c_default),
-                            mutate(c02, c = .2))
-  tmp$r_effect <- bind_rows(original |> filter_out(p < 1) |> mutate(r = r_default),
-                            mutate(r30, r = 1 / 30 / 30))
-  tmp
+data_preparation2 <- function(original, c02, r30) {
+  original <- filter_out(original, p < 1)
+  list(c_effect = bind_rows(mutate(original, c = c_default),
+                            mutate(c02, c = .2)),
+       r_effect = bind_rows(mutate(original, r = r_default),
+                            mutate(r30, r = 1 / 30 / 30)))
 }
 ```
 
 ```{r}
-plot_treatment_infected_sensitivity <- function(n_effect, a_effect, mu_effect, c_effect,
-                                                location = "bottomleft") {
-  cols <- c(2, 4)
-  plot_treatment_infected_frame(c_effect)
+plot_treatment_sensitivity2 <- function(c_effect, r_effect, location = "bottomleft") {
+  cols <- c(4, 2)
+  plot_treatment_frame <- function(...) {
+    plot_treatment_infected_frame(..., ylim = c(.9, 1))
+  }
+
+  plot_treatment_frame(c_effect)
   c_effect |> 
     group_split(c) |> 
     walk2(cols, ~ with(.x, lines(R0, reduction, col = .y, lwd = lwd_val)))
-  legend(location, legend = paste("n =", c(10, 14), "days"),
+  legend(location, legend = paste("c =", c(0.2, 0.5)),
          lty = 1, lwd = lwd_val, col = cols)
 
-  plot_treatment_sensitivity(plot_treatment_infected_frame,
-                             n_effect, a_effect, mu_effect, location)
+  plot_treatment_frame(r_effect)
+  r_effect |> 
+    group_split(r) |> 
+    walk2(cols, ~ with(.x, lines(R0, reduction, col = .y, lwd = lwd_val)))
+  legend(location, legend = paste("r =", c("1/30", "1/6")),
+         lty = 1, lwd = lwd_val, col = cols)
+  
+  plot(1, type = "n", ann = FALSE, axes = FALSE)
 }
 ```
 
@@ -2483,34 +2490,6 @@ if (file_exists("treati1_EIP_only_r30.rds")) {
 ```
 
 ```{r}
-plot_treatment_infected_sensitivity <- function(n_effect, a_effect, mu_effect,
-                                                c_effect, r_effect,
-                                                location = "bottomleft") {
-  cols <- c(2, 4)
-  
-  plot_frame <- function(...) plot_treatment_infected_frame(..., ylim = c(.9, 1))
-  
-  plot_treatment_sensitivity(plot_frame, R0,
-                             n_effect, a_effect, mu_effect, location)
-  
-  plot_frame(c_effect)
-  c_effect |> 
-    group_split(c) |> 
-    walk2(rev(cols), ~ with(.x, lines(R0, reduction, col = .y, lwd = lwd_val)))
-  legend(location, legend = paste("c =", c(0.2, 0.5)),
-         lty = 1, lwd = lwd_val, col = cols)
-  
-  plot_frame(c_effect)
-  r_effect |> 
-    group_split(r) |> 
-    walk2(rev(cols), ~ with(.x, lines(R0, reduction, col = .y, lwd = lwd_val)))
-  legend(location, legend = paste("r =", c("1/6", "1/30")),
-         lty = 1, lwd = lwd_val, col = cols)
-}
-```
-
-
-```{r}
 #| label: fig-treatment_infected_sensitivity
 #| layout-ncol: 3
 #| fig-cap: "Sensitivity analysis for the treatment of infected."
@@ -2522,23 +2501,17 @@ plot_treatment_infected_sensitivity <- function(n_effect, a_effect, mu_effect,
 #|   - ''
 #|   - ''
 
-list(data_preparation_infected(treati1, treati1n14, treati1a05, treati1mu7,
-                               treati1c02, treati1r30),
-     data_preparation_infected(treati1_EIP_only, treati1_EIP_only_n14,
-                               treati1_EIP_only_a05, treati1_EIP_only_mu7,
-                               treati1_EIP_only_c02, treati1_EIP_only_r30)) |> 
-  walk(~ with(.x, plot_treatment_infected_sensitivity(n_effect, a_effect, mu_effect,
-                                                      c_effect, r_effect,
-                                                      location = "bottomright")))
+list(data_preparation(treati1, treati1n14, treati1a05, treati1mu7),
+     data_preparation(treati1_EIP_only, treati1_EIP_only_n14,
+                      treati1_EIP_only_a05, treati1_EIP_only_mu7)) |> 
+  walk(~ with(.x, plot_treatment_sensitivity(
+    function(...) plot_treatment_infected_frame(..., ylim = c(.9, 1)), R0,
+    n_effect, a_effect, mu_effect, location = "bottomright")))
+
+list(data_preparation2(treati1, treati1c02, treati1r30),
+     data_preparation2(treati1, treati1_EIP_only_c02, treati1_EIP_only_r30)) |> 
+  walk(~ with(.x, plot_treatment_sensitivity2(c_effect, r_effect)))
 ```
 
-```{r eval = FALSE}
-a[[1]]$c_effect
 
-a[[1]]$c_effect |> 
-  filter(c == .2)
-
-a[[1]]$c_effect |> 
-  filter(c == .5)
-```
 
