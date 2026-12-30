@@ -1901,6 +1901,9 @@ oocyst_size <- oocyst_size |>
 The distribution of the oocyst sizes at 7 dpi:
 
 ```{r}
+#| label: fig-distribution_oosize_tpt1
+#| fig-cap: caption.
+
 densities <- oocyst_size |> 
   mutate(across(area, log10)) |> 
   select(time_point, area, color) |> 
@@ -1939,6 +1942,9 @@ legend("topleft", legend = names(color_dpa), col = color_dpa, lty = 1, lwd = lwd
 An other vizualization of the distribution of the oocyst sizes at 7 dpi:
 
 ```{r}
+#| label: fig-distribution_oosize_tpt2
+#| fig-cap: caption.
+
 xs <- seq(1, log10(5000), le = 512)
 
 time_points <- names(color_dpa) 
@@ -1964,6 +1970,9 @@ box(bty = "o")
 The log-normal fit on the `H00` time point:
 
 ```{r}
+#| label: fig-log-normal_fit_quality1
+#| fig-cap: caption.
+
 H00 <- oocyst_size |> 
   filter(time_point == "H00") |> 
   pull(area)
@@ -1985,7 +1994,7 @@ legend("topright", legend = c("kernel density", "log-normal fit"), lty = 1,
 The quality of the log-normal fit as compared to the kernel density estimate:
 
 ```{r fig.height = eps * 5, fig.width = eps * 5, margin1 = FALSE, margin2 = TRUE}
-#| label: fig-log_normal_fit_quality
+#| label: fig-log_normal_fit_quality2
 #| fig-cap: blablabla.
 
 ys2 <- with(fitdstr, dlnorm(dst$x, meanlog, sdlog))
@@ -2011,6 +2020,9 @@ The between-mosquito variability of the distribution of oocyst size at 7 dpi and
 point `H00`:
 
 ```{r}
+#| label: fig-log-normal_fit_across_mosquitoes
+#| fig-cap: caption.
+
 densities <- oocyst_size |> 
   filter(time_point == "H00") |> 
   select(patient_id, mosquito_id, area) |> 
@@ -2037,6 +2049,9 @@ The relationship between the mean and standard deviation of the oocyst sizes at 
 dpi and $\tau = 0$ dpt:
 
 ```{r}
+#| label: fig-mean_sd_relationship1
+#| fig-cap: caption.
+
 oo_size_mu_sd <- oocyst_size |> 
   filter(time_point == "H00") |> 
   select(patient_id, mosquito_id, area) |> 
@@ -2062,6 +2077,9 @@ abline(mod)
 The same across all the time points:
 
 ```{r}
+#| label: fig-mean_sd_relationship2
+#| fig-cap: caption.
+
 oo_size_mu_sd <- oocyst_size |> 
   select(time_point, patient_id, mosquito_id, area) |> 
   summarise(mu = mean(area),
@@ -2167,6 +2185,9 @@ gamma_trajectories2 <- trajectories(gamma_model_4dpi2)
 ```
 
 ```{r}
+#| label: fig-gamma4dpi_new
+#| fig-cap: caption.
+
 plot_data_model(gamma_data2, gamma3, gamma_trajectories2,
                 expression("reduction" ~ gamma ~ "of the oocyst size at 7 dpi"))
 ```
@@ -2178,6 +2199,9 @@ detection <- function(x, d50, b) 1 / (1 + exp(-b * (log(x) - log(d50))))
 ```
 
 ```{r}
+#| label: fig-detection_curve
+#| fig-cap: caption.
+
 xs <- seq(0, 1000, le = 512)
 plot(xs, with(fit_patient_x_timepoint_fixed, detection(xs, d50, b)),
      type = "l", ylim = 0:1, lwd = lwd_val, col = 4,
@@ -2212,6 +2236,9 @@ if (file_exists("mtreat1_EIP_only.rds")) {
 ```
 
 ```{r}
+#| label: fig-mass_treatment1_new
+#| fig-cap: caption.
+
 plot_mass_treatment(mtreat1_EIP_only)
 ```
 
@@ -2235,6 +2262,9 @@ if (file_exists("treati1_EIP_only.rds")) {
 ```
 
 ```{r}
+#| label: fig-treatment_infected1_new
+#| fig-cap: caption.
+
 plot_treatment_infected(treati1_EIP_only, xlim = c(0, 100), ylim = c(.9, 1))
 ```
 
