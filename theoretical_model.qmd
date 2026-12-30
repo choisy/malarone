@@ -1309,9 +1309,12 @@ rates_sizes <- left_join(rates, oocyst_sizes_7dpi, c("group", "meal"))
 The modelled relationship between rate and size:
 
 ```{r}
-mod_size2rate <- lm(rate ~ size, rates_sizes)
-make_size2rate <- function(m) function(s) predict(m, list(size = s))
-size2rate <- make_size2rate(mod_size2rate)
+mod_size2rate <- nls(rate ~ a * size^b, rates_sizes, list(a = .03, b = .5))
+make_size2rate <- function(a, b) function(size) a * size^b
+size2rate <- mod_size2rate |> 
+  coef() |> 
+  as.list() |> 
+  with(make_size2rate(a, b))
 ```
 
 Let's look at the relationship between rate and size at 7 dpi:
@@ -1324,7 +1327,7 @@ with(rates_sizes, plot(size, rate, col = cols_shaw, pch = 19, cex = 1.5,
      xlim = c(0, 1100), ylim = c(0, 1.1),     
      xlab = axis_label_mean_oocyst_size, ylab = "oocyst maturity rate"))
 
-abline(mod_size2rate, col = "grey", lwd = lwd_val)
+curve(size2rate, 0, 1150, 1024, TRUE, col = "grey", lwd = lwd_val)
 legend_shaw(pch = 19)
 ```
 
@@ -1361,6 +1364,21 @@ xi <- oocyst_size |>
   make_xi()
 ```
 
+```{r fig.height = eps * 5, fig.width = eps * 5, margin1 = FALSE, margin2 = TRUE}
+#| label: fig-xi
+#| fig-cap: caption.
+
+q_vals <- seq(0, 1, le = 1024)
+xi_vals <- xi(q_vals)
+
+opar <- par(pty = "s", xpd = TRUE, plt = c(.15, .95, .15, .95))
+plot(q_vals, xi_vals, type = "l", lwd = lwd_val, col = 4, xaxs = "i", yaxs = "i",
+     xlab = expression("reduction factor" ~ italic(q) ~ "of oocyst size"),
+     ylab = expression("reduction factor" ~ xi ~ "of oocyst maturation rate"))
+segments(0, 0, 1, 1)
+box(bty = "o")
+par(opar)
+```
 
 
 ## Mass treatment
