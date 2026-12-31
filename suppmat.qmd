@@ -278,7 +278,7 @@ $$ {#eq-kappa}
 We are now left with the problem of finding an expression of the function $\xi(q)$
 that converts a reduction factor $q$ of the oocyst size at 7 dpi into a reduction
 factor of the parasite maturation rate. For that, we used the data from Figures 1C and
-3C of Shaw *et al.* (2020) @shaw2020 on *P. faliparum* in *An. gambiae* as shown on
+3C of Shaw *et al.* (2020) @shaw2020 on *P. falciparum* in *An. gambiae* as shown on
 @fig-shaw2020.
 
 ::: {#fig-shaw2020 layout-ncol=2}
@@ -287,7 +287,7 @@ factor of the parasite maturation rate. For that, we used the data from Figures 
 ![](theoretical_model_files/figure-html/fig-proportion_infectious_mosquitoes_all-1.png)
 
 Data from Figures 1C (a) and 3C (b) of Shaw *et al.* (2020) @shaw2020 on
-*P. faliparum* in *An. gambiae*. These data show 2 strains of mosquitoes (dsGFP and
+*P. falciparum* in *An. gambiae*. These data show 2 strains of mosquitoes (dsGFP and
 dsLp) receiving each 1 or 2 blood meals, making a total of 4 combinations. The left
 panel shows the mean oocyst size at 7 dpi whereas the right panel shows the proportion
 of infectious mosquitoes as a function of time post infection.
@@ -298,16 +298,17 @@ mosquitoes as a function of time post infection (right panel of @fig-shaw2020) b
 logistic growth model from which we extracted the growth rate parameter that we
 interpreted as the oocyst maturity rate. We then related this oocyst maturity rate to
 the mean oocyst size at 7 dpi as computed from the data of the right panel of
-@fig-shaw2020, modelling the relationship with a 2-parameter power-law function
+@fig-shaw2020, modelling the relationship with the following 2-parameter power-law
+function:
 
 $$
 r_m(s_{\mbox{\tiny 7dpi}}) = g\cdot s_{\mbox{\tiny 7dpi}}^d
-$$
+$$ {#eq-size2rate}
 
-ensuring $r_m(s_{\mbox{\tiny 7dpi}} = 0) = 0$. Once this model is fit to the data we
-can use the $d$ value for the function $\xi(q)$ that converts a reduction factor $q$ of
-the oocyst size at 7 dpi into a reduction factor of the parasite maturation rate using
-the following formula:
+ensuring $r_m(s_{\mbox{\tiny 7dpi}} = 0) = 0$. After having fit this model of
+@eq-size2rate to the data of @fig-shaw2020, we used the estimate of the $d$ parameter
+for the function $\xi(q)$ that converts a reduction factor $q$ of the oocyst size at 7
+dpi into a reduction factor of the parasite maturation rate using the following formula:
 
 $$
 \xi(q) = q^d
@@ -321,22 +322,22 @@ The results are shown on @fig-rate_x_size7dpi.
 
 ![](theoretical_model_files/figure-html/fig-xi-1.png)
 
-Left: relationship between the mean oocyst size at 7 dpi and the oocyst
+Left: relationship of @eq-size2rate between the mean oocyst size at 7 dpi and the oocyst
 maturation rate derived from the data of Shaw *et al.* (2020) @shaw2020 shown in
-@fig-shaw2020. Right: function $\xi(q)$ that converts a reduction factor $q$ of the
-oocyst size at 7 dpi into a reduction factor of the parasite maturation rate.
+@fig-shaw2020. Right: function $\xi(q)$ of @eq-xi that converts a reduction factor $q$
+of the oocyst size at 7 dpi into a reduction factor of the parasite maturation rate.
 
 :::
 
 
 ### $R_0$ reduction effect
 
-Putting the extension of EIP and the reduction ofinfectiousness (@eq-theta)  in the
-presence of drug, the reduction $\rho$ of $R_0$ reads
+Putting the extension of EIP and the reduction of infectiousness (@eq-theta)  in the
+presence of drug together, the reduction $\rho$ of $R_0$ reads
 
 $$
 \rho(m, p(m), h, a, \mu, n, \alpha, \beta, \gamma) = e^{-(T - n)\mu} \int_0^{+\infty}\mu e^{-\mu\tau}\zeta(\lambda(\tau,m,h))d\tau.
-$$
+$$ {#eq-rho}
 
 with $T$ implicitly defined as the solution of
 
@@ -357,41 +358,45 @@ $$
 h(t) \sim \operatorname{Unif}(0, m_t) = \frac{1}{m_t}
 $$
 
-and the reduction factor of $R_0$ simply reads
+and the reduction factor of $R_0$ (@eq-rho) simply reads
 
 $$
-\rho(m_t, p_t, 1 / m_t, a, \mu, n, \alpha, \beta, \gamma)
+\rho(m_t, p_t, 1 / m_t, a, \mu, n, \alpha, \beta, \gamma).
 $$
 
 With a uniform distribution of times post treatment, @eq-l becomes
 
 $$
-l(\tau, m_t, \operatorname{Unif}(0, m_t)) = 1 - \frac{1}{m_t} \int_0^{m_t}[1 - (1 - \alpha(t, \tau))(1 - \beta(t, \tau))]dt.
+l(\tau, m_t, \operatorname{Unif}(0, m_t)) = 1 - \frac{1}{m_t} \int_0^{m_t}[1 - (1 - \alpha(t, \tau))(1 - \beta(t, \tau))]dt,
 $$
 
 @eq-lambda becomes
 
 $$
-\lambda(\tau, m_t, \operatorname{Unif}(0, m_t)) = \exp\left[-\frac{ap_t}{m_t}\int_0^\tau\int_0^{m_t}[1 - (1 - \alpha(t, u))(1 - \beta(t, u))]dtdu\right].
+\lambda(\tau, m_t, \operatorname{Unif}(0, m_t)) = \exp\left[-\frac{ap_t}{m_t}\int_0^\tau\int_0^{m_t}[1 - (1 - \alpha(t, u))(1 - \beta(t, u))]dtdu\right],
 $$ 
 
 @eq-q becomes
 
 $$
-q(\tau,m_t,\operatorname{Unif}(0, m_t)) = 1 - \frac{1}{m_t}\int_0^{m_t} \gamma(t, \tau) dt
+q(\tau,m_t,\operatorname{Unif}(0, m_t)) = 1 - \frac{1}{m_t}\int_0^{m_t} \gamma(t, \tau) dt,
 $$
-@eq-kappa becomes
+and @eq-kappa becomes
 
 $$
-\kappa(\tau,m_t,\operatorname{Unif}(0, m_t)) = \exp\left[-ap_t \int_0^\tau (1-\xi(1 - \frac{1}{m_t}\int_0^{m_t} \gamma(t, s) dt))\,ds\right]
+\kappa(\tau,m_t,\operatorname{Unif}(0, m_t)) = \exp\left[-ap_t \int_0^\tau (1-\xi(1 - \frac{1}{m_t}\int_0^{m_t} \gamma(t, s) dt))\,ds\right].
 $$
 
-which leads to the following output:
+In these conditions, @fig-mass_treatment1 shows the $R_0$ reduction factor as a
+function of the drug intake frequency $1/m_t$ ($x$-axis) and the proportion $p_t$ of
+the total population taking the drug (color code).
 
 ::: {#fig-mass_treatment1}
 ![](theoretical_model_files/figure-html/fig-mass_treatment1-1.png)
 
-Caption
+$R_0$ reduction factor as a function of the drug intake frequency $1/m_t$ ($x$-axis)
+and the proportion $p_t$ of the total population taking the drug (color code). Model
+parameters are $a = 1/3$ /day, $\mu = 1/14$ /day and $n = 10$ days.
 :::
 
 
@@ -399,47 +404,51 @@ Caption
 #### Treatment of clinical cases
 
 If a proportion $p_i$ of new clinical cases is treated and if $I_c$ is the equilibrium
-per capita rate of clinical cases then $p_i\bar{I}_c$ is the equilibrium per
-capita incidence rate of treatment. It follows from this that
+per-capita incidence rate of clinical cases, then $p_i\bar{I}_c$ is the equilibrium
+per-capita incidence rate of treatment and it follows from this that
 
 $$
 h(t) \sim \operatorname{Exp}(p_i\bar{I}_c) = p_i\bar{I}_c e^{-p_i\bar{I}_ct}
 $$
 
-and the reduction factor of $R_0$ simply reads
+and the reduction factor of $R_0$ (@eq-rho) now reads
 
 $$
-\rho(+\infty, 1, p_i\bar{I}_c e^{-p_i\bar{I}_ct}, a, \mu, n, \alpha, \beta, \gamma)
+\rho(+\infty, 1, p_i\bar{I}_c e^{-p_i\bar{I}_ct}, a, \mu, n, \alpha, \beta, \gamma).
 $$
 
 With an exponential distribution of times post treatment, @eq-l becomes
 
 $$
-l(\tau, +\infty, \operatorname{Exp}(p_i\bar{I}_c)) = 1 - p_i\bar{I}_c\int_0^{+\infty}[1 - (1 - \alpha(t, \tau))(1 - \beta(t, \tau))] e^{-p_i\bar{I}_ct}dt.
+l(\tau, +\infty, \operatorname{Exp}(p_i\bar{I}_c)) = 1 - p_i\bar{I}_c\int_0^{+\infty}[1 - (1 - \alpha(t, \tau))(1 - \beta(t, \tau))] e^{-p_i\bar{I}_ct}dt,
 $$
+
 @eq-lambda becomes
 
 $$
-\lambda(\tau, +\infty, \operatorname{Exp}(p_i\bar{I}_c)) = \exp\left[-ap_i\bar{I}_c\int_0^\tau\int_0^{+\infty}[1 - (1 - \alpha(t, u))(1 - \beta(t, u))] e^{-p_i\bar{I}_ct}dtdu\right].
+\lambda(\tau, +\infty, \operatorname{Exp}(p_i\bar{I}_c)) = \exp\left[-ap_i\bar{I}_c\int_0^\tau\int_0^{+\infty}[1 - (1 - \alpha(t, u))(1 - \beta(t, u))] e^{-p_i\bar{I}_ct}dtdu\right],
 $$
 
 @eq-q becomes
 
 $$
-q(\tau, +\infty, \operatorname{Exp}(p_i\bar{I}_c)) = 1 - p_i\bar{I}_c\int_0^{+\infty} \gamma(t, \tau)e^{-p_i\bar{I}_ct} dt
+q(\tau, +\infty, \operatorname{Exp}(p_i\bar{I}_c)) = 1 - p_i\bar{I}_c\int_0^{+\infty} \gamma(t, \tau)e^{-p_i\bar{I}_ct} dt,
 $$
-@eq-kappa becomes
+
+and @eq-kappa becomes
 
 $$
-\kappa(\tau,+\infty, \operatorname{Exp}(p_i\bar{I}_c)) = \exp\left[-a \int_0^\tau (1-\xi(1 - p_i\bar{I}_c\int_0^{+\infty} \gamma(t, s)e^{-p_i\bar{I}_ct} dt))\,ds\right]
+\kappa(\tau,+\infty, \operatorname{Exp}(p_i\bar{I}_c)) = \exp\left[-a \int_0^\tau (1-\xi(1 - p_i\bar{I}_c\int_0^{+\infty} \gamma(t, s)e^{-p_i\bar{I}_ct} dt))\,ds\right].
 $$
-In the Ross-MacDonald model the equilibrium force of infection reads
+
+We are now left with the task of expressing $\bar{I}_c$. In the Ross-MacDonald model,
+the equilibrium force of infection reads
 
 $$
 \bar{\lambda} = r\frac{R_0-1}{1 + ac/\mu}
 $$ {#eq-foi}
 
-and the equilibrium per capita incidence of infections reads
+and the equilibrium per-capita incidence of infections reads
 
 $$
 \bar{I} = r\frac{R_0-1}{R_0 + ac/\mu}
@@ -450,11 +459,12 @@ recovery rate [@smith2004]. In areas of high malaria transmission, individuals
 repeatedly exposed to malaria parasites progressively acquire clinical immunity,
 reducing the probability $p_c$ that an infection results in clinical disease. We can
 phenomenologically model this probability $p_c$ as a function of the force of infection
-$\bar{\lambda}$ as so
+$\bar{\lambda}$ with the following 2-parameter functional relationship:
 
 $$
 p_c = \frac{p_m}{1 + \alpha \bar{\lambda}}
 $$ {#eq-proba_clinical_case}
+
 where $p_m$ is the maximum value of $p_c$. Combining @eq-foi, @eq-incidence and
 @eq-proba_clinical_case, we can express the incidence of clinical cases as so:
 
@@ -470,21 +480,30 @@ $$
 \alpha = \frac{(1 + ac/\mu)^2}{r\cdot({R_0}_m - 1)^2}
 $$ {#eq-alpha}
 
-and the figure below shows some examples of $\bar{I}_c(R_0)$ for various values of
-${R_0}_m$ and $p_m$:
+and @fig-per_capita_case_incidence below shows some examples of $\bar{I}_c(R_0)$ for
+various values of ${R_0}_m$ and $p_m$:
 
 ::: {#fig-per_capita_case_incidence}
 ![](theoretical_model_files/figure-html/fig-per_capita_case_incidence-1.png)
 
-Caption
+Functional relationship between the incidence rate of clinical cases as a function of
+$R_0$. Because both the incidence of infection and clinical immunity increase with
+$R_0$, we expect a nonlinear relationship between the incidence of the clinical cases
+and $R_0$, the exact shape of which is captured by the values of the two parameters
+${R_0}_m$ and $p_m$. Unfortunately, there is a lack of data to clearly document the exact shape of this nonlinear relationship.
 :::
 
-With all this put together, we get
+In these conditions, @fig-treatment_infected1 shows the $R_0$ reduction factor as a
+function of $R_0$ in absence of treatment ($x$-axis) and the proportion $p_i$ of
+clinical cases receiving the treatment (color code).
 
 ::: {#fig-treatment_infected1}
 ![](theoretical_model_files/figure-html/fig-treatment_infected1-1.png)
 
-Caption
+$R_0$ reduction factor as a function of $R_0$ in absence of treatment ($x$-axis) and
+the proportion $p_i$ of clinical cases receiving the treatment (color code).  Model
+parameters are $a = 1/3$ /day, $\mu = 1/14$ /day, $n = 10$ days, $r = 1/6$ /month,
+$c = 0.5$, ${R_0}_m$ = 15 and $p_m$ = 0.8.
 :::
 
 
@@ -502,31 +521,53 @@ dpi and oocysts numbers, considering a saturating probability of detection as a
 function of oocyst size.
 
 As expected from an exponential growth of oocysts, the distribution of oocyst sizes
-follows a log-normal distribution as examplified on the figure below at $t$ = 0 days
-post-treatment:
+follows a log-normal distribution as examplified on @fig-treatment_infected1 below at
+$t$ = 0 days post-treatment.
 
 ::: {#fig-treatment_infected1 layout-ncol=2}
 ![](theoretical_model_files/figure-html/fig-log-normal_fit_quality1-1.png)
 
 ![](theoretical_model_files/figure-html/fig-log_normal_fit_quality2-1.png)
 
-Caption
-:::
-
-::: {#fig-log-normal_distributions}
 ![](theoretical_model_files/figure-html/fig-log-normal_fit_across_mosquitoes-1.png)
-Caption
+
+![](theoretical_model_files/figure-html/fig-mean_sd_relationship1-1.png)
+
+Distribution of oocyst sizes at $t$ = 0 days post-treatment. Top-left: comparison of a
+log-normal fit (blue) and a non-parametric kernel (red). Top-right: comparison of the
+densities for the log-normal fit and a non-parametric kernel. Bottom-left:
+between-mosquito variability of the oocyst sizes distribution. Each black line is the
+kernel density of the distribution of the oocyst sizes in one mosquito and the red line
+is the same as the red line on the top-left panel. Bottom-right: linear relationship
+between the mean oocyst size and the standard deviation of oocyst size across
+mosquitoes, as expected for a log-normal distribution. The area of the dots is
+proportional to the number of oocysts in each mosquito.
 :::
 
-::: {#fig-mean_sd_relationship layout-ncol=2}
-![](theoretical_model_files/figure-html/fig-mean_sd_relationship1-1.png)
+@fig-mean_sd_relationship shows that the linear relationship between the mean oocyst
+size and the standard deviation of oocyst size across mosquitoes that is expected for a
+log-normal distribution shown on bottom-left panel of @fig-treatment_infected1 for
+$t$ = 0 days post-treatment, holds across all the time points post-treatment.
+
+::: {#fig-mean_sd_relationship}
 
 ![](theoretical_model_files/figure-html/fig-mean_sd_relationship2-1.png)
 
-Caption
+Linear relationship between the mean oocyst size and the standard deviation of oocyst
+size across mosquitoes, as expected for a log-normal distribution. Each dot is
+corresponds to one mosquito at one time point post treatment and the area of the dots
+is proportional to the number of oocysts in each mosquito.
 :::
 
 We fit a new model to oocyst size and number as so:
+
+We assume that the number $N_p$ of oocysts per mosquito at a given time point
+follows a negative binomial distribution of dispersion parameter $k$ and mean
+$\lambda_p$ that depends on the patient $p$ from which the blood is taken.
+
+$$
+N_p\sim\operatorname{NegBin}(\lambda_p,k)
+$$
 
 ::: {#fig-detection_curve}
 ![](theoretical_model_files/figure-html/fig-detection_curve-1.png)
