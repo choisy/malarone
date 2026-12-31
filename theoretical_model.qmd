@@ -2081,7 +2081,7 @@ oo_size_mu_sd <- oocyst_size |>
             n    = n(), .by = c(patient_id, mosquito_id))
 
 with(oo_size_mu_sd, plot(mu, sd, xlim = c(0, max(mu)), cex = sqrt(n), col = 4,
-     xlab = expression("mean oocyst size" ~ (µm^2)),
+     xlab = expression("mean oocyst size" ~ (µm^2)), ylim = c(0, 850),
      ylab = expression("standard deviation of oocyst size" ~ (µm^2))))
 mod <- lm(sd ~ -1 + mu, oo_size_mu_sd, weights = n)
 abline(mod)
