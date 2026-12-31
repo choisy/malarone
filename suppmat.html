@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Supplementary Materials</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="suppmat_files/libs/clipboard/clipboard.min.js"></script>
+<script src="suppmat_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="suppmat_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="suppmat_files/libs/quarto-html/popper.min.js"></script>
+<script src="suppmat_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="suppmat_files/libs/quarto-html/anchor.min.js"></script>
+<link href="suppmat_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="suppmat_files/libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="suppmat_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="suppmat_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="suppmat_files/libs/bootstrap/bootstrap-917079515d91bccb85b543faf8aa8bb6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#mathematical-model" id="toc-mathematical-model" class="nav-link active" data-scroll-target="#mathematical-model"><span class="header-section-number">1</span> Mathematical model</a>
+  <ul>
+  <li><a href="#drug-effects" id="toc-drug-effects" class="nav-link" data-scroll-target="#drug-effects"><span class="header-section-number">1.1</span> Drug effects</a></li>
+  <li><a href="#parasite-load" id="toc-parasite-load" class="nav-link" data-scroll-target="#parasite-load"><span class="header-section-number">1.2</span> Parasite load</a></li>
+  <li><a href="#incubation-period" id="toc-incubation-period" class="nav-link" data-scroll-target="#incubation-period"><span class="header-section-number">1.3</span> Incubation period</a></li>
+  <li><a href="#r_0-reduction-effect" id="toc-r_0-reduction-effect" class="nav-link" data-scroll-target="#r_0-reduction-effect"><span class="header-section-number">1.4</span> <span class="math inline">\(R_0\)</span> reduction effect</a>
+  <ul class="collapse">
+  <li><a href="#mass-treatment" id="toc-mass-treatment" class="nav-link" data-scroll-target="#mass-treatment"><span class="header-section-number">1.4.1</span> Mass treatment</a></li>
+  <li><a href="#treatment-of-clinical-cases" id="toc-treatment-of-clinical-cases" class="nav-link" data-scroll-target="#treatment-of-clinical-cases"><span class="header-section-number">1.4.2</span> Treatment of clinical cases</a></li>
+  </ul></li>
+  <li><a href="#a-model-with-eip-extension-only" id="toc-a-model-with-eip-extension-only" class="nav-link" data-scroll-target="#a-model-with-eip-extension-only"><span class="header-section-number">1.5</span> A model with EIP extension only</a></li>
+  <li><a href="#sensitivity-explorations" id="toc-sensitivity-explorations" class="nav-link" data-scroll-target="#sensitivity-explorations"><span class="header-section-number">1.6</span> Sensitivity explorations</a></li>
+  </ul></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="suppmat.docx"><i class="bi bi-file-word"></i>MS Word</a></li></ul></div></nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Supplementary Materials</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="mathematical-model" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="mathematical-model"><span class="header-section-number">1</span> Mathematical model</h2>
+<section id="drug-effects" class="level3" data-number="1.1">
+<h3 data-number="1.1" class="anchored" data-anchor-id="drug-effects"><span class="header-section-number">1.1</span> Drug effects</h3>
+<p>Consider the following 2 time scales:</p>
+<ul>
+<li><span class="math inline">\(t\)</span> the <strong>time post treatment</strong> in treated humans and</li>
+<li><span class="math inline">\(\tau\)</span> the <strong>time post infection</strong> in infected mosquitoes,</li>
+</ul>
+<p>and define the following 3 functions capturing the effects of the drug as functions of both time post treatment <span class="math inline">\(t\)</span> and time post infection <span class="math inline">\(\tau\)</span>:</p>
+<ul>
+<li><span class="math inline">\(\alpha(t, \tau)\)</span> the <strong>transmission blocking activity</strong> (TBA) defined as the percentage reduction of the number of mosquitoes infected consecutively to 1 blood meal at times <span class="math inline">\(t\)</span> and <span class="math inline">\(\tau\)</span>,</li>
+<li><span class="math inline">\(\beta(t, \tau)\)</span> the <strong>transmission reducing activity</strong> (TRA) defined as the percentage reduction of the parasite load in infected mosquitoes consecutively to 1 blood meal at times <span class="math inline">\(t\)</span> and <span class="math inline">\(\tau\)</span>, and</li>
+<li><span class="math inline">\(\gamma(t, \tau)\)</span> the <strong>oocyst size reduction</strong> defined as the percentage reduction of the oocyst size at 7 dpi consecutively to 1 blood meal at times <span class="math inline">\(t\)</span> and <span class="math inline">\(\tau\)</span>.</li>
+</ul>
+<p>The functions <span class="math inline">\(\alpha(t, \tau)\)</span>, <span class="math inline">\(\beta(t, \tau)\)</span> and <span class="math inline">\(\gamma(t, \tau)\)</span> are modelled phenomenologically by the following 4-parameter functional relationship:</p>
+<p><span id="eq-f"><span class="math display">\[
+f(t,\tau) = \min\left(1,\, A \cdot (1 - e^{-kt})\cdot e^{-(dt + r\tau)}\right)
+\tag{1}\]</span></span></p>
+<p>that captures the facts that:</p>
+<ul>
+<li><p>as function of <span class="math inline">\(t\)</span>, the drug effects are characterized by an initial saturating increase (captured by <span class="math inline">\(k\)</span>) followed by an exponential decrease (captured by <span class="math inline">\(d\)</span>) reflecting the <strong>pharmacokinetics</strong> in the treated humans and the <strong>pharmacodynamics</strong> in the infected mosquitoes taking a blood meal of treated humans and,</p></li>
+<li><p>as function of <span class="math inline">\(\tau\)</span>, the effect is characterized by an exponential decrease (captured by <span class="math inline">\(r\)</span>) simply reflecting the <strong>growth of the parasite</strong> (and thus the decrease of the relative concentration of the drug in each blood meal).</p></li>
+</ul>
+<p>Because our experimental data are available for <span class="math inline">\(\tau = 4\)</span> dpi only, we define <span class="math inline">\(A\)</span> as the maximum value of the drug effect at <span class="math inline">\(\tau = 4\)</span> dpi.</p>
+<p>Models <span class="math inline">\(\alpha(t, \tau)\)</span>, <span class="math inline">\(\beta(t, \tau)\)</span> and <span class="math inline">\(\gamma(t, \tau)\)</span> were calibrated on the experimental data at <span class="math inline">\(\tau = 4\)</span> dpi by a simple least square method and uncertainty was approximated by bootstrap stratified by time post treatment. <a href="#fig-drug_effects" class="quarto-xref">Figure&nbsp;1</a> shows the results of these model calibrations.</p>
+<div id="fig-drug_effects" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-drug_effects-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="theoretical_model_files/figure-html/fig-alpha4dpi-1.png" class="img-fluid figure-img" style="width:8cm"></p>
+<figcaption>Transmission blocking activity</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="theoretical_model_files/figure-html/fig-beta4dpi-1.png" class="img-fluid figure-img" style="width:8cm"></p>
+<figcaption>Transmission reducing activity</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="theoretical_model_files/figure-html/fig-gamma4dpi-1.png" class="img-fluid figure-img" style="width:8cm"></p>
+<figcaption>Reduction of the oocyst size at 7 dpi</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-drug_effects-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Calibration of the models <span class="math inline">\(\alpha(t, \tau)\)</span>, <span class="math inline">\(\beta(t, \tau)\)</span> and <span class="math inline">\(\gamma(t, \tau)\)</span> (black line) to experimental data (blue crosses). The red line and the red area represent the median and 95% interquantile range from 10,000 boostrap values stratified by time post treatment. <a href="#eq-f" class="quarto-xref">Equation&nbsp;1</a> is used as a functional relationship for the 3 models.
+</figcaption>
+</figure>
+</div>
+<p>In absence of data for times post infection other than <span class="math inline">\(\tau\)</span> = 4 dpi, we have to make an assumption on the decrease of the drug effect as a function of time post infection. <a href="#fig-drug_effects_tau" class="quarto-xref">Figure&nbsp;2</a> shows two <span class="math inline">\(\alpha(t, \tau)\)</span> examples in 3D (a,b) and 2D (c,d) with <span class="math inline">\(r=d\)</span> (a,c) and <span class="math inline">\(r=d/3\)</span> (b,d).</p>
+<div id="fig-drug_effects_tau" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-drug_effects_tau-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-dpi-1.png" class="img-fluid figure-img" style="width:5.72cm"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-dpi-2.png" class="img-fluid figure-img" style="width:5.72cm"></p>
+</div>
+</div>
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-dpi-3.png" class="img-fluid figure-img" style="width:5.72cm"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-dpi-4.png" class="img-fluid figure-img" style="width:5.72cm"></p>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-drug_effects_tau-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Making assumptions on the rate <span class="math inline">\(r\)</span> of decrease of the drug effect as a function of time <span class="math inline">\(\tau\)</span> post-infection: <span class="math inline">\(r=d\)</span> (a,c) or <span class="math inline">\(r=d/3\)</span> (b,d) in 3D (a,b) or 2D (c,d) where <span class="math inline">\(d\)</span> is the rate of decrease of the drug effect as a function of time <span class="math inline">\(t\)</span> post treatment (<a href="#eq-f" class="quarto-xref">Equation&nbsp;1</a>). The red line is the mean effect estimated from the data at <span class="math inline">\(\tau\)</span> = 4 dpi (<a href="#fig-drug_effects" class="quarto-xref">Figure&nbsp;1</a> a). <span class="math inline">\(r=d/3\)</span> is used as a default throughout and sensitivity is explored at the end.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="parasite-load" class="level3" data-number="1.2">
+<h3 data-number="1.2" class="anchored" data-anchor-id="parasite-load"><span class="header-section-number">1.2</span> Parasite load</h3>
+<p>In this section we used <span class="math inline">\(\alpha(t, \tau)\)</span> and <span class="math inline">\(\beta(t, \tau)\)</span> to express the effects of the drug on the parasite load.</p>
+<p>The mean reduction factor of the parasite load due to TBA and TRA and across the population of infected mosquitoes at times <span class="math inline">\(t\)</span> and <span class="math inline">\(\tau\)</span> reads</p>
+<p><span class="math display">\[
+(1 - \alpha(t, \tau))(1 - \beta(t, \tau)).
+\]</span></p>
+<p>Call <span class="math inline">\(h(t)\)</span> the density of probability of the <strong>distribution of times post treatment</strong> in the population of treated humans. The mean reduction factor <span class="math inline">\(l(\tau, m, h)\)</span> of the parasite load across the population of infected mosquitoes at <span class="math inline">\(\tau\)</span> time units post infection due to <strong>1 blood meal on a person treated sometimes during the past m time units</strong> then reads</p>
+<p><span id="eq-l"><span class="math display">\[
+l(\tau, m, h) = 1 - \frac{\displaystyle\int_0^{m}[1 - (1 - \alpha(t, \tau))(1 - \beta(t, \tau))]h(t)dt}{\displaystyle\int_0^{m}h(t)dt}.
+\tag{2}\]</span></span></p>
+<p>Let’s now call</p>
+<ul>
+<li><span class="math inline">\(a\)</span> the <strong>mosquito biting rate</strong>,</li>
+<li><span class="math inline">\(p(m)\)</span> the <strong>proportion of the human population that has received treatment</strong> over the past <span class="math inline">\(m\)</span> time units and</li>
+<li><span class="math inline">\(\lambda(\tau,m,h)\)</span> the <strong>mean cumulative reduction factor of the parasite load due to all the bites that have occurred until time <span class="math inline">\(\tau\)</span></strong>.</li>
+</ul>
+<p>The fact that each bite on a treated human reduces the parasite load of <span class="math inline">\(100(1 - l(\tau,m,h)) \%\)</span> is conveyed by the following differential equation</p>
+<p><span class="math display">\[
+\frac{d\lambda}{d\tau} = -(1 - l(\tau, m, h)) a p(m) \lambda(\tau, m, h).
+\]</span></p>
+<p>If we now assume that mosquitoes get infected by bites on untreated humans only then</p>
+<p><span class="math display">\[
+\lambda(0, m, h) = 1,
+\]</span></p>
+<p>which leads to the following expression of the mean cumulative reduction factor of the parasite load at time <span class="math inline">\(\tau\)</span></p>
+<p><span id="eq-lambda"><span class="math display">\[
+\lambda(\tau, m, h) = \exp\left[-ap(m)\int_0^\tau(1 - l(u,m,h))du\right].
+\tag{3}\]</span></span></p>
+<p>Now that we have an expression of the reduction of the parasite load, let’s convert it into a reduction of the infectiousness. For that, call</p>
+<ul>
+<li><p><span class="math inline">\(\zeta(\lambda)\)</span> the function that converts a <strong>reduction factor of parasite load</strong> <span class="math inline">\(\lambda\)</span> into a <strong>reduction factor of mosquito infectiousness</strong> and</p></li>
+<li><p><span class="math inline">\(\mu\)</span> the <strong>mosquito death rate</strong> assumed to be independent of the mosquito’s age.</p></li>
+</ul>
+<p>The mean reduction factor of mosquito infectiousness in the total mosquito population due to TBA and TRA can then be expressed as</p>
+<p><span id="eq-theta"><span class="math display">\[
+\theta = \int_0^{+\infty}\mu e^{-\mu\tau}\zeta(\lambda(\tau,m, h))d\tau.
+\tag{4}\]</span></span></p>
+<p>Let’s now derive an expression of the <span class="math inline">\(\zeta(\lambda)\)</span> function. Figure 2B from Aleshnick <em>et al.</em> (2020)<span class="citation" data-cites="aleshnick2020"><sup><a href="#ref-aleshnick2020" role="doc-biblioref">1</a></sup></span> suggests a non-linear relationship between the sporozoite load <span class="math inline">\(L\)</span> and the transmission efficiency <span class="math inline">\(g\)</span> of <em>P. yoelii</em> from <em>An. stephensi</em> mosquito to mice that we model phenomenologically with the following 2-parameter functional relationship:</p>
+<p><span id="eq-gL"><span class="math display">\[
+g(L) = (1 - e^{-sL})B
+\tag{5}\]</span></span></p>
+<p>Furthermore, Figure 1 from Miura <em>et al.</em> (2019)<span class="citation" data-cites="miura2019"><sup><a href="#ref-miura2019" role="doc-biblioref">2</a></sup></span> documents a strong linear relationship between the numbers of <em>P. falciparum</em> oocysts at 8 dpi and sporozoites at 16 dpi in <em>An. stephensi</em> mosquitoes with about 1,000 sporozoites per oocyst (966, 95% CI: 893–1038)). We fitted <a href="#eq-gL" class="quarto-xref">Equation&nbsp;5</a> to the data of Aleshnick <em>et al.</em> (2020)<span class="citation" data-cites="aleshnick2020"><sup><a href="#ref-aleshnick2020" role="doc-biblioref">1</a></sup></span> and Miura <em>et al.</em> (2019)<span class="citation" data-cites="miura2019"><sup><a href="#ref-miura2019" role="doc-biblioref">2</a></sup></span> by maximum likelihood with a binomial distribution of errors and the result is shown in <a href="#fig-infectiousness_oocyst_load" class="quarto-xref">Figure&nbsp;3</a>.</p>
+<div id="fig-infectiousness_oocyst_load" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-infectiousness_oocyst_load-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="theoretical_model_files/figure-html/fig-infectiousness_oocyst_load-1.png" class="img-fluid figure-img" style="width:8cm">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-infectiousness_oocyst_load-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Relationship between oocyst load <span class="math inline">\(L\)</span> and probability of transmission <span class="math inline">\(g\)</span> as inferred from data from Aleshnick <em>et al.</em> (2020)<span class="citation" data-cites="aleshnick2020"><sup><a href="#ref-aleshnick2020" role="doc-biblioref">1</a></sup></span> and Miura <em>et al.</em> (2019)<span class="citation" data-cites="miura2019"><sup><a href="#ref-miura2019" role="doc-biblioref">2</a></sup></span> to calibrate <a href="#eq-gL" class="quarto-xref">Equation&nbsp;5</a>.
+</figcaption>
+</figure>
+</div>
+<p>We use this calibrated <a href="#eq-gL" class="quarto-xref">Equation&nbsp;5</a> to define the function <span class="math inline">\(\zeta\)</span> that converts a reduction factor <span class="math inline">\(\lambda\)</span> of parasite load into a reduction factor of infectiousness:</p>
+<p><span id="eq-zeta"><span class="math display">\[
+\zeta(\lambda) = \sum_{L = 1}^{+\infty}\frac{g(\lambda L)}{g(L)}\omega(L)
+\tag{6}\]</span></span></p>
+<p>where <span class="math inline">\(\omega(L)\)</span> is the probability distribution of the parasite loads observed in the field as documented, for example, by the Figure 2 of Bompard <em>et al.</em> 2020<span class="citation" data-cites="bompard2020"><sup><a href="#ref-bompard2020" role="doc-biblioref">3</a></sup></span>:</p>
+<div id="fig-oocyst_load_distribution" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-oocyst_load_distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-oocyst_load_distribution-1.png" class="img-fluid figure-img" style="width:8cm"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-oocyst_load_distribution-2.png" class="img-fluid figure-img" style="width:8cm"></p>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-oocyst_load_distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Typical distribution (a) and cumulative distribution (b) of oocyst load in the field. Data from Bompard <em>et al.</em> (2020)<span class="citation" data-cites="bompard2020"><sup><a href="#ref-bompard2020" role="doc-biblioref">3</a></sup></span>.
+</figcaption>
+</figure>
+</div>
+<p><span class="math inline">\(\omega(L)\)</span> is modelled numerically from the data of <a href="#fig-oocyst_load_distribution" class="quarto-xref">Figure&nbsp;4</a>, which gives a numerical model for <span class="math inline">\(\zeta(\lambda)\)</span> as shown in <a href="#fig-zeta" class="quarto-xref">Figure&nbsp;5</a>.</p>
+<div id="fig-zeta" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-zeta-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="theoretical_model_files/figure-html/fig-zeta-1.png" class="img-fluid figure-img" style="width:5.72cm">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-zeta-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Reduction factor <span class="math inline">\(\zeta\)</span> of infectiousness as a function of the reducing factor <span class="math inline">\(\lambda\)</span> of the oocyst load <span class="math inline">\(L\)</span>
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="incubation-period" class="level3" data-number="1.3">
+<h3 data-number="1.3" class="anchored" data-anchor-id="incubation-period"><span class="header-section-number">1.3</span> Incubation period</h3>
+<p>In this section we use the model <span class="math inline">\(\gamma(t, \tau)\)</span> of the reduction of oocyst size at 7 dpi to compute the extension of the extrinsic <strong>extrinsic incubation period</strong> (EIP).</p>
+<p>Call <span class="math inline">\(n\)</span> the EIP in the absence of treatment and <span class="math inline">\(\kappa(\tau,m,h)\)</span> the mean cumulative reduction factor of the parasite maturation rate due to all blood meals taken until time <span class="math inline">\(\tau\)</span> post infection. Assuming that treatment affects the rate of parasite maturation but not the amount of development required for the parasite to reach maturity, the EIP <span class="math inline">\(T\)</span> in the presence of treatment is implicitly defined by</p>
+<p><span class="math display">\[
+\int_0^T\kappa(s,m,h)\,ds = n.
+\]</span></p>
+<p>By definition, in the absence of treatment, <span class="math inline">\(\kappa(\tau,m,h)=1\)</span> for all <span class="math inline">\(\tau\)</span>, and we can verify that, in such case, <span class="math inline">\(T = n\)</span>.</p>
+<p>Let’s now derive an expression for <span class="math inline">\(\kappa(s,m,h)\)</span>. The mean reduction factor <span class="math inline">\(q(\tau,m,h)\)</span> of the oocyst size at 7 dpi across the population of infected mosquitoes at time <span class="math inline">\(\tau\)</span> post infection due to <strong>1 blood meal on a human treated sometime during the past <span class="math inline">\(m\)</span> time units</strong> reads</p>
+<p><span id="eq-q"><span class="math display">\[
+q(\tau,m,h) = 1 - \frac{\displaystyle\int_0^m\gamma(t,\tau)h(t)\,dt}
+                       {\displaystyle\int_0^m h(t)\,dt}.
+\tag{7}\]</span></span></p>
+<p>Call <span class="math inline">\(\xi(q)\)</span> the function that converts a reduction factor <span class="math inline">\(q\)</span> of the oocyst size at 7 dpi into a reduction factor of the parasite maturation rate. In a similar way as done above for the parasite load, we can express the fact that each blood meal on a treated human reduces the current maturation rate by <span class="math inline">\(100(1-\xi(q(\tau,m,h)))\)</span>% by the following differential equation:</p>
+<p><span class="math display">\[
+\frac{\partial\kappa}{\partial\tau}
+=-(1-\xi(q(\tau,m,h)))ap(m)\kappa(\tau,m,h).
+\]</span></p>
+<p>If we assume that mosquitoes get infected by bites on untreated humans only, then</p>
+<p><span class="math display">\[
+\kappa(0,m,h) = 1,
+\]</span></p>
+<p>which leads to the following expression of the mean cumulative reduction factor of the parasite maturation rate at time <span class="math inline">\(\tau\)</span>:</p>
+<p><span id="eq-kappa"><span class="math display">\[
+\kappa(\tau,m,h) = \exp\left[-ap(m)\int_0^\tau (1-\xi(q(s,m,h)))\,ds \right].
+\tag{8}\]</span></span></p>
+<p>We are now left with the problem of finding an expression of the function <span class="math inline">\(\xi(q)\)</span> that converts a reduction factor <span class="math inline">\(q\)</span> of the oocyst size at 7 dpi into a reduction factor of the parasite maturation rate. For that, we used the data from Figures 1C and 3C of Shaw <em>et al.</em> (2020)<span class="citation" data-cites="shaw2020"><sup><a href="#ref-shaw2020" role="doc-biblioref">4</a></sup></span> on <em>P. faliparum</em> in <em>An. gambiae</em> as shown on <a href="#fig-shaw2020" class="quarto-xref">Figure&nbsp;6</a>.</p>
+<div id="fig-shaw2020" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-shaw2020-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-oocyst_sizes7dpi-1.png" class="img-fluid figure-img" style="width:8cm"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-proportion_infectious_mosquitoes_all-1.png" class="img-fluid figure-img" style="width:8cm"></p>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-shaw2020-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Data from Figures 1C (a) and 3C (b) of Shaw <em>et al.</em> (2020)<span class="citation" data-cites="shaw2020"><sup><a href="#ref-shaw2020" role="doc-biblioref">4</a></sup></span> on <em>P. faliparum</em> in <em>An. gambiae</em>. These data show 2 strains of mosquitoes (dsGFP and dsLp) receiving each 1 or 2 blood meals, making a total of 4 combinations. The left panel shows the mean oocyst size at 7 dpi whereas the right panel shows the proportion of infectious mosquitoes as a function of time post infection.
+</figcaption>
+</figure>
+</div>
+<p>Following Shaw <em>et al.</em> (2020)<span class="citation" data-cites="shaw2020"><sup><a href="#ref-shaw2020" role="doc-biblioref">4</a></sup></span>, we modelled the proportion of infectious mosquitoes as a function of time post infection (right panel of <a href="#fig-shaw2020" class="quarto-xref">Figure&nbsp;6</a>) by a logistic growth model from which we extracted the growth rate parameter that we interpreted as the oocyst maturity rate. We then related this oocyst maturity rate to the mean oocyst size at 7 dpi as computed from the data of the right panel of <a href="#fig-shaw2020" class="quarto-xref">Figure&nbsp;6</a>, modelling the relationship with a 2-parameter power-law function</p>
+<p><span class="math display">\[
+r_m(s_{\mbox{\tiny 7dpi}}) = g\cdot s_{\mbox{\tiny 7dpi}}^d
+\]</span></p>
+<p>ensuring <span class="math inline">\(r_m(s_{\mbox{\tiny 7dpi}} = 0) = 0\)</span>. Once this model is fit to the data we can use the <span class="math inline">\(d\)</span> value for the function <span class="math inline">\(\xi(q)\)</span> that converts a reduction factor <span class="math inline">\(q\)</span> of the oocyst size at 7 dpi into a reduction factor of the parasite maturation rate using the following formula:</p>
+<p><span id="eq-xi"><span class="math display">\[
+\xi(q) = q^d
+\tag{9}\]</span></span></p>
+<p>The results are shown on <a href="#fig-rate_x_size7dpi" class="quarto-xref">Figure&nbsp;7</a>.</p>
+<div id="fig-rate_x_size7dpi" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rate_x_size7dpi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-rate_x_size7dpi-1.png" class="img-fluid figure-img" style="width:8cm"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-xi-1.png" class="img-fluid figure-img" style="width:5.72cm"></p>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rate_x_size7dpi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: Left: relationship between the mean oocyst size at 7 dpi and the oocyst maturation rate derived from the data of Shaw <em>et al.</em> (2020)<span class="citation" data-cites="shaw2020"><sup><a href="#ref-shaw2020" role="doc-biblioref">4</a></sup></span> shown in <a href="#fig-shaw2020" class="quarto-xref">Figure&nbsp;6</a>. Right: function <span class="math inline">\(\xi(q)\)</span> that converts a reduction factor <span class="math inline">\(q\)</span> of the oocyst size at 7 dpi into a reduction factor of the parasite maturation rate.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="r_0-reduction-effect" class="level3" data-number="1.4">
+<h3 data-number="1.4" class="anchored" data-anchor-id="r_0-reduction-effect"><span class="header-section-number">1.4</span> <span class="math inline">\(R_0\)</span> reduction effect</h3>
+<p>Putting the extension of EIP and the reduction ofinfectiousness (<a href="#eq-theta" class="quarto-xref">Equation&nbsp;4</a>) in the presence of drug, the reduction <span class="math inline">\(\rho\)</span> of <span class="math inline">\(R_0\)</span> reads</p>
+<p><span class="math display">\[
+\rho(m, p(m), h, a, \mu, n, \alpha, \beta, \gamma) = e^{-(T - n)\mu} \int_0^{+\infty}\mu e^{-\mu\tau}\zeta(\lambda(\tau,m,h))d\tau.
+\]</span></p>
+<p>with <span class="math inline">\(T\)</span> implicitly defined as the solution of</p>
+<p><span class="math display">\[
+\int_0^T \exp\left[-ap(m)\int_0^\tau (1-\xi(q(s,m,h)))\,ds \right]\,d\tau = n.
+\]</span></p>
+<p>Below we consider 2 particular cases: mass treatment and the treatment of clinical cases.</p>
+<section id="mass-treatment" class="level4" data-number="1.4.1">
+<h4 data-number="1.4.1" class="anchored" data-anchor-id="mass-treatment"><span class="header-section-number">1.4.1</span> Mass treatment</h4>
+<p>If a proportion <span class="math inline">\(p_t\)</span> of the total population is treated and if the treatment consist in taking drug at time intervals <span class="math inline">\(m_t\)</span> in the absence of any form of synchrony across the population of treated people then</p>
+<p><span class="math display">\[
+h(t) \sim \operatorname{Unif}(0, m_t) = \frac{1}{m_t}
+\]</span></p>
+<p>and the reduction factor of <span class="math inline">\(R_0\)</span> simply reads</p>
+<p><span class="math display">\[
+\rho(m_t, p_t, 1 / m_t, a, \mu, n, \alpha, \beta, \gamma)
+\]</span></p>
+<p>With a uniform distribution of times post treatment, <a href="#eq-l" class="quarto-xref">Equation&nbsp;2</a> becomes</p>
+<p><span class="math display">\[
+l(\tau, m_t, \operatorname{Unif}(0, m_t)) = 1 - \frac{1}{m_t} \int_0^{m_t}[1 - (1 - \alpha(t, \tau))(1 - \beta(t, \tau))]dt.
+\]</span></p>
+<p><a href="#eq-lambda" class="quarto-xref">Equation&nbsp;3</a> becomes</p>
+<p><span class="math display">\[
+\lambda(\tau, m_t, \operatorname{Unif}(0, m_t)) = \exp\left[-\frac{ap_t}{m_t}\int_0^\tau\int_0^{m_t}[1 - (1 - \alpha(t, u))(1 - \beta(t, u))]dtdu\right].
+\]</span></p>
+<p><a href="#eq-q" class="quarto-xref">Equation&nbsp;7</a> becomes</p>
+<p><span class="math display">\[
+q(\tau,m_t,\operatorname{Unif}(0, m_t)) = 1 - \frac{1}{m_t}\int_0^{m_t} \gamma(t, \tau) dt
+\]</span> <a href="#eq-kappa" class="quarto-xref">Equation&nbsp;8</a> becomes</p>
+<p><span class="math display">\[
+\kappa(\tau,m_t,\operatorname{Unif}(0, m_t)) = \exp\left[-ap_t \int_0^\tau (1-\xi(1 - \frac{1}{m_t}\int_0^{m_t} \gamma(t, s) dt))\,ds\right]
+\]</span></p>
+<p>which leads to the following output:</p>
+<div id="fig-mass_treatment1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mass_treatment1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="theoretical_model_files/figure-html/fig-mass_treatment1-1.png" class="img-fluid figure-img" style="width:8cm">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mass_treatment1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: Caption
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="treatment-of-clinical-cases" class="level4" data-number="1.4.2">
+<h4 data-number="1.4.2" class="anchored" data-anchor-id="treatment-of-clinical-cases"><span class="header-section-number">1.4.2</span> Treatment of clinical cases</h4>
+<p>If a proportion <span class="math inline">\(p_i\)</span> of new clinical cases is treated and if <span class="math inline">\(I_c\)</span> is the equilibrium per capita rate of clinical cases then <span class="math inline">\(p_i\bar{I}_c\)</span> is the equilibrium per capita incidence rate of treatment. It follows from this that</p>
+<p><span class="math display">\[
+h(t) \sim \operatorname{Exp}(p_i\bar{I}_c) = p_i\bar{I}_c e^{-p_i\bar{I}_ct}
+\]</span></p>
+<p>and the reduction factor of <span class="math inline">\(R_0\)</span> simply reads</p>
+<p><span class="math display">\[
+\rho(+\infty, 1, p_i\bar{I}_c e^{-p_i\bar{I}_ct}, a, \mu, n, \alpha, \beta, \gamma)
+\]</span></p>
+<p>With an exponential distribution of times post treatment, <a href="#eq-l" class="quarto-xref">Equation&nbsp;2</a> becomes</p>
+<p><span class="math display">\[
+l(\tau, +\infty, \operatorname{Exp}(p_i\bar{I}_c)) = 1 - p_i\bar{I}_c\int_0^{+\infty}[1 - (1 - \alpha(t, \tau))(1 - \beta(t, \tau))] e^{-p_i\bar{I}_ct}dt.
+\]</span> <a href="#eq-lambda" class="quarto-xref">Equation&nbsp;3</a> becomes</p>
+<p><span class="math display">\[
+\lambda(\tau, +\infty, \operatorname{Exp}(p_i\bar{I}_c)) = \exp\left[-ap_i\bar{I}_c\int_0^\tau\int_0^{+\infty}[1 - (1 - \alpha(t, u))(1 - \beta(t, u))] e^{-p_i\bar{I}_ct}dtdu\right].
+\]</span></p>
+<p><a href="#eq-q" class="quarto-xref">Equation&nbsp;7</a> becomes</p>
+<p><span class="math display">\[
+q(\tau, +\infty, \operatorname{Exp}(p_i\bar{I}_c)) = 1 - p_i\bar{I}_c\int_0^{+\infty} \gamma(t, \tau)e^{-p_i\bar{I}_ct} dt
+\]</span> <a href="#eq-kappa" class="quarto-xref">Equation&nbsp;8</a> becomes</p>
+<p><span class="math display">\[
+\kappa(\tau,+\infty, \operatorname{Exp}(p_i\bar{I}_c)) = \exp\left[-a \int_0^\tau (1-\xi(1 - p_i\bar{I}_c\int_0^{+\infty} \gamma(t, s)e^{-p_i\bar{I}_ct} dt))\,ds\right]
+\]</span> In the Ross-MacDonald model the equilibrium force of infection reads</p>
+<p><span id="eq-foi"><span class="math display">\[
+\bar{\lambda} = r\frac{R_0-1}{1 + ac/\mu}
+\tag{10}\]</span></span></p>
+<p>and the equilibrium per capita incidence of infections reads</p>
+<p><span id="eq-incidence"><span class="math display">\[
+\bar{I} = r\frac{R_0-1}{R_0 + ac/\mu}
+\tag{11}\]</span></span></p>
+<p>where <span class="math inline">\(c\)</span> is the efficiency of transmission from human to mosquito and <span class="math inline">\(r\)</span> is the human recovery rate<span class="citation" data-cites="smith2004"><sup><a href="#ref-smith2004" role="doc-biblioref">5</a></sup></span>. In areas of high malaria transmission, individuals repeatedly exposed to malaria parasites progressively acquire clinical immunity, reducing the probability <span class="math inline">\(p_c\)</span> that an infection results in clinical disease. We can phenomenologically model this probability <span class="math inline">\(p_c\)</span> as a function of the force of infection <span class="math inline">\(\bar{\lambda}\)</span> as so</p>
+<p><span id="eq-proba_clinical_case"><span class="math display">\[
+p_c = \frac{p_m}{1 + \alpha \bar{\lambda}}
+\tag{12}\]</span></span> where <span class="math inline">\(p_m\)</span> is the maximum value of <span class="math inline">\(p_c\)</span>. Combining <a href="#eq-foi" class="quarto-xref">Equation&nbsp;10</a>, <a href="#eq-incidence" class="quarto-xref">Equation&nbsp;11</a> and <a href="#eq-proba_clinical_case" class="quarto-xref">Equation&nbsp;12</a>, we can express the incidence of clinical cases as so:</p>
+<p><span id="eq-clinical_incidence"><span class="math display">\[
+\bar{I}_c = p_mr\frac{(R_0 - 1)}
+                 {(R_0 + ac/\mu) \left(1 + \alpha r \frac{R_0 - 1}{1 + ac/\mu}\right)}.
+\tag{13}\]</span></span></p>
+<p>Note that, from the above equation, we can relate <span class="math inline">\(\alpha\)</span> to the value <span class="math inline">\({R_0}_m\)</span> of <span class="math inline">\(R_0\)</span> at which the incidence of clinical cases is maximal:</p>
+<p><span id="eq-alpha"><span class="math display">\[
+\alpha = \frac{(1 + ac/\mu)^2}{r\cdot({R_0}_m - 1)^2}
+\tag{14}\]</span></span></p>
+<p>and the figure below shows some examples of <span class="math inline">\(\bar{I}_c(R_0)\)</span> for various values of <span class="math inline">\({R_0}_m\)</span> and <span class="math inline">\(p_m\)</span>:</p>
+<div id="fig-per_capita_case_incidence" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-per_capita_case_incidence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="theoretical_model_files/figure-html/fig-per_capita_case_incidence-1.png" class="img-fluid figure-img" style="width:8cm">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-per_capita_case_incidence-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9: Caption
+</figcaption>
+</figure>
+</div>
+<p>With all this put together, we get</p>
+<div id="fig-treatment_infected1" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-treatment_infected1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="theoretical_model_files/figure-html/fig-treatment_infected1-1.png" class="img-fluid figure-img" style="width:8cm">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-treatment_infected1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10: Caption
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="a-model-with-eip-extension-only" class="level3" data-number="1.5">
+<h3 data-number="1.5" class="anchored" data-anchor-id="a-model-with-eip-extension-only"><span class="header-section-number">1.5</span> A model with EIP extension only</h3>
+<p>The model developed so far is based on the observed effects on infection prevalence, intensity and oocyst size at 7 dpi. These are conventional measures used to assess malaria transmission-blocking interventions. However, it appeared that smaller oocysts were not detected at 4 dpi. Consequently, there is the possibility that observed TBA and TRA might simply be artefacts of an oocyst size reduction effect of the drug. For that reason, and also to avoid potential double counting of drug effects in general, we here consider an alternative model in which there is only an oocyst size reduction effect of the drug (without any TBA or TRA) that we fit to data of oocysts size at 7 dpi and oocysts numbers, considering a saturating probability of detection as a function of oocyst size.</p>
+<p>As expected from an exponential growth of oocysts, the distribution of oocyst sizes follows a log-normal distribution as examplified on the figure below at <span class="math inline">\(t\)</span> = 0 days post-treatment:</p>
+<div id="fig-treatment_infected1" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-treatment_infected1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-log-normal_fit_quality1-1.png" class="img-fluid figure-img" style="width:8cm"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-log_normal_fit_quality2-1.png" class="img-fluid figure-img" style="width:5.72cm"></p>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-treatment_infected1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11: Caption
+</figcaption>
+</figure>
+</div>
+<div id="fig-log-normal_distributions" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-log-normal_distributions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="theoretical_model_files/figure-html/fig-log-normal_fit_across_mosquitoes-1.png" class="img-fluid figure-img" style="width:8cm">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-log-normal_distributions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12
+</figcaption>
+</figure>
+</div>
+<div id="fig-mean_sd_relationship" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mean_sd_relationship-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-mean_sd_relationship1-1.png" class="img-fluid figure-img" style="width:8cm"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-mean_sd_relationship2-1.png" class="img-fluid figure-img" style="width:8cm"></p>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mean_sd_relationship-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13: Caption
+</figcaption>
+</figure>
+</div>
+<p>We fit a new model to oocyst size and number as so:</p>
+<div id="fig-detection_curve" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-detection_curve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="theoretical_model_files/figure-html/fig-detection_curve-1.png" class="img-fluid figure-img" style="width:8cm">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-detection_curve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14
+</figcaption>
+</figure>
+</div>
+<div id="fig-new_figure" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-new_figure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-mass_treatment1_new-1.png" class="img-fluid figure-img" style="width:8cm"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-treatment_infected1_new-1.png" class="img-fluid figure-img" style="width:8cm"></p>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-new_figure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15: Caption
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sensitivity-explorations" class="level3" data-number="1.6">
+<h3 data-number="1.6" class="anchored" data-anchor-id="sensitivity-explorations"><span class="header-section-number">1.6</span> Sensitivity explorations</h3>
+<div id="fig-new_figure" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-new_figure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-mass_treatment_sensitivity-1.png" class="img-fluid figure-img" style="width:8cm"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-mass_treatment_sensitivity-2.png" class="img-fluid figure-img" style="width:8cm"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-mass_treatment_sensitivity-3.png" class="img-fluid figure-img" style="width:8cm"></p>
+</div>
+</div>
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-mass_treatment_sensitivity-4.png" class="img-fluid figure-img" style="width:8cm"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-mass_treatment_sensitivity-5.png" class="img-fluid figure-img" style="width:8cm"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-mass_treatment_sensitivity-6.png" class="img-fluid figure-img" style="width:8cm"></p>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-new_figure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16: Caption
+</figcaption>
+</figure>
+</div>
+<div id="fig-new_figure" class="quarto-layout-panel">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-new_figure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-1.png" class="img-fluid figure-img" style="width:8cm"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-2.png" class="img-fluid figure-img" style="width:8cm"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-3.png" class="img-fluid figure-img" style="width:8cm"></p>
+</div>
+</div>
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-4.png" class="img-fluid figure-img" style="width:8cm"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-5.png" class="img-fluid figure-img" style="width:8cm"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-6.png" class="img-fluid figure-img" style="width:8cm"></p>
+</div>
+</div>
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-7.png" class="img-fluid figure-img" style="width:8cm"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-8.png" class="img-fluid figure-img" style="width:8cm"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-9.png" class="img-fluid figure-img" style="width:8cm"></p>
+</div>
+</div>
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-10.png" class="img-fluid figure-img" style="width:8cm"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-11.png" class="img-fluid figure-img" style="width:8cm"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: center;">
+<p><img src="theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-12.png" class="img-fluid figure-img" style="width:8cm"></p>
+</div>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-new_figure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17: Caption
+</figcaption>
+</figure>
+</div>
+
+</section>
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body" role="list">
+<div id="ref-aleshnick2020" class="csl-entry" role="listitem">
+<div class="csl-left-margin">1 </div><div class="csl-right-inline">Aleshnick M, Ganusov VV, Nasir G, Yenokyan G, Sinnis P. <a href="https://doi.org/10.1371/journal.ppat.1008181">Experimental determination of the force of malaria infection reveals a non-linear relationship to mosquito sporozoite loads</a>. <em>PLoS Pathog</em> 2020; <strong>16</strong>: e1008181.</div>
+</div>
+<div id="ref-miura2019" class="csl-entry" role="listitem">
+<div class="csl-left-margin">2 </div><div class="csl-right-inline">Miura K, Swihart BJ, Deng B, <em>et al.</em> <a href="https://doi.org/10.1186/s13071-019-3470-3">Strong concordance between percent inhibition in oocyst and sporozoite intensities in a <span>Plasmodium</span> falciparum standard membrane-feeding assay</a>. <em>Parasites Vectors</em> 2019; <strong>12</strong>: 206.</div>
+</div>
+<div id="ref-bompard2020" class="csl-entry" role="listitem">
+<div class="csl-left-margin">3 </div><div class="csl-right-inline">Bompard A, Dabiré RK, Ouédraogo JB, Lefèvre T, Churcher TS, Cohuet A. <a href="https://doi.org/10.1016/j.ijpara.2020.05.012">High <span>Plasmodium</span> infection intensity in naturally infected malaria vectors in <span>Africa</span></a>. <em>Int J Parasitol</em> 2020; <strong>50</strong>: 985–96.</div>
+</div>
+<div id="ref-shaw2020" class="csl-entry" role="listitem">
+<div class="csl-left-margin">4 </div><div class="csl-right-inline">Shaw WR, Holmdahl IE, Itoe MA, <em>et al.</em> <a href="https://doi.org/10.1371/journal.ppat.1009131">Multiple blood feeding in mosquitoes shortens the <span>Plasmodium</span> falciparum incubation period and increases malaria transmission potential</a>. <em>PLoS Pathog</em> 2020; <strong>16</strong>: e1009131.</div>
+</div>
+<div id="ref-smith2004" class="csl-entry" role="listitem">
+<div class="csl-left-margin">5 </div><div class="csl-right-inline">Smith DL, McKenzie EF. <a href="https://doi.org/10.1186/1475-2875-3-13">Statics and dynamics of malaria infection in <span>Anopheles</span> mosquitoes</a>. <em>Malar J</em> 2004; <strong>3</strong>: 13.</div>
+</div>
+</div></section></div></main>
+<!-- /main column -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".citation").forEach(citation => {
+    const link = citation.querySelector("a[href^='#ref-']");
+    if (!link) return;
+
+    const wrapper = document.createElement("a");
+    wrapper.href = link.getAttribute("href");
+    wrapper.innerHTML = citation.innerHTML;
+    wrapper.querySelectorAll("a").forEach(a => {
+      a.replaceWith(...a.childNodes);
+    });
+
+    citation.replaceChildren(wrapper);
+  });
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

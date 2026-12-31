@@ -1,0 +1,596 @@
+---
+title: "Supplementary Materials"
+filters:
+  - quarto
+  - figure-width.lua
+number-sections: true
+format:
+  html:
+    toc: true
+    toc-depth: 4
+    include-after-body: citation-links.html
+    css: styles.css
+  docx:
+    toc: false
+    page-width: 6.27
+editor: source
+editor_options:
+  chunk_output_type: console
+bibliography: references.bib
+csl: the-lancet.csl
+---
+
+## Mathematical model
+
+### Drug effects
+
+Consider the following 2 time scales:
+
+* $t$ the **time post treatment** in treated humans and
+* $\tau$ the **time post infection** in infected mosquitoes,
+
+and define the following 3 functions capturing the effects of the drug as functions of
+both time post treatment $t$ and time post infection $\tau$:
+
+* $\alpha(t, \tau)$ the **transmission blocking activity** (TBA) defined as the
+percentage reduction of the number of mosquitoes infected consecutively to 1 blood meal 
+at times $t$ and $\tau$,
+* $\beta(t, \tau)$ the **transmission reducing activity** (TRA) defined as the
+percentage reduction of the parasite load in infected mosquitoes consecutively to 1
+blood meal at times $t$ and $\tau$, and
+* $\gamma(t, \tau)$ the **oocyst size reduction** defined as the percentage reduction 
+of the oocyst size at 7 dpi consecutively to 1 blood meal at times $t$ and $\tau$.
+
+The functions $\alpha(t, \tau)$, $\beta(t, \tau)$ and $\gamma(t, \tau)$ are modelled
+phenomenologically by the following 4-parameter functional relationship:
+
+$$
+f(t,\tau) = \min\left(1,\, A \cdot (1 - e^{-kt})\cdot e^{-(dt + r\tau)}\right)
+$$ {#eq-f}
+
+that captures the facts that:
+
+* as function of $t$, the drug effects are characterized by an initial
+saturating increase (captured by $k$) followed by an exponential decrease (captured by
+$d$) reflecting the **pharmacokinetics** in the treated humans and the
+**pharmacodynamics** in the infected mosquitoes taking a blood meal of treated humans
+and,
+
+* as function of $\tau$, the effect is characterized by an exponential decrease
+(captured by $r$) simply reflecting the **growth of the parasite** (and thus the
+decrease of the relative concentration of the drug in each blood meal).
+
+Because our experimental data are available for $\tau = 4$ dpi only, we define $A$ as
+the maximum value of the drug effect at $\tau = 4$ dpi.
+
+Models $\alpha(t, \tau)$, $\beta(t, \tau)$ and $\gamma(t, \tau)$ were calibrated on 
+the experimental data at $\tau = 4$ dpi by a simple least square method and
+uncertainty was approximated by bootstrap stratified by time post treatment. @fig-drug_effects shows the results of these model calibrations.
+
+::: {#fig-drug_effects layout-ncol=2}
+
+![Transmission blocking activity](theoretical_model_files/figure-html/fig-alpha4dpi-1.png)
+
+![Transmission reducing activity](theoretical_model_files/figure-html/fig-beta4dpi-1.png)
+
+![Reduction of the oocyst size at 7 dpi](theoretical_model_files/figure-html/fig-gamma4dpi-1.png)
+
+Calibration of the models $\alpha(t, \tau)$, $\beta(t, \tau)$ and $\gamma(t, \tau)$
+(black line) to experimental data (blue crosses). The red line and the red area
+represent the median and 95% interquantile range from 10,000 boostrap values
+stratified by time post treatment. @eq-f is used as a functional relationship for the
+3 models.
+
+:::
+
+In absence of data for times post infection other than $\tau$ = 4 dpi, we have to make
+an assumption on the decrease of the drug effect as a function of time post infection.
+@fig-drug_effects_tau shows two $\alpha(t, \tau)$ examples in 3D (a,b) and 2D (c,d)
+with $r=d$ (a,c) and $r=d/3$ (b,d).
+
+::: {#fig-drug_effects_tau layout-ncol=2}
+
+![](theoretical_model_files/figure-html/fig-dpi-1.png)
+
+![](theoretical_model_files/figure-html/fig-dpi-2.png)
+
+![](theoretical_model_files/figure-html/fig-dpi-3.png)
+
+![](theoretical_model_files/figure-html/fig-dpi-4.png)
+
+Making assumptions on the rate $r$ of decrease of the drug effect as a function of time
+$\tau$ post-infection: $r=d$ (a,c) or $r=d/3$ (b,d) in 3D (a,b) or 2D (c,d) where $d$
+is the rate of decrease of the drug effect as a function of time $t$ post treatment
+(@eq-f). The red line is the mean effect estimated from the data at $\tau$ = 4 dpi
+(@fig-drug_effects a). $r=d/3$ is used as a default throughout and sensitivity is
+explored at the end.
+
+:::
+
+### Parasite load
+
+In this section we used $\alpha(t, \tau)$ and $\beta(t, \tau)$ to express the effects
+of the drug on the parasite load.
+
+The mean reduction factor of the parasite load due to TBA and TRA and across the
+population of infected mosquitoes at times $t$ and $\tau$ reads
+
+$$
+(1 - \alpha(t, \tau))(1 - \beta(t, \tau)).
+$$
+
+Call $h(t)$ the density of probability of the
+**distribution of times post treatment** in the population of treated humans.
+The mean reduction factor $l(\tau, m, h)$ of the parasite load across the population of
+infected mosquitoes at $\tau$ time units post infection due to
+**1 blood meal on a person treated sometimes during the past m time units** then reads
+
+$$
+l(\tau, m, h) = 1 - \frac{\displaystyle\int_0^{m}[1 - (1 - \alpha(t, \tau))(1 - \beta(t, \tau))]h(t)dt}{\displaystyle\int_0^{m}h(t)dt}.
+$$ {#eq-l}
+
+Let's now call
+
+* $a$ the **mosquito biting rate**,
+* $p(m)$ the **proportion of the human population that has received treatment** over
+the past $m$ time units and
+* $\lambda(\tau,m,h)$ the **mean cumulative reduction factor of the parasite load due to all the bites that have occurred until time $\tau$**.
+
+The fact that each bite on a treated human reduces the parasite load of
+$100(1 - l(\tau,m,h)) \%$ is conveyed by the following differential equation
+
+$$
+\frac{d\lambda}{d\tau} = -(1 - l(\tau, m, h)) a p(m) \lambda(\tau, m, h).
+$$
+
+If we now assume that mosquitoes get infected by bites on untreated humans only then
+
+$$
+\lambda(0, m, h) = 1,
+$$
+
+which leads to the following expression of the mean cumulative reduction factor of the
+parasite load at time $\tau$
+
+$$
+\lambda(\tau, m, h) = \exp\left[-ap(m)\int_0^\tau(1 - l(u,m,h))du\right].
+$$ {#eq-lambda}
+
+Now that we have an expression of the reduction of the parasite load, let's convert it
+into a reduction of the infectiousness. For that, call
+
+* $\zeta(\lambda)$ the function that converts a **reduction factor of parasite load**
+$\lambda$ into a **reduction factor of mosquito infectiousness** and
+
+* $\mu$ the **mosquito death rate** assumed to be independent of the mosquito's age.
+
+The mean reduction factor of mosquito infectiousness in the total mosquito population
+due to TBA and TRA can then be expressed as
+
+$$
+\theta = \int_0^{+\infty}\mu e^{-\mu\tau}\zeta(\lambda(\tau,m, h))d\tau.
+$$ {#eq-theta}
+
+Let's now derive an expression of the $\zeta(\lambda)$ function.
+Figure 2B from Aleshnick *et al.* (2020) @aleshnick2020 suggests a non-linear
+relationship between the sporozoite load $L$ and the transmission efficiency $g$ of *P. yoelii*
+from *An. stephensi* mosquito to mice that we model phenomenologically with the
+following 2-parameter functional relationship:
+
+$$
+g(L) = (1 - e^{-sL})B
+$$ {#eq-gL}
+
+Furthermore, Figure 1 from Miura *et al.* (2019) @miura2019 documents a strong linear
+relationship between the numbers of *P. falciparum* oocysts at 8 dpi and sporozoites
+at 16 dpi in *An. stephensi* mosquitoes with about 1,000 sporozoites per oocyst
+(966, 95\% CI: 893–1038)). We fitted @eq-gL to the data of Aleshnick *et al.* (2020) 
+@aleshnick2020 and Miura *et al.* (2019) @miura2019 by maximum likelihood with a
+binomial distribution of errors and the result is shown in @fig-infectiousness_oocyst_load.
+
+::: {#fig-infectiousness_oocyst_load}
+![](theoretical_model_files/figure-html/fig-infectiousness_oocyst_load-1.png)
+
+Relationship between oocyst load $L$ and probability of transmission $g$ as inferred from data from Aleshnick *et al.* (2020) @aleshnick2020 and Miura *et al.* (2019) @miura2019 to calibrate @eq-gL.
+:::
+
+We use this calibrated @eq-gL to define the function $\zeta$ that converts a reduction
+factor $\lambda$ of parasite load into a reduction factor of infectiousness:
+
+$$
+\zeta(\lambda) = \sum_{L = 1}^{+\infty}\frac{g(\lambda L)}{g(L)}\omega(L)
+$$ {#eq-zeta}
+
+where $\omega(L)$ is the probability distribution of the parasite loads observed in
+the field as documented, for example, by the Figure 2 of Bompard *et al.* 2020
+@bompard2020:
+
+::: {#fig-oocyst_load_distribution layout-ncol=2}
+![](theoretical_model_files/figure-html/fig-oocyst_load_distribution-1.png)
+
+![](theoretical_model_files/figure-html/fig-oocyst_load_distribution-2.png)
+
+Typical distribution (a) and cumulative distribution (b) of oocyst load in the field. Data from Bompard *et al.* (2020) @bompard2020.
+:::
+
+$\omega(L)$ is modelled numerically from the data of @fig-oocyst_load_distribution,
+which gives a numerical model for $\zeta(\lambda)$ as shown in @fig-zeta.
+
+::: {#fig-zeta}
+![](theoretical_model_files/figure-html/fig-zeta-1.png)
+
+Reduction factor $\zeta$ of infectiousness as a function of the reducing factor $\lambda$ of the oocyst load $L$
+:::
+
+
+### Incubation period
+
+In this section we use the model $\gamma(t, \tau)$ of the reduction of oocyst size at
+7 dpi to compute the extension of the extrinsic **extrinsic incubation period** (EIP).
+
+Call $n$ the EIP in the absence of treatment and $\kappa(\tau,m,h)$ the mean
+cumulative reduction factor of the parasite maturation rate due to all blood meals
+taken until time $\tau$ post infection. Assuming that treatment affects the rate of
+parasite maturation but not the amount of development required for the parasite to
+reach maturity, the EIP $T$ in the presence of treatment is implicitly defined by
+
+$$
+\int_0^T\kappa(s,m,h)\,ds = n.
+$$
+
+By definition, in the absence of treatment, $\kappa(\tau,m,h)=1$ for all $\tau$, and
+we can verify that, in such case, $T = n$.
+
+Let's now derive an expression for $\kappa(s,m,h)$. The mean reduction factor
+$q(\tau,m,h)$ of the oocyst size at 7 dpi across the population of infected mosquitoes
+at time $\tau$ post infection due to
+**1 blood meal on a human treated sometime during the past $m$ time units** reads
+
+$$
+q(\tau,m,h) = 1 - \frac{\displaystyle\int_0^m\gamma(t,\tau)h(t)\,dt}
+                       {\displaystyle\int_0^m h(t)\,dt}.
+$$ {#eq-q}
+
+Call $\xi(q)$ the function that converts a reduction factor $q$ of the oocyst size
+at 7 dpi into a reduction factor of the parasite maturation rate. In a similar way as
+done above for the parasite load, we can express the fact that each blood meal on a
+treated human reduces the current maturation rate by $100(1-\xi(q(\tau,m,h)))$% by
+the following differential equation:
+
+$$
+\frac{\partial\kappa}{\partial\tau}
+=-(1-\xi(q(\tau,m,h)))ap(m)\kappa(\tau,m,h).
+$$
+
+If we assume that mosquitoes get infected by bites on untreated humans only, then
+
+$$
+\kappa(0,m,h) = 1,
+$$
+
+which leads to the following expression of the mean cumulative reduction factor of the
+parasite maturation rate at time $\tau$:
+
+$$
+\kappa(\tau,m,h) = \exp\left[-ap(m)\int_0^\tau (1-\xi(q(s,m,h)))\,ds \right].
+$$ {#eq-kappa}
+
+We are now left with the problem of finding an expression of the function $\xi(q)$
+that converts a reduction factor $q$ of the oocyst size at 7 dpi into a reduction
+factor of the parasite maturation rate. For that, we used the data from Figures 1C and
+3C of Shaw *et al.* (2020) @shaw2020 on *P. faliparum* in *An. gambiae* as shown on
+@fig-shaw2020.
+
+::: {#fig-shaw2020 layout-ncol=2}
+![](theoretical_model_files/figure-html/fig-oocyst_sizes7dpi-1.png)
+
+![](theoretical_model_files/figure-html/fig-proportion_infectious_mosquitoes_all-1.png)
+
+Data from Figures 1C (a) and 3C (b) of Shaw *et al.* (2020) @shaw2020 on
+*P. faliparum* in *An. gambiae*. These data show 2 strains of mosquitoes (dsGFP and
+dsLp) receiving each 1 or 2 blood meals, making a total of 4 combinations. The left
+panel shows the mean oocyst size at 7 dpi whereas the right panel shows the proportion
+of infectious mosquitoes as a function of time post infection.
+:::
+
+Following Shaw *et al.* (2020) @shaw2020, we modelled the proportion of infectious
+mosquitoes as a function of time post infection (right panel of @fig-shaw2020) by a
+logistic growth model from which we extracted the growth rate parameter that we
+interpreted as the oocyst maturity rate. We then related this oocyst maturity rate to
+the mean oocyst size at 7 dpi as computed from the data of the right panel of
+@fig-shaw2020, modelling the relationship with a 2-parameter power-law function
+
+$$
+r_m(s_{\mbox{\tiny 7dpi}}) = g\cdot s_{\mbox{\tiny 7dpi}}^d
+$$
+
+ensuring $r_m(s_{\mbox{\tiny 7dpi}} = 0) = 0$. Once this model is fit to the data we
+can use the $d$ value for the function $\xi(q)$ that converts a reduction factor $q$ of
+the oocyst size at 7 dpi into a reduction factor of the parasite maturation rate using
+the following formula:
+
+$$
+\xi(q) = q^d
+$$ {#eq-xi}
+
+The results are shown on @fig-rate_x_size7dpi.
+
+::: {#fig-rate_x_size7dpi layout-ncol=2}
+
+![](theoretical_model_files/figure-html/fig-rate_x_size7dpi-1.png)
+
+![](theoretical_model_files/figure-html/fig-xi-1.png)
+
+Left: relationship between the mean oocyst size at 7 dpi and the oocyst
+maturation rate derived from the data of Shaw *et al.* (2020) @shaw2020 shown in
+@fig-shaw2020. Right: function $\xi(q)$ that converts a reduction factor $q$ of the
+oocyst size at 7 dpi into a reduction factor of the parasite maturation rate.
+
+:::
+
+
+### $R_0$ reduction effect
+
+Putting the extension of EIP and the reduction ofinfectiousness (@eq-theta)  in the
+presence of drug, the reduction $\rho$ of $R_0$ reads
+
+$$
+\rho(m, p(m), h, a, \mu, n, \alpha, \beta, \gamma) = e^{-(T - n)\mu} \int_0^{+\infty}\mu e^{-\mu\tau}\zeta(\lambda(\tau,m,h))d\tau.
+$$
+
+with $T$ implicitly defined as the solution of
+
+$$
+\int_0^T \exp\left[-ap(m)\int_0^\tau (1-\xi(q(s,m,h)))\,ds \right]\,d\tau = n.
+$$
+
+Below we consider 2 particular cases: mass treatment and the treatment of clinical
+cases.
+
+#### Mass treatment
+
+If a proportion $p_t$ of the total population is treated and if the treatment consist
+in taking drug at time intervals $m_t$ in the absence of any form of synchrony across
+the population of treated people then
+
+$$
+h(t) \sim \operatorname{Unif}(0, m_t) = \frac{1}{m_t}
+$$
+
+and the reduction factor of $R_0$ simply reads
+
+$$
+\rho(m_t, p_t, 1 / m_t, a, \mu, n, \alpha, \beta, \gamma)
+$$
+
+With a uniform distribution of times post treatment, @eq-l becomes
+
+$$
+l(\tau, m_t, \operatorname{Unif}(0, m_t)) = 1 - \frac{1}{m_t} \int_0^{m_t}[1 - (1 - \alpha(t, \tau))(1 - \beta(t, \tau))]dt.
+$$
+
+@eq-lambda becomes
+
+$$
+\lambda(\tau, m_t, \operatorname{Unif}(0, m_t)) = \exp\left[-\frac{ap_t}{m_t}\int_0^\tau\int_0^{m_t}[1 - (1 - \alpha(t, u))(1 - \beta(t, u))]dtdu\right].
+$$ 
+
+@eq-q becomes
+
+$$
+q(\tau,m_t,\operatorname{Unif}(0, m_t)) = 1 - \frac{1}{m_t}\int_0^{m_t} \gamma(t, \tau) dt
+$$
+@eq-kappa becomes
+
+$$
+\kappa(\tau,m_t,\operatorname{Unif}(0, m_t)) = \exp\left[-ap_t \int_0^\tau (1-\xi(1 - \frac{1}{m_t}\int_0^{m_t} \gamma(t, s) dt))\,ds\right]
+$$
+
+which leads to the following output:
+
+::: {#fig-mass_treatment1}
+![](theoretical_model_files/figure-html/fig-mass_treatment1-1.png)
+
+Caption
+:::
+
+
+
+#### Treatment of clinical cases
+
+If a proportion $p_i$ of new clinical cases is treated and if $I_c$ is the equilibrium
+per capita rate of clinical cases then $p_i\bar{I}_c$ is the equilibrium per
+capita incidence rate of treatment. It follows from this that
+
+$$
+h(t) \sim \operatorname{Exp}(p_i\bar{I}_c) = p_i\bar{I}_c e^{-p_i\bar{I}_ct}
+$$
+
+and the reduction factor of $R_0$ simply reads
+
+$$
+\rho(+\infty, 1, p_i\bar{I}_c e^{-p_i\bar{I}_ct}, a, \mu, n, \alpha, \beta, \gamma)
+$$
+
+With an exponential distribution of times post treatment, @eq-l becomes
+
+$$
+l(\tau, +\infty, \operatorname{Exp}(p_i\bar{I}_c)) = 1 - p_i\bar{I}_c\int_0^{+\infty}[1 - (1 - \alpha(t, \tau))(1 - \beta(t, \tau))] e^{-p_i\bar{I}_ct}dt.
+$$
+@eq-lambda becomes
+
+$$
+\lambda(\tau, +\infty, \operatorname{Exp}(p_i\bar{I}_c)) = \exp\left[-ap_i\bar{I}_c\int_0^\tau\int_0^{+\infty}[1 - (1 - \alpha(t, u))(1 - \beta(t, u))] e^{-p_i\bar{I}_ct}dtdu\right].
+$$
+
+@eq-q becomes
+
+$$
+q(\tau, +\infty, \operatorname{Exp}(p_i\bar{I}_c)) = 1 - p_i\bar{I}_c\int_0^{+\infty} \gamma(t, \tau)e^{-p_i\bar{I}_ct} dt
+$$
+@eq-kappa becomes
+
+$$
+\kappa(\tau,+\infty, \operatorname{Exp}(p_i\bar{I}_c)) = \exp\left[-a \int_0^\tau (1-\xi(1 - p_i\bar{I}_c\int_0^{+\infty} \gamma(t, s)e^{-p_i\bar{I}_ct} dt))\,ds\right]
+$$
+In the Ross-MacDonald model the equilibrium force of infection reads
+
+$$
+\bar{\lambda} = r\frac{R_0-1}{1 + ac/\mu}
+$$ {#eq-foi}
+
+and the equilibrium per capita incidence of infections reads
+
+$$
+\bar{I} = r\frac{R_0-1}{R_0 + ac/\mu}
+$$ {#eq-incidence}
+
+where $c$ is the efficiency of transmission from human to mosquito and $r$ is the human
+recovery rate [@smith2004]. In areas of high malaria transmission, individuals
+repeatedly exposed to malaria parasites progressively acquire clinical immunity,
+reducing the probability $p_c$ that an infection results in clinical disease. We can
+phenomenologically model this probability $p_c$ as a function of the force of infection
+$\bar{\lambda}$ as so
+
+$$
+p_c = \frac{p_m}{1 + \alpha \bar{\lambda}}
+$$ {#eq-proba_clinical_case}
+where $p_m$ is the maximum value of $p_c$. Combining @eq-foi, @eq-incidence and
+@eq-proba_clinical_case, we can express the incidence of clinical cases as so:
+
+$$
+\bar{I}_c = p_mr\frac{(R_0 - 1)}
+                 {(R_0 + ac/\mu) \left(1 + \alpha r \frac{R_0 - 1}{1 + ac/\mu}\right)}.
+$$ {#eq-clinical_incidence}
+
+Note that, from the above equation, we can relate $\alpha$ to the value ${R_0}_m$ of
+$R_0$ at which the incidence of clinical cases is maximal:
+
+$$
+\alpha = \frac{(1 + ac/\mu)^2}{r\cdot({R_0}_m - 1)^2}
+$$ {#eq-alpha}
+
+and the figure below shows some examples of $\bar{I}_c(R_0)$ for various values of
+${R_0}_m$ and $p_m$:
+
+::: {#fig-per_capita_case_incidence}
+![](theoretical_model_files/figure-html/fig-per_capita_case_incidence-1.png)
+
+Caption
+:::
+
+With all this put together, we get
+
+::: {#fig-treatment_infected1}
+![](theoretical_model_files/figure-html/fig-treatment_infected1-1.png)
+
+Caption
+:::
+
+
+### A model with EIP extension only
+
+The model developed so far is based on the observed effects on infection prevalence,
+intensity and oocyst size at 7 dpi. These are conventional measures used to assess
+malaria transmission-blocking interventions. However, it appeared that smaller oocysts
+were not detected at 4 dpi. Consequently, there is the possibility that observed TBA
+and TRA might simply be artefacts of an oocyst size reduction effect of the drug. For
+that reason, and also to avoid potential double counting of drug effects in general, we
+here consider an alternative model in which there is only an oocyst size reduction
+effect of the drug (without any TBA or TRA) that we fit to data of oocysts size at 7
+dpi and oocysts numbers, considering a saturating probability of detection as a
+function of oocyst size.
+
+As expected from an exponential growth of oocysts, the distribution of oocyst sizes
+follows a log-normal distribution as examplified on the figure below at $t$ = 0 days
+post-treatment:
+
+::: {#fig-treatment_infected1 layout-ncol=2}
+![](theoretical_model_files/figure-html/fig-log-normal_fit_quality1-1.png)
+
+![](theoretical_model_files/figure-html/fig-log_normal_fit_quality2-1.png)
+
+Caption
+:::
+
+::: {#fig-log-normal_distributions}
+![](theoretical_model_files/figure-html/fig-log-normal_fit_across_mosquitoes-1.png)
+Caption
+:::
+
+::: {#fig-mean_sd_relationship layout-ncol=2}
+![](theoretical_model_files/figure-html/fig-mean_sd_relationship1-1.png)
+
+![](theoretical_model_files/figure-html/fig-mean_sd_relationship2-1.png)
+
+Caption
+:::
+
+We fit a new model to oocyst size and number as so:
+
+::: {#fig-detection_curve}
+![](theoretical_model_files/figure-html/fig-detection_curve-1.png)
+Caption
+:::
+
+
+::: {#fig-new_figure layout-ncol=2}
+
+![](theoretical_model_files/figure-html/fig-mass_treatment1_new-1.png)
+
+![](theoretical_model_files/figure-html/fig-treatment_infected1_new-1.png)
+
+Caption
+:::
+
+### Sensitivity explorations
+
+::: {#fig-new_figure layout-ncol=3}
+
+![](theoretical_model_files/figure-html/fig-mass_treatment_sensitivity-1.png)
+
+![](theoretical_model_files/figure-html/fig-mass_treatment_sensitivity-2.png)
+
+![](theoretical_model_files/figure-html/fig-mass_treatment_sensitivity-3.png)
+
+![](theoretical_model_files/figure-html/fig-mass_treatment_sensitivity-4.png)
+
+![](theoretical_model_files/figure-html/fig-mass_treatment_sensitivity-5.png)
+
+![](theoretical_model_files/figure-html/fig-mass_treatment_sensitivity-6.png)
+
+Caption
+:::
+
+
+
+::: {#fig-new_figure layout-ncol=3}
+
+![](theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-1.png)
+
+![](theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-2.png)
+
+![](theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-3.png)
+
+![](theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-4.png)
+
+![](theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-5.png)
+
+![](theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-6.png)
+
+![](theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-7.png)
+
+![](theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-8.png)
+
+![](theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-9.png)
+
+![](theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-10.png)
+
+![](theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-11.png)
+
+![](theoretical_model_files/figure-html/fig-treatment_infected_sensitivity-12.png)
+
+
+Caption
+:::
+
