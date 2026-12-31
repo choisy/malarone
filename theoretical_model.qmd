@@ -1306,15 +1306,26 @@ Merging the rates and sizes:
 rates_sizes <- left_join(rates, oocyst_sizes_7dpi, c("group", "meal"))
 ```
 
-The modelled relationship between rate and size:
+Modelling the relationship between the oocyst maturity rate and the oocyst size at 7
+dpi with a 2-parameter power-law function:
+
+$$
+r_m(s_{\mbox{\tiny 7dpi}}) = g\cdot s_{\mbox{\tiny 7dpi}}^d
+$$
+ensuring $r_m(s_{\mbox{\tiny 7dpi}} = 0) = 0$. One this model is fit, we can express
+$\xi(q)$ as so:
+
+$$
+\xi(q) = q^d
+$$ {#eq-xi}
 
 ```{r}
-mod_size2rate <- nls(rate ~ a * size^b, rates_sizes, list(a = .03, b = .5))
-make_size2rate <- function(a, b) function(size) a * size^b
-size2rate <- mod_size2rate |> 
+mod_size2rate <- nls(rate ~ g * size^d, rates_sizes, list(g = .03, d = .5))
+make_size2rate <- function(g, d) function(size) g * size^d
+coeffs <- mod_size2rate |> 
   coef() |> 
-  as.list() |> 
-  with(make_size2rate(a, b))
+  as.list()
+size2rate <- with(coeffs, make_size2rate(g, d))
 ```
 
 Let's look at the relationship between rate and size at 7 dpi:
@@ -1334,39 +1345,17 @@ legend_shaw(pch = 19)
 A function that creates the $\xi$ using a a given reference size:
 
 ```{r}
-make_xi <- function(ref_size) function(q) size2rate(q * ref_size) / size2rate(ref_size)
+make_xi <- function(d) function(q) q^d
+xi <- with(coeffs, make_xi(d))
 ```
 
-Let's now load the raw data on oocysts sizes:
+Let's look at it:
 
-```{r message = FALSE}
-placebo <- c(7:9, 13, 17, 19, 20)
-
-(oocyst_size <- "oocyst_size2.txt" |>
-  read_table2() |> 
-  mutate(across(Area, ~ .x * 1e6)) |> 
-  rename(patient_id = patient,
-         time_point = time_points,
-         mosquito_id = Mosq_no,
-         area = Area) |> 
-  mutate(treatment = case_when(patient_id %in% placebo ~ "AL+Placebo",
-                               .default = "AL+AP")) |> 
-  select(treatment, patient_id, mosquito_id, time_point, area, Total_oocysts))
-```
-
-And use the mean oocyst size in the control to create the $\xi$ function:
-
-```{r}
-xi <- oocyst_size |> 
-  filter(treatment == "AL+AP", time_point == "H00") |> 
-  pull(area) |> 
-  mean() |> 
-  make_xi()
-```
+@fig-xi shows what $\xi(q)$ looks like.
 
 ```{r fig.height = eps * 5, fig.width = eps * 5, margin1 = FALSE, margin2 = TRUE}
 #| label: fig-xi
-#| fig-cap: caption.
+#| fig-cap: function $\xi(q)$ that converts a reduction factor $q$ of the oocyst size at 7 dpi into a reduction factor of the parasite maturation rate.
 
 q_vals <- seq(0, 1, le = 1024)
 xi_vals <- xi(q_vals)
@@ -1376,6 +1365,7 @@ plot(q_vals, xi_vals, type = "l", lwd = lwd_val, col = 4, xaxs = "i", yaxs = "i"
      xlab = expression("reduction factor" ~ italic(q) ~ "of oocyst size"),
      ylab = expression("reduction factor" ~ xi ~ "of oocyst maturation rate"))
 segments(0, 0, 1, 1)
+
 box(bty = "o")
 par(opar)
 ```
@@ -1898,6 +1888,21 @@ plot_treatment_infected(treati1_noTBA_noTRA, xlim = c(0, 100), ylim = c(.9, 1))
 ## EIP effect only
 
 ### Oocysts size distribution
+
+```{r message = FALSE}
+placebo <- c(7:9, 13, 17, 19, 20)
+
+(oocyst_size <- "oocyst_size2.txt" |>
+  read_table2() |> 
+  mutate(across(Area, ~ .x * 1e6)) |> 
+  rename(patient_id = patient,
+         time_point = time_points,
+         mosquito_id = Mosq_no,
+         area = Area) |> 
+  mutate(treatment = case_when(patient_id %in% placebo ~ "AL+Placebo",
+                               .default = "AL+AP")) |> 
+  select(treatment, patient_id, mosquito_id, time_point, area, Total_oocysts))
+```
 
 Vector of colors:
 
