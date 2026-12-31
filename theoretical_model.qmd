@@ -2063,9 +2063,7 @@ oocyst_size |>
   filter(time_point == "H00") |> 
   pull(area) |> 
   density() |> 
-  lines(col = 2, lwd = lwd_val)
-
-abline(v = 50, lwd = lwd_val, col = 4)
+  lines(col = 4, lwd = lwd_val)
 ```
 
 The relationship between the mean and standard deviation of the oocyst sizes at $t = 7$
