@@ -1328,7 +1328,7 @@ Table&nbsp;1: Model parameters, definitions, units, ranges, default values and r
 <div class="cell-output cell-output-stdout">
 <pre><code>function (t, tau) 
 pmin(1, A * (1 - exp(-k * t)) * exp(-d * t - r * tau))
-&lt;environment: 0x9ca59a318&gt;</code></pre>
+&lt;environment: 0xc3595a350&gt;</code></pre>
 </div>
 </div>
 <p>Plotting the data with the model and its confidence interval:</p>
@@ -2577,12 +2577,12 @@ Figure&nbsp;19: caption.
 <span id="cb112-8"><a href="#cb112-8" aria-hidden="true" tabindex="-1"></a>fitdstr <span class="ot">&lt;-</span> <span class="fu">as.list</span>(fitdistrplus<span class="sc">::</span><span class="fu">fitdist</span>(H00, <span class="st">"lnorm"</span>)<span class="sc">$</span>estimate)</span>
 <span id="cb112-9"><a href="#cb112-9" aria-hidden="true" tabindex="-1"></a>ys <span class="ot">&lt;-</span> <span class="fu">with</span>(fitdstr, <span class="fu">dlnorm</span>(xs, meanlog, sdlog))</span>
 <span id="cb112-10"><a href="#cb112-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb112-11"><a href="#cb112-11" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(dst, <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> <span class="dv">4</span>, <span class="at">main =</span> <span class="cn">NA</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">max</span>(dst<span class="sc">$</span>y, ys)),</span>
+<span id="cb112-11"><a href="#cb112-11" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(dst, <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> <span class="dv">2</span>, <span class="at">main =</span> <span class="cn">NA</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">max</span>(dst<span class="sc">$</span>y, ys)),</span>
 <span id="cb112-12"><a href="#cb112-12" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> axis_label_oocyst_size_7dpi_0dpt, <span class="at">ylab =</span> <span class="st">"density"</span>)</span>
-<span id="cb112-13"><a href="#cb112-13" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(xs, ys, <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> <span class="dv">2</span>)</span>
+<span id="cb112-13"><a href="#cb112-13" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(xs, ys, <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> <span class="dv">4</span>)</span>
 <span id="cb112-14"><a href="#cb112-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb112-15"><a href="#cb112-15" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"topright"</span>, <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"kernel density"</span>, <span class="st">"log-normal fit"</span>), <span class="at">lty =</span> <span class="dv">1</span>,</span>
-<span id="cb112-16"><a href="#cb112-16" aria-hidden="true" tabindex="-1"></a>       <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">2</span>), <span class="at">bty =</span> <span class="st">"n"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb112-16"><a href="#cb112-16" aria-hidden="true" tabindex="-1"></a>       <span class="at">lwd =</span> lwd_val, <span class="at">col =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>), <span class="at">bty =</span> <span class="st">"n"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-log-normal_fit_quality1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -2647,7 +2647,7 @@ Figure&nbsp;21: blablabla.
 <span id="cb114-15"><a href="#cb114-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(time_point <span class="sc">==</span> <span class="st">"H00"</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb114-16"><a href="#cb114-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(area) <span class="sc">|&gt;</span> </span>
 <span id="cb114-17"><a href="#cb114-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">density</span>() <span class="sc">|&gt;</span> </span>
-<span id="cb114-18"><a href="#cb114-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">lines</span>(<span class="at">col =</span> <span class="dv">4</span>, <span class="at">lwd =</span> lwd_val)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb114-18"><a href="#cb114-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">lines</span>(<span class="at">col =</span> <span class="dv">2</span>, <span class="at">lwd =</span> lwd_val)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-log-normal_fit_across_mosquitoes" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">

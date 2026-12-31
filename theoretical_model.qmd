@@ -2006,12 +2006,12 @@ xs <- seq(0, max(H00), le = 512)
 fitdstr <- as.list(fitdistrplus::fitdist(H00, "lnorm")$estimate)
 ys <- with(fitdstr, dlnorm(xs, meanlog, sdlog))
 
-plot(dst, lwd = lwd_val, col = 4, main = NA, ylim = c(0, max(dst$y, ys)),
+plot(dst, lwd = lwd_val, col = 2, main = NA, ylim = c(0, max(dst$y, ys)),
      xlab = axis_label_oocyst_size_7dpi_0dpt, ylab = "density")
-lines(xs, ys, lwd = lwd_val, col = 2)
+lines(xs, ys, lwd = lwd_val, col = 4)
 
 legend("topright", legend = c("kernel density", "log-normal fit"), lty = 1,
-       lwd = lwd_val, col = c(4, 2), bty = "n")
+       lwd = lwd_val, col = c(2, 4), bty = "n")
 ```
 
 The quality of the log-normal fit as compared to the kernel density estimate:
@@ -2063,7 +2063,7 @@ oocyst_size |>
   filter(time_point == "H00") |> 
   pull(area) |> 
   density() |> 
-  lines(col = 4, lwd = lwd_val)
+  lines(col = 2, lwd = lwd_val)
 ```
 
 The relationship between the mean and standard deviation of the oocyst sizes at $t = 7$
